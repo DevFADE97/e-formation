@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e-Formation</title>
+<meta name="claude:search" content="e-Formation : plateforme d'apprentissage en ligne. Des cours détaillés (informatique, bureautique, données et Power BI, cybersécurité…) qui commencent par l'installation de l'environnement de travail, deux niveaux Licence et Master, un plan d'étude de 20 jours, des PDF à télécharger et des épreuves chronométrées corrigées. L'administrateur crée les apprenants, choisit leurs cours, suit leurs progrès et personnalise le nom, le slogan et le logo de la plateforme.">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#eef5f6;--card:#fff;--ink:#13262b;--mut:#56696f;--line:#d3e0e3;--deep:#0e4d55;--deepink:#fff;--teal:#0e7c86;--tsoft:#dcefef;--acc:#c86a14;--asoft:#fdebd9;--ok:#1f8a5b;--oksoft:#dff3e8;--ko:#c63a4c;--kosoft:#fbe4e7;--paper:#fff;--m:#6d4a8f;--msoft:#efe6f6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b181b;--soft:#112529;--card:#13282c;--ink:#e4eff1;--mut:#9fb5ba;--line:#26413f;--deep:#0a3a40;--teal:#4cc2c9;--tsoft:#16373b;--acc:#f0a050;--asoft:#3a2a17;--ok:#5fd29a;--oksoft:#123425;--ko:#ff8c99;--kosoft:#3c1d22;--paper:#f7fafa;--m:#c9a6ea;--msoft:#2a2035}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b181b;--soft:#112529;--card:#13282c;--ink:#e4eff1;--mut:#9fb5ba;--line:#26413f;--deep:#0a3a40;--teal:#4cc2c9;--tsoft:#16373b;--acc:#f0a050;--asoft:#3a2a17;--ok:#5fd29a;--oksoft:#123425;--ko:#ff8c99;--kosoft:#3c1d22;--paper:#f7fafa;--m:#c9a6ea;--msoft:#2a2035}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,Arial,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--teal)}
+pre,.scroll,.tw{overflow-x:auto}code{overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--deep);color:var(--deepink)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:52px}
+.brand{font-weight:700;font-size:15px;color:#fff;text-decoration:none;white-space:nowrap;overflow:hidden;min-width:0;display:flex;align-items:center;gap:8px}
+.brand span{overflow:hidden;text-overflow:ellipsis}
+.brand small{font-weight:500;opacity:.8}
+.stat{margin-left:auto;flex:none;display:flex;gap:12px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat b{font-weight:700}
+.who{border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:99px;padding:5px 12px;font-size:13.5px;cursor:pointer;max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:34px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:#8fb;flex:none}
+.dot.off{background:#f6c56b}.dot.err{background:#ff8c99}.dot.none{display:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 9px;font-size:12.5px;color:var(--mut);text-decoration:none;min-height:56px;justify-content:center}
+.tabs a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs a.on{color:var(--teal);font-weight:700}
+body.quiz .tabs,body.out .tabs{display:none}
+body.quiz,body.out{padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(min-width:900px){.tabs{position:sticky;top:52px;bottom:auto;border-top:0;border-bottom:1px solid var(--line);grid-template-columns:repeat(5,auto);justify-content:center;gap:8px}.tabs a{flex-direction:row;gap:8px;font-size:14.5px;min-height:46px;padding:0 14px}body{padding-bottom:0}}
+</style>
+<header class="top"><div class="wrap"><a class="brand" id="brand" href="#accueil">e-Formation</a><div class="stat" id="stat"></div><span class="dot none" id="syncdot" title="Synchronisation"></span><button class="who" id="who" hidden></button></div></header>
+<nav class="tabs" id="tabs" hidden></nav>
+
+<style>
+main{min-height:60vh}
+.band{padding-block:clamp(20px,4vw,44px)}
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;gap:18px;align-items:center}
+@media(min-width:760px){.hero .wrap.split{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.hero h1{font-size:clamp(28px,5.6vw,44px);font-weight:750;letter-spacing:-.4px;color:#fff}
+.hero p{margin:12px 0 0;font-size:17px;color:#d8eef0;max-width:38em}
+.pic{background:#f4fafa;border-radius:20px;padding:6px;overflow:hidden}
+.pic svg{display:block;width:100%;height:auto}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:12px;border:2px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+.btn.p{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn.s{min-height:40px;padding:6px 12px;font-size:14.5px;border-width:1.5px}
+.hero .btn{border-color:#fff;background:transparent;color:#fff}
+.hero .btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.ok{border-color:var(--ok);color:var(--ok)}.btn.ko{border-color:var(--ko);color:var(--ko)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible,.tabs a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.li:focus-visible,.who:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.kpi{background:rgba(255,255,255,.08);border-radius:14px;padding:12px}
+.kpi b{display:block;font-size:clamp(22px,5vw,30px);line-height:1.1;font-variant-numeric:tabular-nums;color:#fff}
+.kpi span{font-size:13.5px;color:#cfe6e8}
+h2{font-size:clamp(22px,4vw,30px);font-weight:750;letter-spacing:-.2px;margin-bottom:12px}
+h3{font-size:18px;font-weight:700}
+.lead{color:var(--mut);margin:-4px 0 16px;max-width:46em}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.soft{background:var(--soft)}
+.mode{display:flex;flex-direction:column;gap:6px;text-align:left;cursor:pointer;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;min-height:120px}
+.mode:hover{border-color:var(--teal)}
+.mode .n{font-size:30px;font-weight:800;color:var(--teal);line-height:1;font-variant-numeric:tabular-nums}
+.mode .n small{font-size:14px;font-weight:600;color:var(--mut)}
+.mode p{margin:0;color:var(--mut);font-size:15px}
+.mode.sel{border-color:var(--teal);background:var(--tsoft)}
+.two{display:grid;gap:12px}
+@media(min-width:760px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14.5px}
+.bar .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .tr{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}
+.bar .tr i{display:block;height:100%;border-radius:99px;background:var(--teal)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+.bar .sub{grid-column:2/4;font-size:12.5px;color:var(--mut);margin-top:-6px}
+.note{font-size:14px;color:var(--mut)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700;background:var(--tsoft);color:var(--teal)}
+.pill.m{background:var(--msoft);color:var(--m)}
+.pill.a{background:var(--asoft);color:var(--acc)}
+.pill.g{background:var(--oksoft);color:var(--ok)}
+.pill.r{background:var(--kosoft);color:var(--ko)}
+.foot{border-top:1px solid var(--line);margin-top:24px}
+.foot p{font-size:14px;color:var(--mut);margin:6px 0}
+.ccard{display:flex;flex-direction:column;gap:10px}
+.ccard .hd{display:flex;gap:12px;align-items:center}
+.ccard .ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:17px;flex:none}
+.ccard .hd b{display:block;font-size:17px;line-height:1.25}
+.ccard .big{font-size:26px;font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums;line-height:1}
+.ccard .acts{margin-top:4px}
+.soon{opacity:.75}
+.soon .ic{filter:grayscale(.5)}
+</style>
+<style>
+/* ---------- identité : logos ---------- */
+.logo{display:inline-flex;flex:none;align-items:center;justify-content:center}
+.logo svg{width:100%;height:100%;display:block}
+.logo.sm{width:28px;height:28px}
+.logo.md{width:60px;height:60px}
+.logo.lg{width:clamp(56px,12vw,78px);height:clamp(56px,12vw,78px)}
+img.logo{object-fit:contain;border-radius:12px}
+img.logo.sm{border-radius:7px}
+/* ---------- connexion et première installation ---------- */
+body.out #foot{display:none}
+.auth{background:radial-gradient(900px 520px at 8% -10%,#12838d 0%,rgba(18,131,141,0) 62%),radial-gradient(760px 460px at 105% 110%,rgba(231,111,81,.55) 0%,rgba(231,111,81,0) 60%),var(--deep);color:#fff;min-height:calc(100vh - 52px);min-height:calc(100dvh - 52px);display:flex;flex-direction:column}
+.auth .auth-g{flex:1;display:grid;gap:14px;align-items:center;padding-block:clamp(16px,4vw,48px)}
+@media(min-width:900px){.auth .auth-g{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:44px}}
+.auth-brand{display:flex;align-items:center;gap:14px}
+.auth-brand h1{font-size:clamp(30px,6.4vw,50px);font-weight:800;letter-spacing:-.6px;color:#fff;overflow-wrap:anywhere}
+.auth-brand p{margin:6px 0 0;color:#d8eef0;font-size:clamp(15px,2.3vw,17.5px);max-width:34em}
+.reader-box{max-width:430px;margin:4px auto 0}
+@media(max-width:899px){.reader-box{max-width:min(300px,78vw)}}
+.auth-card{color:var(--ink);border:0;box-shadow:0 22px 60px rgba(0,0,0,.28);padding:clamp(18px,3.2vw,30px);max-width:470px;width:100%;justify-self:center}
+.auth-h{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.auth-h h2{font-size:clamp(22px,4vw,27px)}
+.auth-ico{width:46px;height:46px;border-radius:13px;background:var(--tsoft);color:var(--teal);display:grid;place-items:center;flex:none}
+.auth-ico .kin{animation:kin 1.8s ease-in-out infinite}
+@keyframes kin{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+.devise{background:linear-gradient(90deg,#E76F51,#F4A261);color:#fff}
+.devise .wrap{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding-block:10px;text-align:center;font-size:clamp(15.5px,2.8vw,19px);letter-spacing:.2px}
+.devise .rk{width:28px;height:28px;flex:none;animation:rkUp 2.2s ease-in-out infinite}
+@keyframes rkUp{0%,100%{transform:translate(0,0)}50%{transform:translate(2px,-3px)}}
+.devise .rk .fl{animation:rkFl .45s ease-in-out infinite alternate}
+@keyframes rkFl{from{opacity:.55}to{opacity:1}}
+.pill{display:inline-block;background:var(--asoft);color:var(--acc);font-weight:700;font-size:13px;border-radius:99px;padding:3px 11px;margin-bottom:8px}
+.iw-list{margin:10px 0 0;padding-left:20px}.iw-list li{margin:7px 0}
+/* ---------- illustration animée : une personne qui lit ---------- */
+.reader{display:block;width:100%;height:auto}
+.reader .rd-head{animation:rdNod 3.4s ease-in-out infinite;transform-origin:180px 114px;transform-box:view-box}
+@keyframes rdNod{0%,100%{transform:rotate(0)}50%{transform:rotate(2.2deg) translateY(1px)}}
+.reader .rd-eyes{animation:rdBlink 5s infinite;transform-origin:180px 96px;transform-box:view-box}
+@keyframes rdBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+.reader .rd-flip{animation:rdFlip 5s ease-in-out infinite;transform-origin:180px 172px;transform-box:view-box}
+@keyframes rdFlip{0%,36%{transform:scaleX(1);opacity:1}62%{transform:scaleX(-1);opacity:1}72%{transform:scaleX(-1);opacity:0}73%{transform:scaleX(1);opacity:0}100%{transform:scaleX(1);opacity:1}}
+.reader .rd-fly text{animation:rdRise 5s ease-out infinite;transform-box:fill-box;transform-origin:center;opacity:0}
+.reader .rd-fly .f1{--dx:-36px}.reader .rd-fly .f2{--dx:32px;animation-delay:1.25s}.reader .rd-fly .f3{--dx:-6px;animation-delay:2.5s}.reader .rd-fly .f4{--dx:42px;animation-delay:3.75s}
+@keyframes rdRise{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}75%{opacity:.85}100%{transform:translate(var(--dx,0),-98px) scale(1.15);opacity:0}}
+.reader .rd-glow{animation:rdGlow 2.6s ease-in-out infinite;transform-origin:254px 60px;transform-box:view-box}
+@keyframes rdGlow{0%,100%{opacity:.12;transform:scale(.8)}50%{opacity:.42;transform:scale(1.15)}}
+.reader .rd-tw{animation:rdTw 3s ease-in-out infinite}
+.reader .t2{animation-delay:.8s}.reader .t3{animation-delay:1.6s}.reader .t4{animation-delay:2.3s}
+@keyframes rdTw{0%,100%{opacity:.25}50%{opacity:1}}
+/* ---------- assistant d'installation ---------- */
+.setup{background:var(--soft);min-height:calc(100vh - 52px)}
+.narrow{max-width:640px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0;margin:0 0 16px}
+.steps li{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--mut);text-align:center;position:relative}
+.steps li span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--card);border:2px solid var(--line);position:relative;z-index:1}
+.steps li+li::before{content:"";position:absolute;top:17px;right:50%;width:100%;height:2px;background:var(--line)}
+.steps li.done::before,.steps li.on::before{background:var(--teal)}
+.steps li.on{color:var(--ink);font-weight:700}.steps li.on span{border-color:var(--teal);background:var(--teal);color:#fff}
+.steps li.done span{border-color:var(--ok);background:var(--ok);color:#fff}
+.iw h2{font-size:clamp(22px,4.4vw,28px);margin-bottom:6px}
+.choice{display:grid;gap:10px;margin:14px 0}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;background:var(--card)}
+.opt input{margin-top:4px;width:20px;height:20px;flex:none;accent-color:var(--teal)}
+.opt small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.opt:has(input:checked){border-color:var(--teal);background:var(--tsoft)}
+.logo-pick{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.lp-prev{width:80px;height:80px;border-radius:18px;background:var(--deep);display:grid;place-items:center;flex:none}
+.prevcard{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.prevcard .pv{background:var(--deep);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.prevcard .pv b{font-size:20px;display:block;overflow-wrap:anywhere}.prevcard .pv small{color:#d8eef0;font-size:13.5px;display:block}
+.prevcard .pd{background:linear-gradient(90deg,#E76F51,#F4A261);color:#fff;font-weight:700;text-align:center;padding:8px 10px;font-size:14px}
+.chk{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.chk li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.chk li::before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;box-sizing:border-box}
+.chk li.run::before{border-color:var(--teal);border-top-color:transparent;animation:spin .8s linear infinite}
+.chk li.ok::before{content:"✓";border:0;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+.chk li.ko::before{content:"!";border:0;background:var(--ko);color:#fff;display:grid;place-items:center;font-weight:800}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<main id="view" aria-live="polite"></main>
+
+<style>
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--mut);margin-bottom:10px}
+.crumbs a{text-decoration:none}
+.part{margin-top:18px}
+.part>h3{display:flex;gap:10px;align-items:center;margin-bottom:4px}
+.part>h3 .num{width:32px;height:32px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:15px;flex:none}
+.li{display:flex;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.li .k{flex:0 0 2.4em;font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px}
+.li .tt{flex:1}
+.li .meta{display:block;font-size:13px;color:var(--mut)}
+.li .done{margin-left:auto;color:var(--ok);font-size:13px;font-weight:700;white-space:nowrap}
+.lesson h1{font-size:clamp(26px,5.2vw,38px);font-weight:750;letter-spacing:-.3px;margin:4px 0 10px}
+.lesson .metas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.obj{background:var(--soft);border-radius:14px;padding:12px 16px;margin:0 0 18px}
+.obj b{display:block;margin-bottom:4px;color:var(--teal)}
+.obj ul,.ret ul,.pie ul{margin:0;padding-left:20px}
+.body h2{font-size:22px;margin:26px 0 10px}
+.body h3{font-size:18px;margin:20px 0 8px}
+.body p{margin:0 0 12px}
+.body ul,.body ol{margin:0 0 12px;padding-left:22px}
+.body li{margin-bottom:4px}
+.body pre{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;white-space:pre;margin:0 0 14px}
+.body code{font:0.92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:5px}
+.body pre code{background:none;padding:0}
+.body table{border-collapse:collapse;width:100%;font-size:15px;margin:0 0 14px}
+.body th,.body td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.body th{background:var(--soft)}
+.bx{border-radius:14px;padding:12px 16px;margin:0 0 14px;border:1.5px solid var(--line)}
+.bx .bt{font-weight:800;margin:0 0 6px}
+.bx p:last-child,.bx ul:last-child{margin-bottom:0}
+.bx.def{background:var(--tsoft);border-color:var(--teal)}.bx.def .bt{color:var(--teal)}
+.bx.ex{background:var(--asoft);border-color:var(--acc)}.bx.ex .bt{color:var(--acc)}
+.bx.att{background:var(--kosoft);border-color:var(--ko)}.bx.att .bt{color:var(--ko)}
+.bx.astuce,.bx.methode{background:var(--oksoft);border-color:var(--ok)}.bx.astuce .bt,.bx.methode .bt{color:var(--ok)}
+.bx.concours{background:var(--msoft);border-color:var(--m)}.bx.concours .bt{color:var(--m)}
+.bx.info{background:var(--soft)}
+.dia{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:8px;margin:0 0 6px;position:relative;cursor:zoom-in}
+.dia svg{display:block;width:100%;height:auto}
+.cap{font-size:14px;color:var(--mut);margin:0 0 18px;text-align:center}
+.zoomb{position:absolute;right:8px;bottom:8px;border:1px solid var(--line);background:#fff;color:#0e4d55;border-radius:10px;padding:6px 10px;font-size:13.5px;font-weight:700;cursor:pointer}
+.zoom{position:fixed;inset:0;z-index:60;background:rgba(5,20,22,.92);display:flex;flex-direction:column}
+.zoom .bar2{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;color:#fff;font-size:14px}
+.zoom .pan{flex:1;overflow:auto;padding:0 12px 16px}
+.zoom .pan div{background:#fff;border-radius:12px;padding:8px;width:max(100%,980px)}
+.zoom .pan svg{display:block;width:100%;height:auto}
+.ret{background:var(--oksoft);border-radius:14px;padding:12px 16px;margin:18px 0 12px}
+.ret b{color:var(--ok)}
+.pie{background:var(--kosoft);border-radius:14px;padding:12px 16px;margin:0 0 12px}
+.pie b{color:var(--ko)}
+.exo{border:1.5px dashed var(--acc);border-radius:14px;padding:12px 16px;margin:0 0 12px}
+.exo>b{color:var(--acc)}
+.exo details summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:44px;display:flex;align-items:center}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;margin:20px 0 8px}
+.pager .btn{padding:10px 12px;white-space:nowrap}
+.pager .c{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums;text-align:center}
+.search{width:100%;font-size:17px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+.gl dt{font-weight:700;margin-top:14px}
+.gl dd{margin:2px 0 0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+mark{background:var(--asoft);color:inherit;border-radius:3px}
+.day{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.day .dn{width:52px;height:52px;border-radius:14px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;color:var(--teal);font-size:20px;line-height:1}
+.day .dn small{font-size:11px;font-weight:600;color:var(--mut)}
+.day.ok .dn{background:var(--oksoft);color:var(--ok)}
+.day.now .dn{background:var(--teal);color:#fff}.day.now .dn small{color:#e0f4f5}
+.day ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.day .dl{text-decoration:none}
+.day .dl.r{color:var(--ok)}
+</style>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;cursor:pointer;min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.seg{display:inline-grid;grid-auto-flow:column;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:var(--card);padding:10px 14px;min-height:44px;cursor:pointer;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:12px 0}
+.row label{font-size:15px}
+.cfg{margin-top:14px;display:grid;gap:4px}
+.qbar{height:6px;background:var(--soft);border-radius:99px;overflow:hidden;margin:4px 0 12px}
+.qbar i{display:block;height:100%;background:var(--teal)}
+.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+.qhead .pill{font-weight:600}
+.qhead .k{margin-left:auto;font-variant-numeric:tabular-nums}
+.qt{font-size:clamp(18px,3.6vw,21px);font-weight:650;line-height:1.4;margin:8px 0 14px;white-space:pre-line}
+.qt .blank{display:inline-block;min-width:4.5em;border-bottom:2.5px solid var(--acc);margin:0 3px;color:var(--acc);text-align:center;font-weight:800}
+.ctx{background:var(--msoft);border-radius:14px;padding:12px 16px;margin:6px 0 14px}
+.ctx>b{color:var(--m);display:block;margin-bottom:4px}
+.ctx p{margin:0;white-space:pre-line}
+pre.code{margin:0 0 14px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;white-space:pre;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:430px){pre.code,.body pre{font-size:12.5px;padding:10px}}
+.qimg{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:6px;margin:0 0 14px;max-width:460px}
+.qimg svg{display:block;width:100%;height:auto}
+.opts{display:grid;gap:10px}
+.opts.im{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.vf{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;min-height:54px}
+.opt .l{flex:0 0 30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;background:var(--tsoft);color:var(--teal)}
+.opt .x{padding-top:3px;overflow-wrap:anywhere}
+.opts.vf .opt{justify-content:center;font-size:18px;font-weight:750}
+.opts.im .opt{flex-direction:column;align-items:stretch;padding:8px;gap:6px}
+.opts.im .opt .l{align-self:flex-start;flex:0 0 auto;width:30px}
+.opts.im .opt .x{padding:0;background:var(--paper);border-radius:10px}
+.opts.im .opt svg{display:block;width:100%;height:auto}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt.sel{border-color:var(--teal);background:var(--tsoft)}
+.opt.good{border-color:var(--ok);background:var(--oksoft)}
+.opt.good .l{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--ko);background:var(--kosoft)}
+.opt.bad .l{background:var(--ko);color:#fff}
+.opt:disabled{cursor:default}
+.ans{width:100%;font-size:17px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+textarea.ans{min-height:140px;font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
+.fld{display:grid;gap:4px;margin:0 0 12px}
+.fld label,.fld .lb{font-size:14.5px;font-weight:700}
+.fld input,.fld select,.fld textarea{width:100%;font-size:16px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+.fld textarea{min-height:90px;font:14px/1.45 ui-monospace,Menlo,Consolas,monospace}
+.hint{font-size:14px;color:var(--mut);margin:6px 0 0}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;border:1.5px solid}
+.fb.ok{background:var(--oksoft);border-color:var(--ok)}
+.fb.ko{background:var(--kosoft);border-color:var(--ko)}
+.fb.mid{background:var(--asoft);border-color:var(--acc)}
+.fb b.v{display:block;margin-bottom:4px}
+.fb.ok b.v{color:var(--ok)}.fb.ko b.v{color:var(--ko)}.fb.mid b.v{color:var(--acc)}
+.fb p{margin:4px 0 0}
+.fb pre{margin:8px 0 0;white-space:pre;overflow-x:auto;background:var(--card);border-radius:10px;padding:10px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.acts .grow{flex:1 1 auto}
+.navq{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:10px}
+.navq button{min-height:40px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:13.5px;font-variant-numeric:tabular-nums}
+.navq button.a{background:var(--tsoft);border-color:var(--teal)}
+.navq button.c{outline:2px solid var(--acc)}
+details.sum>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.score{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.score .big{font-size:clamp(48px,12vw,72px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.score .of{font-size:20px;color:#d8eef0}
+.err{border:1px solid var(--line);border-left:5px solid var(--ko);border-radius:0 14px 14px 0;padding:12px 14px;margin:10px 0;background:var(--card)}
+.err.g{border-left-color:var(--ok)}
+.err.p{border-left-color:var(--acc)}
+.err .q{font-weight:650;margin-bottom:6px;white-space:pre-line}
+.err .l{font-size:15px;margin:3px 0}
+.err .e{font-size:14.5px;color:var(--mut);margin-top:6px}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px;max-width:440px}
+.mini div{font-size:13px;color:var(--mut)}
+.mini svg{display:block;width:100%;height:auto;background:var(--paper);border-radius:8px;border:1px solid var(--line)}
+table.h{width:100%;border-collapse:collapse;font-size:14.5px}
+table.h th,table.h td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+table.h td.n,table.h th.n{text-align:right;font-variant-numeric:tabular-nums}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal .card{max-width:460px;width:100%;max-height:90vh;overflow:auto}
+.login{max-width:440px;margin:0 auto}
+.msg{border-radius:12px;padding:10px 12px;margin:10px 0;font-size:15px}
+.msg.ko{background:var(--kosoft);color:var(--ko)}
+.msg.ok{background:var(--oksoft);color:var(--ok)}
+.msg.inf{background:var(--soft)}
+.copybox{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px;max-height:160px;overflow:auto;user-select:all}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.lrow .nm{font-weight:700}
+.lrow .sub{font-size:13.5px;color:var(--mut)}
+.lrow .badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.ccheck{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ccheck input[type=checkbox]{width:22px;height:22px}
+.ccheck select{font-size:15px;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--card)}
+</style>
+
+<footer class="foot" id="foot"><div class="wrap band">
+<p><b>Aide.</b> <a href="guide/index.html">Guide d'utilisation</a> : se connecter, lire les leçons, passer les épreuves, suivre ses progrès.</p>
+<p><b>À propos.</b> Cours et questions rédigés pour apprendre et préparer examens, concours, certifications et recrutements (informatique, bureautique, données, Power BI, cybersécurité…). Les faits datés ont été vérifiés en décembre 2026 : vérifie-les avant le jour J, car les noms et les versions changent.</p>
+<p>Les schémas sont des dessins originaux créés pour ces cours. Les cours d'un apprenant ne s'ouvrent qu'avec son compte : chacun est chiffré.</p>
+</div></footer>
+<script src="config.js"></script>
+<script src="data/catalogue.js"></script>
+<script>
+{
+/* =====================================================================
+   e-Formation — cœur de l'application
+   Chiffrement, comptes, session, chargement des cours, progression, synchronisation.
+   ===================================================================== */
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const isSvg = s => typeof s === 'string' && s.startsWith('<svg');
+const CAT = window.CATALOGUE || {cours: [], chunks: {}, pdfs: {}, tronc: {domaines: []}};
+const CONF0 = window.PLATEFORME_CONFIG || {};
+const NIV = {L: 'Licence', M: 'Master'};
+const ITER_AUTH = CAT.iterAuth || 100000, ITER_WRAP = CAT.iterWrap || 150000;
+const PARTS = ['Les maths utiles', 'Le basique', 'Les notions essentielles', 'Les notions avancées'];
+const PARTCOL = ['#6B7B83', '#2A9D6F', '#0E7C86', '#6D4A8F'];
+
+/* ---------------- stockage local (protégé : le navigateur peut le refuser) ---------------- */
+const mkStore = area => ({
+  get(k, d) { try { const v = area().getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { area().setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k) { try { area().removeItem(k); } catch (e) {} }
+});
+const LS = mkStore(() => window.localStorage);
+const SSn = mkStore(() => window.sessionStorage);
+
+/* ---------------- identité de la plateforme (nom, slogan, devise, logo) ---------------- */
+const LOGO_MAX = 300 * 1024;
+const LOGO_TYPES = ['image/svg+xml', 'image/png', 'image/jpeg', 'image/webp', 'image/gif'];
+/* Un logo venu de l'appareil ou du serveur n'est accepté que sous forme d'image encodée (data:image/…). */
+const okLogo = u => { u = String(u || '').trim(); return /^data:image\/(svg\+xml|png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(u) && u.length < 460000 ? u : ''; };
+/* config.js peut aussi désigner un fichier du site (logo.svg) ou une adresse https. */
+const okLogoConf = u => {
+  u = String(u || '').trim();
+  if (okLogo(u)) return u;
+  return /^(https:\/\/[^\s"'<>()]+|[A-Za-z0-9_\-][A-Za-z0-9_\-\/.]*)\.(svg|png|jpe?g|webp|gif)(\?[^\s"'<>()]*)?$/i.test(u) && !u.includes('..') ? u : '';
+};
+const ident = () => LS.get('pci-ident', {});
+/* Ancien nom par défaut (versions « Prépa Concours Informatique ») : un ancien config.js ou d'anciens
+   réglages de l'appareil qui le contiennent encore laissent place au nouveau nom. Un nom choisi
+   avec la carte Identité (marque idv) ou enregistré sur le serveur est toujours respecté. */
+const legacyNom = v => String(v || '').trim().toLowerCase() === 'prépa concours informatique';
+const cfg = () => {
+  const def = {nom: CAT.nom || 'e-Formation', slogan: CAT.slogan || '', devise: CAT.devise || '', logo: '', serveur: ''};
+  const c = Object.assign({}, def, CONF0);
+  if (CONF0.installee === undefined && legacyNom(c.nom)) c.nom = def.nom;
+  c.logo = okLogoConf(c.logo);
+  const s = ident(), l = LS.get('pci-cfg', {});
+  for (const src of [s, l]) {
+    for (const k of ['nom', 'slogan', 'devise']) {
+      if (typeof src[k] !== 'string' || !src[k].trim()) continue;
+      if (k === 'nom' && src === l && !l.idv && legacyNom(src[k])) continue;
+      c[k] = src[k].trim();
+    }
+    // un logo vide ici laisse la place à celui de config.js (par exemple "logo.svg" déposé sur le site)
+    if (typeof src.logo === 'string' && src.logo && (src === l || s.maj)) c.logo = okLogo(src.logo) || c.logo;
+  }
+  if (l.serveur) c.serveur = l.serveur;
+  return c;
+};
+const serverURL = rec => (LS.get('pci-cfg', {}).serveur || CONF0.serveur || (rec && rec.srv) || (SES && SES.rec && SES.rec.srv) || '').trim();
+/* La plateforme est-elle déjà installée ? (indices connus sans Internet) */
+const installedHint = () => CONF0.installee === true || ident().installee === true
+  || Object.keys(LS.get('pci-comptes', {})).length > 0 || !!LS.get('pci-last', '');
+/* L'assistant d'installation s'ouvre tout seul seulement sur un site neuf : le config.js livré
+   contient "installee": false. Un ancien config.js (sans ce champ) ou un config.js absent
+   mènent à la page de connexion, qui garde le lien « Première installation ». */
+const wizardFirst = () => CONF0.installee === false && !installedHint();
+
+/* ---------------- outils de chiffrement (Web Crypto) ---------------- */
+const TE = new TextEncoder(), TD = new TextDecoder();
+const SUB = window.crypto && window.crypto.subtle;
+const b64e = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const hex = u8 => Array.from(u8, b => b.toString(16).padStart(2, '0')).join('');
+const rnd = n => crypto.getRandomValues(new Uint8Array(n));
+async function pbkdf2(pw, salt, iter) {
+  const k = await SUB.importKey('raw', TE.encode(pw), 'PBKDF2', false, ['deriveBits']);
+  return new Uint8Array(await SUB.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt, iterations: iter}, k, 256));
+}
+const aesKey = raw => SUB.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
+async function enc(raw, u8) {
+  const iv = rnd(12), ct = new Uint8Array(await SUB.encrypt({name: 'AES-GCM', iv}, await aesKey(raw), u8));
+  const o = new Uint8Array(12 + ct.length); o.set(iv); o.set(ct, 12); return o;
+}
+async function dec(raw, u8) { return new Uint8Array(await SUB.decrypt({name: 'AES-GCM', iv: u8.slice(0, 12)}, await aesKey(raw), u8.slice(12))); }
+async function hmac(raw, msg) {
+  const k = await SUB.importKey('raw', raw, {name: 'HMAC', hash: 'SHA-256'}, false, ['sign']);
+  return new Uint8Array(await SUB.sign('HMAC', k, TE.encode(msg)));
+}
+const chunkKey = (M, id) => hmac(M, 'chunk:' + id);
+const adminWrapKey = M => hmac(M, 'admin-wrap');
+async function gunzip(u8) { return await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }
+async function gzipB64(str) { return b64e(new Uint8Array(await new Response(new Blob([TE.encode(str)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer())); }
+const gunzipB64 = b => gunzip(b64d(b));
+const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+function b32d(s) {
+  s = String(s).toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1').replace(/U/g, 'V');
+  let bits = 0, val = 0; const out = [];
+  for (const c of s) { const v = B32.indexOf(c); if (v < 0) throw new Error('caractère invalide'); val = ((val << 5) | v) & 0xffff; bits += 5; if (bits >= 8) { out.push((val >>> (bits - 8)) & 255); bits -= 8; } }
+  return new Uint8Array(out);
+}
+
+/* ---------------- comptes ----------------
+   Chaque compte a une clé personnelle KL (aléatoire). KL est chiffrée deux fois :
+   avec le mot de passe (wp, pour l'apprenant) et avec la clé maître (wa, pour l'administrateur).
+   Le « paquet » pq, chiffré avec KL, contient les clés des cours attribués.          */
+async function keysFor(M, cours) {
+  const ids = ['commun'].concat(Object.keys(cours || {}).map(c => c + '-' + cours[c]));
+  const o = {};
+  for (const id of ids) if (CAT.chunks[id] || id === 'commun') o[id] = b64e(await chunkKey(M, id));
+  return o;
+}
+async function makeRecord({id, nom, role, cours, pw, M}) {
+  const KL = rnd(32), sa = rnd(16), sw = rnd(16);
+  const bundle = {keys: await keysFor(M, cours)};
+  if (role === 'admin') bundle.m = b64e(M);
+  return {
+    id, nom, role, cours: cours || {}, actif: true,
+    sa: b64e(sa), ve: hex(await pbkdf2(pw, sa, ITER_AUTH)),
+    sw: b64e(sw), wp: b64e(await enc(await pbkdf2(pw, sw, ITER_WRAP), KL)),
+    wa: b64e(await enc(await adminWrapKey(M), KL)),
+    pq: b64e(await enc(KL, TE.encode(JSON.stringify(bundle)))),
+    cree: Date.now(), modifie: Date.now()
+  };
+}
+async function klFromMaster(rec, M) { return dec(await adminWrapKey(M), b64d(rec.wa)); }
+async function recWithCourses(rec, cours, M) {
+  const KL = await klFromMaster(rec, M), bundle = {keys: await keysFor(M, cours)};
+  if (rec.role === 'admin') bundle.m = b64e(M);
+  return Object.assign({}, rec, {cours, pq: b64e(await enc(KL, TE.encode(JSON.stringify(bundle)))), modifie: Date.now()});
+}
+async function recWithPassword(rec, pw, M) {
+  const KL = await klFromMaster(rec, M), sa = rnd(16), sw = rnd(16);
+  return Object.assign({}, rec, {sa: b64e(sa), ve: hex(await pbkdf2(pw, sa, ITER_AUTH)), sw: b64e(sw), wp: b64e(await enc(await pbkdf2(pw, sw, ITER_WRAP), KL)), modifie: Date.now()});
+}
+async function openRecord(rec, pw) {
+  let KL;
+  try { KL = await dec(await pbkdf2(pw, b64d(rec.sw), ITER_WRAP), b64d(rec.wp)); }
+  catch (e) { throw new Error('Identifiant ou mot de passe incorrect.'); }
+  return {KL, bundle: JSON.parse(TD.decode(await dec(KL, b64d(rec.pq))))};
+}
+const publicRec = r => { const o = Object.assign({}, r); return o; };
+const accessCode = rec => 'PCI1.' + b64e(TE.encode(JSON.stringify(Object.assign({}, rec, {srv: serverURL() || undefined})))).replace(/=+$/, '');
+function readAccessCode(code) {
+  code = String(code || '').trim().replace(/\s+/g, '');
+  if (!code.startsWith('PCI1.')) throw new Error('Ce code d\'accès n\'est pas valide.');
+  let b = code.slice(5); while (b.length % 4) b += '=';
+  const rec = JSON.parse(TD.decode(b64d(b)));
+  if (!rec.id || !rec.wp || !rec.pq) throw new Error('Ce code d\'accès est incomplet.');
+  return rec;
+}
+const genPassword = () => { const A = 'abcdefghjkmnpqrstuvwxyz', D = '23456789'; const r = rnd(10); let s = ''; for (let i = 0; i < 8; i++) s += (i === 4 || i === 7 ? D : A)[r[i] % (i === 4 || i === 7 ? D.length : A.length)]; return s.slice(0, 4) + '-' + s.slice(4); };
+const slugId = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.+|\.+$/g, '').slice(0, 30);
+
+/* ---------------- serveur (Google Apps Script) ---------------- */
+async function api(action, payload, rec) {
+  const url = serverURL(rec);
+  if (!url) throw Object.assign(new Error('Aucun serveur configuré.'), {net: true});
+  let r;
+  try {
+    r = await fetch(url, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(Object.assign({action}, payload || {})), redirect: 'follow'});
+  } catch (e) { throw Object.assign(new Error('Serveur injoignable.'), {net: true}); }
+  let j;
+  try { j = await r.json(); } catch (e) { throw Object.assign(new Error('Réponse du serveur illisible.'), {net: true}); }
+  if (!j || !j.ok) throw Object.assign(new Error((j && j.msg) || 'Erreur du serveur.'), {code: j && j.err});
+  return j;
+}
+const adminAuth = () => ({aid: SES.rec.id, ave: SES.ve});
+
+/* Demande au serveur s'il a déjà un administrateur, et l'identité choisie (nom, slogan, logo).
+   Le logo n'est renvoyé que s'il a changé depuis la dernière fois (date « maj »). */
+async function refreshStatut() {
+  if (!serverURL()) return null;
+  const s = ident();
+  let j;
+  try { j = await api('statut', {maj: s.maj || 0}); } catch (e) { return null; }   // hors ligne, ou ancien Code.gs
+  const o = Object.assign({}, s, {installee: !!j.installee, vu: Date.now()});
+  let changed = false;
+  if (j.identite) {
+    for (const k of ['nom', 'slogan', 'devise', 'logo', 'maj']) {
+      if (j.identite[k] !== undefined && o[k] !== j.identite[k]) { o[k] = j.identite[k]; changed = true; }
+    }
+  }
+  LS.set('pci-ident', o);
+  return {installee: !!j.installee, changed};
+}
+
+/* Enregistre l'identité : sur le serveur s'il y en a un (tous les apprenants la verront), sinon sur cet appareil. */
+async function saveIdentity(o) {
+  const clean = {nom: String(o.nom || '').trim().slice(0, 60) || 'e-Formation', slogan: String(o.slogan || '').trim().slice(0, 240),
+    devise: String(o.devise || '').trim().slice(0, 120), logo: okLogo(o.logo)};
+  if (serverURL() && SES && SES.admin) {
+    const j = await api('identite', Object.assign(adminAuth(), {identite: clean}));
+    LS.set('pci-ident', Object.assign(ident(), clean, {maj: j.maj || Date.now(), installee: true}));
+    const l = LS.get('pci-cfg', {}); ['nom', 'slogan', 'devise', 'logo'].forEach(k => delete l[k]); LS.set('pci-cfg', l);
+    return 'serveur';
+  }
+  LS.set('pci-cfg', Object.assign(LS.get('pci-cfg', {}), clean, {idv: 2}));
+  return 'appareil';
+}
+
+/* ---------------- session ---------------- */
+let SES = null;   // {rec, KL, keys, M, ve, admin}
+const DATA = {};  // contenus déchiffrés : id -> objet
+window.__CHUNKS = window.__CHUNKS || {}; window.__PDFS = window.__PDFS || {};
+window.__chunk = (id, b) => { window.__CHUNKS[id] = b; };
+window.__pdf = (id, b) => { window.__PDFS[id] = b; };
+async function startSession(rec, KL, bundle, ve, remember) {
+  const keys = {};
+  for (const id in bundle.keys || {}) keys[id] = b64d(bundle.keys[id]);
+  SES = {rec, KL, keys, M: bundle.m ? b64d(bundle.m) : null, ve, admin: rec.role === 'admin'};
+  const s = {id: rec.id, kl: b64e(KL), ve};
+  if (remember) { LS.set('pci-ses', s); SSn.del('pci-ses'); } else { SSn.set('pci-ses', s); LS.del('pci-ses'); }
+  LS.set('pci-last', rec.id);
+  loadP(rec.id);
+}
+async function restoreSession() {
+  const s = SSn.get('pci-ses', null) || LS.get('pci-ses', null);
+  if (!s) return false;
+  const rec = (LS.get('pci-comptes', {}))[s.id];
+  if (!rec) return false;
+  try {
+    const KL = b64d(s.kl), bundle = JSON.parse(TD.decode(await dec(KL, b64d(rec.pq))));
+    await startSession(rec, KL, bundle, s.ve, !!LS.get('pci-ses', null));
+    return true;
+  } catch (e) { SSn.del('pci-ses'); LS.del('pci-ses'); return false; }
+}
+function cacheRecord(rec) { const all = LS.get('pci-comptes', {}); all[rec.id] = rec; LS.set('pci-comptes', all); }
+function dropRecord(id) { const all = LS.get('pci-comptes', {}); delete all[id]; LS.set('pci-comptes', all); }
+function logout() {
+  syncNow().finally(() => {
+    SSn.del('pci-ses'); LS.del('pci-ses'); SES = null; P = null;
+    for (const k in DATA) delete DATA[k];
+    go('connexion');
+  });
+}
+
+async function login(id, pw, code, remember) {
+  id = String(id || '').trim().toLowerCase();
+  if (!id || !pw) throw new Error('Saisis ton identifiant et ton mot de passe.');
+  let rec = code ? readAccessCode(code) : (LS.get('pci-comptes', {}))[id];
+  if (code && rec.id !== id) throw new Error('Ce code d\'accès appartient à un autre identifiant.');
+  let ve = null, remote = null;
+  const url = serverURL(rec);
+  if (url && navigator.onLine !== false) {
+    try {
+      const s = await api('salt', {id}, rec);
+      ve = hex(await pbkdf2(pw, b64d(s.sa), ITER_AUTH));
+      const r = await api('login', {id, ve}, rec);
+      rec = Object.assign({srv: rec && rec.srv}, r.compte);
+      remote = r.progression || null;
+    } catch (e) {
+      if (!e.net) {
+        if (e.code === 'inactif') { dropRecord(id); throw new Error('Ce compte est désactivé. Contacte ton administrateur.'); }
+        if (e.code === 'identifiants') throw new Error('Identifiant ou mot de passe incorrect.');
+        throw e;
+      }
+      // serveur injoignable : on continue hors ligne avec le compte gardé sur l'appareil
+    }
+  }
+  if (!rec) throw new Error(url ? 'Identifiant ou mot de passe incorrect (ou serveur injoignable).' : 'Ce compte n\'est pas encore sur cet appareil : connecte-toi à Internet ou colle ton code d\'accès.');
+  if (rec.actif === false) throw new Error('Ce compte est désactivé. Contacte ton administrateur.');
+  const {KL, bundle} = await openRecord(rec, pw);
+  if (!ve) ve = hex(await pbkdf2(pw, b64d(rec.sa), ITER_AUTH));
+  cacheRecord(rec);
+  await startSession(rec, KL, bundle, ve, remember);
+  if (remote && remote.data) { try { mergeP(JSON.parse(await gunzipB64(remote.data))); saveLocal(); } catch (e) {} }
+  return rec;
+}
+
+/* Vérifie la clé maître du kit administrateur ; renvoie ses 32 octets ou lève une erreur claire. */
+async function checkMasterKey(mk) {
+  let M;
+  try { M = b32d(mk).slice(0, 32); } catch (e) { throw new Error('La clé maître contient des caractères invalides.'); }
+  if (M.length < 32) throw new Error('La clé maître est trop courte : copie-la en entier.');
+  try { if (TD.decode(await dec(await chunkKey(M, 'check'), b64d(CAT.check))) !== 'OK') throw 0; }
+  catch (e) { throw new Error('Cette clé maître ne correspond pas à cette plateforme.'); }
+  return M;
+}
+
+async function install({mk, nom, id, pw, srv, code}) {
+  const M = await checkMasterKey(mk);
+  id = slugId(id);
+  if (!id) throw new Error('Choisis un identifiant.');
+  const rec = await makeRecord({id, nom, role: 'admin', cours: {}, pw, M});
+  if (srv) {
+    const c = LS.get('pci-cfg', {}); c.serveur = srv.trim(); LS.set('pci-cfg', c);
+    await api('setup', {code: String(code || '').trim(), compte: rec});
+  }
+  cacheRecord(rec);
+  const {KL, bundle} = await openRecord(rec, pw);
+  await startSession(rec, KL, bundle, rec.ve, true);
+  return rec;
+}
+
+/* ---------------- chargement des contenus chiffrés ---------------- */
+const loadScript = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => ko(new Error('Fichier introuvable : ' + src)); document.head.appendChild(s); });
+async function keyFor(id) {
+  if (!SES) return null;
+  if (SES.keys[id]) return SES.keys[id];
+  if (SES.M) return (SES.keys[id] = await chunkKey(SES.M, id));
+  return null;
+}
+async function getChunk(id) {
+  if (DATA[id]) return DATA[id];
+  const key = await keyFor(id);
+  if (!key) throw new Error('Ce cours ne fait pas partie de ton programme.');
+  if (!window.__CHUNKS[id]) { if (!CAT.chunks[id]) throw new Error('Cours introuvable : ' + id); await loadScript(CAT.chunks[id]); }
+  const d = JSON.parse(await gunzip(await dec(key, b64d(window.__CHUNKS[id]))));
+  delete window.__CHUNKS[id];
+  prep(d);
+  return (DATA[id] = d);
+}
+function prep(d) {
+  d.QBY = {}; d.items = [];
+  (d.questions || []).forEach(q => {
+    if (q.k === 'cas') {
+      const lines = q.q.split('\n');
+      q.titre = lines[0]; q.ctx = lines.slice(1).join('\n');
+      q.sub.forEach((s, i) => { const it = Object.assign({}, s, {id: q.id + '.' + (i + 1), d: q.d, lvl: q.lvl, cas: q.id, casT: q.titre, ctx: q.ctx, ctxCode: q.code}); d.QBY[it.id] = it; });
+      d.QBY[q.id] = q;
+    } else { d.QBY[q.id] = q; d.items.push(q); }
+  });
+  d.cases = (d.questions || []).filter(q => q.k === 'cas');
+  d.order = [];
+  (d.parties || d.modules || []).forEach(p => p.lecons.forEach(l => d.order.push(l)));
+}
+const courseMeta = cid => CAT.cours.find(c => c.id === cid);
+const chunkOf = (cid, lvl) => cid === 'commun' ? 'commun' : cid + '-' + lvl;
+function myCourses() {
+  if (!SES) return [];
+  if (SES.M) { const lv = LS.get('pci-admin-lvl', {}); return CAT.cours.filter(c => c.dispo).map(c => ({c, lvl: lv[c.id] || 'L'})); }
+  return Object.keys(SES.rec.cours || {}).map(cid => ({c: courseMeta(cid), lvl: SES.rec.cours[cid]})).filter(x => x.c && x.c.dispo);
+}
+const levelOf = cid => { const x = myCourses().find(x => x.c.id === cid); return x ? x.lvl : 'L'; };
+async function preloadMine() { await getChunk('commun'); for (const x of myCourses()) { try { await getChunk(chunkOf(x.c.id, x.lvl)); } catch (e) {} } }
+
+/* ---------------- progression ---------------- */
+let P = null;
+const defP = () => ({v: 1, upd: 0, read: {}, seen: {}, hist: [], cur: null, done: null, prefs: {fb: 'imm', chrono: false, unseen: true}, last: {}, sync: 0, dirty: false});
+function loadP(id) { P = Object.assign(defP(), LS.get('pci-prog-' + id, {})); }
+function saveLocal() { if (P && SES) LS.set('pci-prog-' + SES.rec.id, P); }
+function touch() { if (!P) return; P.upd = Date.now(); P.dirty = true; saveLocal(); scheduleSync(); }
+function mergeP(r) {
+  if (!r) return;
+  for (const k in r.read || {}) if (!P.read[k]) P.read[k] = r.read[k];
+  for (const id in r.seen || {}) { const a = P.seen[id], b = r.seen[id]; P.seen[id] = !a ? b : [Math.max(a[0], b[0]), Math.max(a[1], b[1]), (r.upd || 0) > (P.upd || 0) ? b[2] : a[2]]; }
+  const ts = new Set(P.hist.map(h => h.t));
+  (r.hist || []).forEach(h => { if (!ts.has(h.t)) P.hist.push(h); });
+  P.hist.sort((a, b) => b.t - a.t); P.hist = P.hist.slice(0, 120);
+  P.upd = Math.max(P.upd || 0, r.upd || 0);
+}
+const record = (id, ok) => { const s = P.seen[id] || [0, 0, 0]; if (ok) s[0]++; else s[1]++; s[2] = ok ? 1 : 0; P.seen[id] = s; };
+const unrecord = (id, ok) => { const s = P.seen[id]; if (!s) return; if (ok) s[0] = Math.max(0, s[0] - 1); else s[1] = Math.max(0, s[1] - 1); };
+function markRead(lid) { if (!P.read[lid]) { P.read[lid] = Date.now(); touch(); } }
+
+/* résumé d'un cours : leçons lues et réussite par domaine */
+function courseSummary(d) {
+  const dom = {};
+  (d.domaines || []).forEach(x => dom[x.id] = [0, 0, 0, 0]);
+  dom.maths = [0, 0, 0, 0];
+  d.order.forEach(lid => { const l = d.lecons[lid]; if (!l) return; if (!dom[l.dom]) dom[l.dom] = [0, 0, 0, 0]; dom[l.dom][1]++; if (P.read[lid]) dom[l.dom][0]++; });
+  for (const id in P.seen) { const q = d.QBY[id]; if (!q || q.k === 'cas' || !dom[q.d]) continue; dom[q.d][2] += P.seen[id][0]; dom[q.d][3] += P.seen[id][1]; }
+  let lr = 0, lt = 0, ok = 0, ko = 0;
+  for (const k in dom) { lr += dom[k][0]; lt += dom[k][1]; ok += dom[k][2]; ko += dom[k][3]; }
+  return {lecons: [lr, lt], reussite: [ok, ko], dom};
+}
+function planDay(d) {
+  if (!d.plan) return 0;
+  for (const day of d.plan) { if (day.items.some(it => !P.read[it.l])) return day.jour; }
+  return d.plan.length;
+}
+async function fullSummary() {
+  const out = {maj: Date.now(), cours: {}};
+  for (const x of myCourses()) {
+    if (SES.M && !(SES.rec.cours || {})[x.c.id]) continue;
+    try {
+      const d = await getChunk(chunkOf(x.c.id, x.lvl)), s = courseSummary(d);
+      const notes = P.hist.filter(h => h.c === x.c.id).slice(0, 5).map(h => Math.round(h.ok / h.n * 200) / 10);
+      out.cours[x.c.id] = Object.assign(s, {niv: x.lvl, jour: planDay(d), notes, nb: P.hist.filter(h => h.c === x.c.id).length, derniere: (P.hist.find(h => h.c === x.c.id) || {}).t || 0});
+    } catch (e) {}
+  }
+  try { const c = await getChunk('commun'), s = courseSummary(c); out.commun = {lecons: s.lecons, reussite: s.reussite}; } catch (e) {}
+  return out;
+}
+
+/* ---------------- synchronisation ---------------- */
+let syncTimer = null, syncState = 'none', syncMsg = '';
+function scheduleSync(delay) { if (!SES || !serverURL()) return; clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, delay == null ? 4000 : delay); }
+async function syncNow() {
+  clearTimeout(syncTimer);
+  if (!SES || !P || !P.dirty || !serverURL()) { syncBadge(); return; }
+  try {
+    const data = await gzipB64(JSON.stringify({read: P.read, seen: P.seen, hist: P.hist, upd: P.upd}));
+    const resume = await fullSummary();
+    await api('save', {id: SES.rec.id, ve: SES.ve, data, resume, upd: P.upd});
+    P.dirty = false; P.sync = Date.now(); saveLocal(); syncState = 'ok'; syncMsg = '';
+  } catch (e) { syncState = e.net ? 'off' : 'err'; syncMsg = e.message; }
+  syncBadge();
+}
+function syncBadge() {
+  const d = $('#syncdot'); if (!d) return;
+  if (!SES || !serverURL()) { d.className = 'dot none'; return; }
+  const st = P && P.dirty ? (syncState === 'err' ? 'err' : 'off') : 'ok';
+  d.className = 'dot ' + (st === 'ok' ? '' : st);
+  d.title = st === 'ok' ? 'Progression synchronisée' + (P && P.sync ? ' (' + dateFr(P.sync) + ')' : '') : st === 'err' ? 'Synchronisation refusée : ' + syncMsg : 'En attente de connexion : la progression sera envoyée plus tard';
+}
+window.addEventListener('online', () => scheduleSync(800));
+document.addEventListener('visibilitychange', () => { if (document.hidden) { saveLocal(); if (P && P.dirty) syncNow(); } });
+
+/* ---------------- petits outils ---------------- */
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmtT = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ' h ' + String(m).padStart(2, '0') : m) + ' min ' + String(x).padStart(2, '0'); };
+const clock = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(x).padStart(2, '0'); };
+const n20 = (ok, n) => n ? Math.round(ok / n * 200) / 10 : 0;
+const frNum = v => String(v).replace('.', ',');
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const mention = v => v >= 16 ? 'Très bien' : v >= 14 ? 'Bien' : v >= 12 ? 'Assez bien' : v >= 10 ? 'Passable' : 'À retravailler';
+const dateFr = t => { if (!t) return '–'; const d = new Date(t); return d.toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'}) + ' ' + d.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'}); };
+const barHTML = (label, a, b, sub, col) => { const p = pct(a, b); return `<div class="bar"><span class="t" title="${esc(label)}">${esc(label)}</span><span class="tr"><i style="width:${p}%;background:${col || 'var(--teal)'}"></i></span><span class="v">${b ? p + ' %' : '–'}</span>${sub ? `<span class="sub">${sub}</span>` : ''}</div>`; };
+const okCol = (p, n) => !n ? 'var(--teal)' : p >= 70 ? 'var(--ok)' : p >= 50 ? 'var(--acc)' : 'var(--ko)';
+
+/* ---------------- correction des réponses écrites ---------------- */
+const SUP = {'²': '2', '³': '3', '₂': '2', '¹': '1', '⁰': '0'};
+const norm = s => String(s || '').replace(/[²³₂¹⁰]/g, c => SUP[c]).replace(/[−–]/g, '-').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[«»“”"]/g, '').replace(/\s+/g, ' ').trim().replace(/[.;!]+$/, '').trim();
+const numish = s => /^-?[\d\s]+([.,]\d+)?$/.test(s);
+const canon = s => { let x = norm(s); if (numish(x)) x = x.replace(/\s/g, '').replace(',', '.'); return x; };
+const loose = s => canon(s).replace(/[^a-z0-9]/g, '');
+function matchOne(list, v) {
+  if (!list || !list.length || !String(v || '').trim()) return false;
+  const a = canon(v), b = loose(v);
+  // comparaison « souple » (sans ponctuation) seulement pour du texte : jamais pour une adresse IP, une heure ou une version
+  const structured = x => /\d[.:]\d|:/.test(norm(x));
+  if (list.some(x => { const c = canon(x), d = loose(x); return a === c || (!numish(norm(x)) && !structured(x) && b && d && b === d); })) return true;
+  const m = norm(v).match(/^(-?\d[\d\s]*(?:[.,]\d+)?)\s*(%|[a-z][a-z\s'\/-]{0,24})$/);
+  if (!m) return false;
+  const n = canon(m[1]);
+  return list.some(x => numish(norm(x)) && canon(x) === n);
+}
+function autoOk(q, v) {
+  if (q.k === 'tc') return Array.isArray(v) && q.ans.every((acc, i) => matchOne(acc, v[i]));
+  return matchOne(q.ans, v);
+}
+
+/* =====================================================================
+   Identité de la plateforme : logo, illustration animée, bandeau de devise
+   ===================================================================== */
+
+/* Logo par défaut : un livre ouvert (dessin original). */
+const LOGO_DEFAUT = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgDef" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4A261"/><stop offset="1" stop-color="#E76F51"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lgDef)"/><path d="M10 15.5c4.6-1.8 9.2-1.4 14 1.6 4.8-3 9.4-3.4 14-1.6v18.8c-4.6-1.6-9.2-1.2-14 1.8-4.8-3-9.4-3.4-14-1.8z" fill="#fff"/><path d="M24 17.4v18.4" stroke="#E76F51" stroke-width="2.2" stroke-linecap="round"/><path d="M14 21.5c2.6-.7 5-.5 7 .6M14 26c2.6-.7 5-.5 7 .6M27 22.1c2-1.1 4.4-1.3 7-.6M27 26.6c2-1.1 4.4-1.3 7-.6" stroke="#2A9D8F" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>';
+
+/* Logo choisi par l'administrateur (image, jamais du code) ou logo par défaut. */
+const logoHTML = (c, cls) => c && c.logo
+  ? `<img class="logo ${cls || ''}" src="${esc(c.logo)}" alt="Logo ${esc(c.nom)}" decoding="async">`
+  : `<span class="logo ${cls || ''}">${LOGO_DEFAUT}</span>`;
+
+/* Grande illustration animée : une personne qui lit (dessin original).
+   Les animations sont en CSS (voir shell.html) et s'arrêtent si l'appareil demande moins d'animations. */
+const READER_SVG = `<svg class="reader" viewBox="0 0 360 300" role="img" aria-label="Une personne lit un livre : connecte-toi pour reprendre ton apprentissage">
+<defs><radialGradient id="rdHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="rdPg" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6f2f2"/></linearGradient></defs>
+<circle cx="180" cy="150" r="140" fill="url(#rdHalo)"/>
+<g fill="#FFD166"><path class="rd-tw t1" d="M58 78l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="rd-tw t2" d="M304 120l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4z"/><path class="rd-tw t3" d="M84 196l2 4.6 4.6 2-4.6 2-2 4.6-2-4.6-4.6-2 4.6-2z"/><path class="rd-tw t4" d="M286 204l2 4.6 4.6 2-4.6 2-2 4.6-2-4.6-4.6-2 4.6-2z"/></g>
+<g class="rd-bulb"><circle class="rd-glow" cx="254" cy="60" r="24" fill="#FFD166"/><circle cx="254" cy="60" r="11.5" fill="#FFD166"/><rect x="248.5" y="70" width="11" height="8" rx="2.5" fill="#E9C46A"/><path d="M254 38v-8M233 45l-6-5M275 45l6-5" stroke="#FFD166" stroke-width="3.2" stroke-linecap="round"/></g>
+<rect x="104" y="252" width="152" height="23" rx="5" fill="#F4A261"/><rect x="104" y="252" width="13" height="23" rx="4" fill="#E76F51"/>
+<rect x="116" y="231" width="130" height="21" rx="5" fill="#EAF6F5"/><path d="M130 241.5h102" stroke="#9cc9c6" stroke-width="2"/>
+<rect x="110" y="212" width="138" height="20" rx="5" fill="#2A9D8F"/><rect x="233" y="212" width="15" height="20" rx="4" fill="#21867a"/>
+<path d="M122 215c0-15 19-24 58-24s58 9 58 24z" fill="#264653"/>
+<ellipse cx="124" cy="215" rx="15" ry="7.5" fill="#183039"/><ellipse cx="236" cy="215" rx="15" ry="7.5" fill="#183039"/>
+<path d="M145 202c-3-40 6-72 19-82 10-7 22-7 32 0 13 10 22 42 19 82z" fill="#E76F51"/>
+<path d="M155 127c-15 9-23 27-21 47" stroke="#E76F51" stroke-width="13" stroke-linecap="round" fill="none"/>
+<path d="M205 127c15 9 23 27 21 47" stroke="#E76F51" stroke-width="13" stroke-linecap="round" fill="none"/>
+<rect x="172" y="108" width="16" height="17" rx="6" fill="#93512F"/>
+<g class="rd-head"><circle cx="180" cy="90" r="25" fill="#A9643F"/>
+<path d="M155 91c-2-21 10-35 27-35 16 0 27 12 25 31-6-11-16-15-28-13-10 1-17 7-24 17z" fill="#2B1D16"/><circle cx="204" cy="62" r="9.5" fill="#2B1D16"/>
+<g class="rd-eyes" fill="#1b1b1b"><ellipse cx="171" cy="96" rx="2.4" ry="2.9"/><ellipse cx="189" cy="96" rx="2.4" ry="2.9"/></g>
+<path d="M174 105q6 4.5 12 0" stroke="#5a2e1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+<circle cx="164" cy="102" r="3.2" fill="#E76F51" opacity=".38"/><circle cx="196" cy="102" r="3.2" fill="#E76F51" opacity=".38"/></g>
+<path d="M124 149l56 9 56-9v40l-56 9-56-9z" fill="#1d5f66"/>
+<path d="M130 151l50 8v35l-50-8z" fill="url(#rdPg)"/><path d="M230 151l-50 8v35l50-8z" fill="#fff"/>
+<path d="M137 160l36 5.6M137 167l36 5.6M137 174l30 4.6" stroke="#b5d3d5" stroke-width="2" stroke-linecap="round"/>
+<path d="M187 165.6l36-5.6M187 172.6l36-5.6M187 179.6l28-4.4" stroke="#b5d3d5" stroke-width="2" stroke-linecap="round"/>
+<path class="rd-flip" d="M180 159l50-8v35l-50 8z" fill="#f4f9f9" stroke="#cfe3e4" stroke-width="1"/>
+<circle cx="134" cy="176" r="8.5" fill="#A9643F"/><circle cx="226" cy="176" r="8.5" fill="#A9643F"/>
+<g class="rd-fly" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-weight="800" text-anchor="middle">
+<text class="f1" x="170" y="150" font-size="21" fill="#FFD166">A</text><text class="f2" x="192" y="150" font-size="19" fill="#8EE3D8">π</text>
+<text class="f3" x="180" y="150" font-size="19" fill="#fff">✓</text><text class="f4" x="160" y="150" font-size="16" fill="#F4A261">★</text></g>
+</svg>`;
+
+/* Petite fusée du bandeau de devise. */
+const ROCKET_SVG = '<svg class="rk" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5c3 .5 5.5 3 6 6-1.6 3.6-4.6 6.6-8 8.4L8.1 13.5C9.9 10.1 12 6.4 14.5 3.5z" fill="#fff"/><circle cx="15.2" cy="8.8" r="1.9" fill="#E76F51"/><path d="M8.1 13.5l-3 .7 2.6-4 2.6-.4M12.5 17.9l-.7 3 4-2.6.4-2.6" fill="#FFD166"/><path class="fl" d="M6.6 15.5c-1.8.6-3 2.4-3.1 5 2.6-.1 4.4-1.3 5-3.1" fill="#FFD166"/></svg>';
+
+const deviseBand = c => c.devise ? `<div class="devise"><div class="wrap">${ROCKET_SVG}<b id="hdevise">${esc(c.devise)}</b></div></div>` : '';
+
+/* Bloc de marque (logo, nom, slogan) en haut des écrans de connexion et d'installation. */
+const brandBlock = c => `<div class="auth-brand">${logoHTML(c, 'lg')}<div><h1 id="hname">${esc(c.nom)}</h1>${c.slogan ? `<p id="hslogan">${esc(c.slogan)}</p>` : ''}</div></div>`;
+
+/* Met à jour le nom, le slogan, la devise et le logo affichés sans redessiner la page. */
+function paintBrand() {
+  const c = cfg();
+  document.title = c.nom;
+  const b = $('#brand'); if (b) b.innerHTML = logoHTML(c, 'sm') + '<span>' + esc(c.nom) + '</span>';
+  const ab = $('.auth-brand'); if (ab) ab.outerHTML = brandBlock(c);
+  const dv = $('#hdevise'); if (dv) dv.textContent = c.devise;
+}
+
+/* Choisir un logo : SVG (même animé), PNG, JPG, WebP ou GIF, 300 Ko au plus. */
+function pickLogo(onOk, onErr) {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = LOGO_TYPES.join(',') + ',.svg';
+  inp.onchange = () => {
+    const f = inp.files && inp.files[0];
+    if (!f) return;
+    const type = LOGO_TYPES.includes(f.type) ? f.type : (/\.svg$/i.test(f.name) ? 'image/svg+xml' : '');
+    if (!type) { onErr('Format refusé : choisis un fichier SVG, PNG, JPG, WebP ou GIF.'); return; }
+    if (f.size > LOGO_MAX) { onErr('Logo trop lourd (' + Math.round(f.size / 1024) + ' Ko) : 300 Ko au plus.'); return; }
+    const r = new FileReader();
+    r.onload = () => { const u = 'data:' + type + ';base64,' + String(r.result).split(',')[1]; okLogo(u) ? onOk(u) : onErr('Fichier illisible.'); };
+    r.onerror = () => onErr('Lecture du fichier impossible.');
+    r.readAsDataURL(f);
+  };
+  inp.click();
+}
+
+/* Texte du fichier config.js à mettre à côté de index.html sur le site. */
+function configJs(o) {
+  const data = {nom: o.nom, slogan: o.slogan || '', devise: o.devise || '', logo: o.logo || '', serveur: o.serveur || '', installee: true};
+  return '// Configuration de la plateforme « ' + String(o.nom).replace(/[\r\n]/g, ' ') + ' ».\n'
+    + '// Fichier créé le ' + new Date().toLocaleDateString('fr-FR') + ' : remplace le fichier config.js du site par celui-ci.\n'
+    + '// « logo » peut aussi être le nom d\'un fichier du site, par exemple "logo.svg".\n'
+    + 'window.PLATEFORME_CONFIG = ' + JSON.stringify(data, null, 2) + ';\n';
+}
+function download(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type: type || 'text/plain'}));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+/* =====================================================================
+   Écrans : connexion, installation, accueil, cours, leçons, plan, progrès, compte
+   ===================================================================== */
+const ICONS = {
+  accueil: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  cours: '<path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z"/><path d="M12 6v14"/>',
+  epreuves: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8l1.5 1.5L13 7"/><path d="M9 14l1.5 1.5L13 13"/><path d="M15 8h1M15 14h1"/>',
+  progres: '<path d="M4 20h16"/><rect x="6" y="11" width="3" height="7"/><rect x="11" y="7" width="3" height="11"/><rect x="16" y="13" width="3" height="5"/>',
+  admin: '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M16 6.5h5M18.5 4v5"/>',
+  compte: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/>'
+};
+let tick = null;
+const stopTick = () => { if (tick) { clearInterval(tick); tick = null; } };
+const setStat = html => { $('#stat').innerHTML = html; };
+const V = html => { $('#view').innerHTML = html; };
+const R = {};
+let curHash = '';
+function go(h) { if (location.hash === '#' + h) render(); else location.hash = h; }
+
+function layout() {
+  const c = cfg();
+  document.title = c.nom;
+  $('#brand').innerHTML = logoHTML(c, 'sm') + '<span>' + esc(c.nom) + '</span>';
+  const tabs = $('#tabs'), who = $('#who');
+  if (!SES) { tabs.hidden = true; who.hidden = true; document.body.classList.add('out'); syncBadge(); return; }
+  document.body.classList.remove('out');
+  const list = ['accueil', 'cours', 'epreuves', 'progres', SES.admin ? 'admin' : 'compte'];
+  const lab = {accueil: 'Accueil', cours: 'Cours', epreuves: 'Épreuves', progres: 'Progrès', admin: 'Admin', compte: 'Compte'};
+  tabs.innerHTML = list.map(t => `<a href="#${t}" data-t="${t}"><svg viewBox="0 0 24 24">${ICONS[t]}</svg>${lab[t]}</a>`).join('');
+  tabs.hidden = false;
+  who.hidden = false; who.textContent = SES.rec.nom || SES.rec.id;
+  who.onclick = () => go('compte');
+  syncBadge();
+}
+
+/* Un seul affichage à la fois : si on change de page pendant un chargement, on réaffiche la dernière page demandée. */
+let rendering = false, renderAgain = false;
+async function render() {
+  if (rendering) { renderAgain = true; return; }
+  rendering = true;
+  try { do { renderAgain = false; await renderOnce(); } while (renderAgain); }
+  finally { rendering = false; }
+}
+async function renderOnce() {
+  stopTick();
+  const h = (location.hash || '').slice(1);
+  layout();
+  setStat('');
+  if (!SES) {
+    document.body.classList.remove('quiz');
+    if (h === 'installation') return R.installation(false);
+    // Première utilisation d'un site neuf : l'installation de l'environnement passe avant la connexion.
+    if (h === 'connexion' || !wizardFirst()) return R.connexion();
+    return R.installation(true);
+  }
+  if (h === 'connexion' || h === 'installation') { history.replaceState(null, '', '#accueil'); return renderOnce(); }
+  document.body.classList.toggle('quiz', h === 'epreuve');
+  let tab = 'accueil', m;
+  try {
+    if ((m = h.match(/^cours-([a-z]+)$/))) { tab = 'cours'; await R.course(m[1]); }
+    else if ((m = h.match(/^lecon-([a-z]+)-([a-z0-9-]+)$/))) { tab = 'cours'; await R.lesson(m[1], m[2]); }
+    else if ((m = h.match(/^plan-([a-z]+)$/))) { tab = 'cours'; await R.plan(m[1]); }
+    else if ((m = h.match(/^glossaire-([a-z]+)$/))) { tab = 'cours'; await R.glossaire(m[1]); }
+    else if ((m = h.match(/^apprenant-([a-z0-9._-]+)$/))) { tab = 'admin'; await R.learner(m[1]); }
+    else if (h === 'tronc') { tab = 'cours'; await R.tronc(); }
+    else if (['cours', 'epreuves', 'epreuve', 'resultats', 'progres', 'compte', 'admin', 'nouveau', 'reglages'].includes(h)) {
+      tab = {cours: 'cours', epreuves: 'epreuves', epreuve: 'epreuves', resultats: 'epreuves', progres: 'progres', compte: SES.admin ? 'admin' : 'compte', admin: 'admin', nouveau: 'admin', reglages: 'admin'}[h];
+      if (['admin', 'nouveau', 'reglages'].includes(h) && !SES.admin) { go('accueil'); return; }
+      await R[h]();
+    } else await R.accueil();
+  } catch (e) {
+    V(`<section class="band"><div class="wrap"><h2>Oups</h2><p>${esc(e.message || e)}</p><a class="btn" href="#accueil">Retour à l'accueil</a></div></section>`);
+  }
+  $$('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === tab));
+  if (curHash !== h) { window.scrollTo(0, 0); curHash = h; }
+}
+
+/* ---------------- connexion ---------------- */
+const KEY_SVG = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path class="kin" d="M10 17l5-5-5-5M15 12H3"/></svg>';
+R.connexion = () => {
+  const c = cfg(), last = LS.get('pci-last', '');
+  V(`<section class="auth"><div class="wrap auth-g">
+    <div class="auth-side">${brandBlock(c)}<div class="reader-box">${READER_SVG}</div></div>
+    <div class="card auth-card">
+      <div class="auth-h"><span class="auth-ico">${KEY_SVG}</span><div><h2>Se connecter</h2><p class="note" style="margin:2px 0 0">Reprends ton apprentissage là où tu l'as laissé.</p></div></div>
+      <form id="lf" autocomplete="on">
+        <div class="fld"><label for="lid">Identifiant</label><input id="lid" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(last)}" required></div>
+        <div class="fld"><label for="lpw">Mot de passe</label><input id="lpw" name="password" type="password" autocomplete="current-password" required></div>
+        <details id="cd"><summary class="note" style="cursor:pointer;min-height:40px;display:flex;align-items:center">J'ai un code d'accès (première connexion sans Internet)</summary>
+          <div class="fld" style="margin-top:6px"><label for="lcode">Code d'accès donné par ton administrateur</label><textarea id="lcode" spellcheck="false" placeholder="PCI1.…"></textarea></div></details>
+        <label class="row" style="margin:6px 0"><input type="checkbox" id="lrem"> Rester connecté sur cet appareil</label>
+        <div id="lmsg"></div>
+        <button class="btn p" style="width:100%" id="lgo">Se connecter</button>
+      </form>
+      <p class="note" style="margin-top:14px">${serverURL() ? 'Serveur de suivi configuré : ta progression est sauvegardée.' : 'Aucun serveur de suivi : la progression reste sur cet appareil.'}</p>
+      <p class="note"><a href="guide/index.html">Guide d'utilisation</a>${installedHint() ? '' : '<span id="linst"> · <a href="#installation">Première installation (administrateur)</a></span>'}</p>
+    </div></div>${deviseBand(c)}</section>`);
+  if (!last) $('#lid').focus({preventScroll: true}); else $('#lpw').focus({preventScroll: true});
+  $('#lf').onsubmit = async e => {
+    e.preventDefault();
+    const b = $('#lgo'); b.disabled = true; b.textContent = 'Vérification…'; $('#lmsg').innerHTML = '';
+    try {
+      await login($('#lid').value, $('#lpw').value, $('#lcode').value.trim(), $('#lrem').checked);
+      b.textContent = 'Ouverture des cours…';
+      await preloadMine();
+      // si l'apprenant a déjà ouvert une autre page pendant le chargement, on l'y laisse
+      const h0 = (location.hash || '').slice(1);
+      if (!h0 || ['connexion', 'installation', 'accueil'].includes(h0)) go(SES.admin ? 'admin' : 'accueil'); else render();
+      scheduleSync(1500);
+    } catch (err) {
+      $('#lmsg').innerHTML = `<div class="msg ko">${esc(err.message || err)}</div>`;
+      b.disabled = false; b.textContent = 'Se connecter';
+    }
+  };
+  // Le serveur peut avoir une identité plus récente (nom, slogan, logo) : on la récupère sans gêner la saisie.
+  refreshStatut().then(r => {
+    if (!r || !$('#lf')) return;
+    if (r.changed) paintBrand();
+    if (r.installee && $('#linst')) $('#linst').remove();   // déjà installée : le lien d'installation ne sert plus
+  });
+};
+
+/* ---------------- installation guidée (première utilisation) ---------------- */
+const IW = {step: 0, mode: 'srv', srv: '', code: '', mk: '', nom: '', id: '', ident: null, srvOk: false};
+const IW_STEPS = ['Serveur', 'Administrateur', 'Identité', 'Terminé'];
+const iwSteps = n => `<ol class="steps" aria-label="Étapes de l'installation">${IW_STEPS.map((t, i) =>
+  `<li class="${i + 1 < n ? 'done' : (i + 1 === n ? 'on' : '')}"${i + 1 === n ? ' aria-current="step"' : ''}><span>${i + 1 < n ? '✓' : i + 1}</span>${t}</li>`).join('')}</ol>`;
+const iwMsg = (t, k) => { const m = $('#imsg'); if (m) m.innerHTML = t ? `<div class="msg ${k || 'ko'}">${t}</div>` : ''; };
+const iwPage = (n, inner) => V(`<section class="band setup"><div class="wrap narrow">${iwSteps(n)}<div class="card iw">${inner}</div></div></section>`);
+
+R.installation = auto => {
+  const c = cfg();
+  if (!IW.ident) IW.ident = {nom: c.nom, slogan: c.slogan, devise: c.devise, logo: okLogo(c.logo)};
+  if (!IW.srv) IW.srv = serverURL();
+  [iwWelcome, iwServer, iwAdmin, iwIdentity][Math.min(IW.step, 3)](auto);
+};
+
+function iwWelcome(auto) {
+  const c = cfg();
+  V(`<section class="auth"><div class="wrap auth-g">
+    <div class="auth-side">${brandBlock(c)}<div class="reader-box">${READER_SVG}</div></div>
+    <div class="card auth-card">
+      <span class="pill">Première utilisation</span>
+      <h2 style="font-size:26px">Installons ta plateforme</h2>
+      <p class="note">Avant la première connexion, on installe tout l'environnement. Compte une dizaine de minutes, le kit administrateur sous la main.</p>
+      <ol class="iw-list">
+        <li><b>Le serveur de suivi</b> Google Sheets, pour suivre tes apprenants à distance (facultatif)</li>
+        <li><b>Ton compte administrateur</b>, avec la clé maître du kit</li>
+        <li><b>L'identité</b> : nom, slogan et logo de ton entreprise, même animé</li>
+      </ol>
+      <div id="imsg"></div>
+      <div class="acts"><button type="button" class="btn p grow" id="iwgo">Commencer l'installation</button></div>
+      <p class="note" style="margin-top:14px"><a href="#connexion">J'ai déjà un compte : me connecter</a> · <a href="guide/installation.html">Guide d'installation</a></p>
+    </div></div>${deviseBand(c)}</section>`);
+  $('#iwgo').onclick = () => { IW.step = 1; R.installation(); };
+  if (auto) refreshStatut().then(r => {
+    if (!r || IW.step !== 0 || !$('#iwgo')) return;
+    if (r.changed) paintBrand();
+    if (r.installee) go('connexion');   // le serveur a déjà un administrateur : place à la connexion
+  });
+}
+
+function iwServer() {
+  iwPage(1, `<h2>Le serveur de suivi</h2>
+    <p class="note">C'est une feuille Google Sheets avec le script <b>Code.gs</b> du kit administrateur : elle garde les comptes et la progression de tes apprenants. Crée-la d'abord avec l'installateur du kit (dossier <code>serveur_clasp</code>) ou à la main, comme l'explique le <a href="guide/installation.html" target="_blank" rel="noopener">guide d'installation</a>.</p>
+    <div class="choice" role="radiogroup" aria-label="Mode de fonctionnement">
+      <label class="opt"><input type="radio" name="iwm" value="srv"${IW.mode === 'srv' ? ' checked' : ''}><span><b>Avec un serveur Google Sheets</b><small>Recommandé : tes apprenants se connectent de partout et tu suis leurs progrès.</small></span></label>
+      <label class="opt"><input type="radio" name="iwm" value="local"${IW.mode === 'local' ? ' checked' : ''}><span><b>Sans serveur pour l'instant</b><small>Tout reste sur cet appareil ; tu donneras des codes d'accès. Tu pourras ajouter le serveur plus tard dans Admin › Réglages.</small></span></label>
+    </div>
+    <div id="iwsrv"${IW.mode === 'local' ? ' hidden' : ''}>
+      <div class="fld"><label for="isrv">Adresse de l'application web (elle finit par /exec)</label><input id="isrv" type="url" spellcheck="false" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(IW.srv)}"></div>
+      <div class="fld"><label for="icode">Code d'installation (en haut de Code.gs et dans CLE_MAITRE.txt)</label><input id="icode" spellcheck="false" autocomplete="off" autocapitalize="characters" value="${esc(IW.code)}"></div>
+      <button type="button" class="btn s" id="itest">Tester la connexion</button>
+    </div>
+    <div id="imsg"></div>
+    <div class="acts"><button type="button" class="btn" id="iwback">Retour</button><button type="button" class="btn p grow" id="iwnext">Continuer</button></div>`);
+  const keep = () => { IW.mode = ($('input[name=iwm]:checked') || {}).value || 'srv'; IW.srv = $('#isrv').value.trim(); IW.code = $('#icode').value.trim().toUpperCase(); };
+  $$('input[name=iwm]').forEach(r => { r.onchange = () => { keep(); $('#iwsrv').hidden = IW.mode !== 'srv'; iwMsg(''); }; });
+  const test = async () => {
+    keep();
+    if (!/^https?:\/\/\S+$/i.test(IW.srv)) { iwMsg('Colle l\'adresse complète de l\'application web, qui commence par https://script.google.com/ et finit par /exec.'); return false; }
+    if (!IW.code) { iwMsg('Saisis le code d\'installation écrit en haut de Code.gs.'); return false; }
+    const lc = LS.get('pci-cfg', {}); lc.serveur = IW.srv; LS.set('pci-cfg', lc);
+    iwMsg('Test du serveur…', 'inf');
+    let j;
+    try { j = await api('statut', {code: IW.code}); }
+    catch (e) {
+      if (e.code === 'action') {   // ancien Code.gs sans l'action « statut »
+        try { await api('ping', {}); iwMsg('Serveur joignable, mais son Code.gs est ancien : remplace-le par celui du kit administrateur, puis redéploie (Gérer les déploiements › Nouvelle version).'); }
+        catch (e2) { iwMsg(esc(e2.message)); }
+      } else iwMsg(esc(e.message) + ' Vérifie l\'adresse et que le déploiement est ouvert à « Tout le monde ».');
+      return false;
+    }
+    if (j.codeOk === false) { iwMsg('Le serveur répond, mais le code d\'installation est différent de celui écrit en haut de Code.gs.'); return false; }
+    IW.srvOk = true;
+    if (j.installee) iwMsg('Serveur joignable (version ' + esc(j.version || '?') + '). Attention : il a déjà un administrateur. Si c\'est toi, <a href="#connexion">connecte-toi plutôt</a> ; sinon tu peux continuer pour ajouter un second administrateur.', 'inf');
+    else iwMsg('Serveur joignable (version ' + esc(j.version || '?') + ') et code d\'installation correct.', 'ok');
+    return true;
+  };
+  $('#itest').onclick = test;
+  $('#iwback').onclick = () => { keep(); IW.step = 0; R.installation(); };
+  $('#iwnext').onclick = async () => {
+    keep();
+    if (IW.mode === 'srv') { const b = $('#iwnext'); b.disabled = true; const ok = await test(); b.disabled = false; if (!ok) return; }
+    else { IW.srv = ''; const lc = LS.get('pci-cfg', {}); delete lc.serveur; LS.set('pci-cfg', lc); }
+    IW.step = 2; R.installation();
+  };
+}
+
+function iwAdmin() {
+  iwPage(2, `<h2>Ton compte administrateur</h2>
+    <p class="note">La clé maître est dans le fichier <b>CLE_MAITRE.txt</b> du dossier privé du kit administrateur. Ne la mets jamais en ligne et ne l'envoie à personne.</p>
+    <div class="fld"><label for="imk">Clé maître</label><textarea id="imk" spellcheck="false" autocomplete="off" placeholder="XXXX-XXXX-…">${esc(IW.mk)}</textarea><div id="imkst" class="note" aria-live="polite"></div></div>
+    <div class="fld"><label for="inom">Ton nom</label><input id="inom" autocomplete="name" value="${esc(IW.nom)}"></div>
+    <div class="fld"><label for="iid">Identifiant administrateur</label><input id="iid" autocapitalize="none" spellcheck="false" autocomplete="username" placeholder="ex. admin" value="${esc(IW.id)}"></div>
+    <div class="fld"><label for="ipw">Mot de passe (8 caractères au moins)</label><input id="ipw" type="password" minlength="8" autocomplete="new-password"></div>
+    <div class="fld"><label for="ipw2">Confirme le mot de passe</label><input id="ipw2" type="password" minlength="8" autocomplete="new-password"></div>
+    <div id="imsg"></div>
+    <div class="acts"><button type="button" class="btn" id="iwback">Retour</button><button type="button" class="btn p grow" id="iwnext">Continuer</button></div>`);
+  if (IW.pw) { $('#ipw').value = IW.pw; $('#ipw2').value = IW.pw; }
+  let tk = null;
+  const st = $('#imkst');
+  const checkKey = async () => {
+    const v = $('#imk').value.trim();
+    if (v.toUpperCase().replace(/[^0-9A-Z]/g, '').length < 52) { st.textContent = ''; return false; }
+    try { await checkMasterKey(v); st.innerHTML = '<b style="color:var(--ok)">✓ Clé maître reconnue.</b>'; return true; }
+    catch (e) { st.innerHTML = `<b style="color:var(--ko)">${esc(e.message)}</b>`; return false; }
+  };
+  $('#imk').oninput = () => { clearTimeout(tk); tk = setTimeout(checkKey, 350); };
+  if (IW.mk) checkKey();
+  const keep = () => { IW.mk = $('#imk').value.trim(); IW.nom = $('#inom').value.trim(); IW.id = $('#iid').value.trim(); IW.pw = $('#ipw').value; };
+  $('#iwback').onclick = () => { keep(); IW.step = 1; R.installation(); };
+  $('#iwnext').onclick = async () => {
+    keep();
+    try { await checkMasterKey(IW.mk); } catch (e) { iwMsg(esc(e.message)); return; }
+    if (!IW.nom) { iwMsg('Écris ton nom.'); return; }
+    if (!slugId(IW.id)) { iwMsg('Choisis un identifiant (lettres et chiffres).'); return; }
+    if (IW.pw.length < 8) { iwMsg('Le mot de passe doit faire 8 caractères au moins.'); return; }
+    if (IW.pw !== $('#ipw2').value) { iwMsg('Les deux mots de passe sont différents.'); return; }
+    IW.step = 3; R.installation();
+  };
+}
+
+/* Formulaire d'identité, partagé par l'assistant et par Admin › Réglages. */
+function identityForm(o, pre) {
+  return `<div class="fld"><label for="${pre}nom">Nom de la plateforme</label><input id="${pre}nom" maxlength="60" value="${esc(o.nom)}"></div>
+    <div class="fld"><label for="${pre}slo">Slogan (sous le nom)</label><textarea id="${pre}slo" rows="2" maxlength="240" style="min-height:64px;font:inherit">${esc(o.slogan)}</textarea></div>
+    <div class="fld"><label for="${pre}dev">Phrase du bas de la page de connexion</label><input id="${pre}dev" maxlength="120" value="${esc(o.devise)}"></div>
+    <div class="fld"><span class="lb">Logo de l'entreprise</span>
+      <div class="logo-pick"><div class="lp-prev" id="${pre}lprev">${logoHTML({nom: o.nom, logo: o.logo}, 'md')}</div>
+      <div style="flex:1 1 220px"><div class="acts" style="margin-top:0"><button type="button" class="btn s" id="${pre}lch">Choisir un logo</button><button type="button" class="btn s" id="${pre}lcl"${o.logo ? '' : ' hidden'}>Retirer</button></div>
+      <p class="note" style="margin:6px 0 0">SVG (même animé), PNG, JPG, WebP ou GIF, 300 Ko au plus. Les animations du SVG sont gardées ; un éventuel script est ignoré par sécurité.</p></div></div></div>
+    <div class="fld"><span class="lb">Aperçu</span><div class="prevcard" id="${pre}pv"></div></div>`;
+}
+function bindIdentityForm(o, pre, onMsg, onChange) {
+  const pv = () => {
+    $('#' + pre + 'pv').innerHTML = `<div class="pv">${logoHTML({nom: o.nom, logo: o.logo}, 'md')}<div><b>${esc(o.nom || 'e-Formation')}</b><small>${esc(o.slogan)}</small></div></div>${o.devise ? `<div class="pd">${esc(o.devise)}</div>` : ''}`;
+    $('#' + pre + 'lprev').innerHTML = logoHTML({nom: o.nom, logo: o.logo}, 'md');
+    $('#' + pre + 'lcl').hidden = !o.logo;
+    if (onChange) onChange();
+  };
+  ['nom', 'slo', 'dev'].forEach(k => { $('#' + pre + k).oninput = e => { o[{nom: 'nom', slo: 'slogan', dev: 'devise'}[k]] = e.target.value; pv(); }; });
+  $('#' + pre + 'lch').onclick = () => pickLogo(u => { o.logo = u; pv(); onMsg(''); }, t => onMsg(t));
+  $('#' + pre + 'lcl').onclick = () => { o.logo = ''; pv(); };
+  pv();
+}
+
+function iwIdentity() {
+  const o = IW.ident;
+  iwPage(3, `<h2>L'identité de ta plateforme</h2>
+    <p class="note">Le nom, le slogan et le logo s'affichent sur la page de connexion et en haut de chaque page. Tu pourras les changer plus tard dans Admin › Réglages.</p>
+    ${identityForm(o, 'p')}
+    <div id="imsg"></div>
+    <div class="acts"><button type="button" class="btn" id="iwback">Retour</button><button type="button" class="btn p grow" id="iwnext">Installer maintenant</button></div>`);
+  bindIdentityForm(o, 'p', t => iwMsg(esc(t)));
+  $('#iwback').onclick = () => { IW.step = 2; R.installation(); };
+  $('#iwnext').onclick = iwRun;
+}
+
+async function iwRun() {
+  const srv = IW.mode === 'srv' ? IW.srv : '';
+  iwPage(4, `<h2>Installation en cours…</h2>
+    <ul class="chk" id="ichk"><li id="c1">Vérification de la clé maître</li><li id="c2">Création du compte administrateur</li>
+    ${srv ? '<li id="c3">Enregistrement du compte sur le serveur</li>' : ''}<li id="c4">Enregistrement de l'identité</li><li id="c5">Préparation des cours</li></ul>
+    <div id="imsg"></div><div id="iend"></div>`);
+  const step = (id, k) => { const e = $('#' + id); if (e) e.className = k; };
+  let cur = 'c1';
+  try {
+    step('c1', 'run'); await checkMasterKey(IW.mk); step('c1', 'ok');
+    cur = 'c2'; step('c2', 'run'); if (srv) step('c3', 'run');
+    await install({mk: IW.mk, nom: IW.nom, id: IW.id, pw: IW.pw, srv, code: IW.code});
+    step('c2', 'ok'); if (srv) step('c3', 'ok');
+    cur = 'c4'; step('c4', 'run');
+    const ou = await saveIdentity(IW.ident).catch(() => { LS.set('pci-cfg', Object.assign(LS.get('pci-cfg', {}), {nom: IW.ident.nom, slogan: IW.ident.slogan, devise: IW.ident.devise, logo: okLogo(IW.ident.logo), idv: 2})); return 'appareil'; });
+    step('c4', 'ok'); paintBrand();
+    cur = 'c5'; step('c5', 'run'); await preloadMine(); step('c5', 'ok');
+    IW.pw = '';
+    const c = cfg();
+    const sp = $('.steps'); if (sp) sp.outerHTML = iwSteps(5);
+    $('.iw h2').textContent = 'Ta plateforme est prête !';
+    $('#iend').innerHTML = `<div class="msg ok">${ou === 'serveur' ? 'Le nom et le logo sont enregistrés sur le serveur : tous tes apprenants les verront.' : 'Le nom et le logo sont enregistrés sur cet appareil.'}</div>
+      <h3 style="margin-top:16px">Dernière étape : le fichier config.js</h3>
+      <p class="note">Télécharge ce fichier et remplace le <b>config.js</b> de ton site (GitHub Pages ou Netlify), à côté de index.html. Tes apprenants arriveront alors directement sur la page de connexion, avec ton nom et ton logo.</p>
+      <div class="acts"><button type="button" class="btn p" id="idl">Télécharger config.js</button><button type="button" class="btn" id="iopen">Ouvrir le tableau de bord</button></div>
+      <p class="note" style="margin-top:14px">Ensuite : crée tes apprenants dans Admin › Nouvel apprenant, puis envoie à chacun l'adresse du site, son identifiant et son mot de passe.</p>`;
+    $('#idl').onclick = () => download('config.js', configJs(c), 'text/javascript');
+    $('#iopen').onclick = () => { IW.step = 0; IW.mk = ''; go('admin'); };
+  } catch (err) {
+    step(cur, 'ko'); if (cur === 'c2' && srv) step('c3', 'ko');
+    const back = err.code === 'code' || err.net ? 1 : (cur === 'c1' || cur === 'c2' ? 2 : 3);
+    iwMsg(esc(err.message || err));
+    $('#iend').innerHTML = `<div class="acts"><button type="button" class="btn p" id="ifix">Corriger</button></div>`;
+    $('#ifix').onclick = () => { IW.step = back; R.installation(); };
+  }
+}
+
+/* ---------------- accueil ---------------- */
+function courseCard(x, d) {
+  const c = x.c, s = courseSummary(d), day = planDay(d), next = nextLesson(d);
+  const doms = (d.domaines || []).map(dm => { const v = s.dom[dm.id], n = v[2] + v[3]; return barHTML(dm.court, v[0], v[1], n ? 'réussite ' + pct(v[2], n) + ' % sur ' + n + ' réponses' : '', 'var(--teal)'); }).join('');
+  return `<div class="card ccard"><div class="hd"><span class="ic" style="background:${c.couleur}">${esc(c.court.slice(0, 2).toUpperCase())}</span><span><b>${esc(c.titre)}</b><span class="pill${x.lvl === 'M' ? ' m' : ''}">${NIV[x.lvl]}</span> <span class="note">· jour ${day} / ${d.plan ? d.plan.length : 20}</span></span></div>
+  <div class="row" style="margin:0;gap:18px"><span><span class="big">${pct(s.lecons[0], s.lecons[1])} %</span> <span class="note">des leçons lues</span></span><span><span class="big">${s.reussite[0] + s.reussite[1] ? pct(s.reussite[0], s.reussite[0] + s.reussite[1]) + ' %' : '–'}</span> <span class="note">de réussite</span></span></div>
+  <details><summary class="note" style="cursor:pointer;min-height:40px;display:flex;align-items:center">Progression par domaine</summary><div class="bars" style="margin-top:6px">${barHTML('Maths utiles', s.dom.maths[0], s.dom.maths[1], '', '#6B7B83')}${doms}</div></details>
+  <div class="acts">${next ? `<a class="btn p s" href="#lecon-${c.id}-${next}">${s.lecons[0] ? 'Continuer' : 'Commencer'}</a>` : ''}<a class="btn s" href="#cours-${c.id}">Le cours</a><a class="btn s" href="#plan-${c.id}">Plan 20 jours</a><button class="btn s" data-ex="${c.id}">S'entraîner</button></div></div>`;
+}
+function nextLesson(d) {
+  if (d.plan) for (const day of d.plan) for (const it of day.items) if (it.c !== 'commun' && !P.read[it.l]) return it.l;
+  return d.order.find(l => !P.read[l]) || null;
+}
+R.accueil = async () => {
+  const mine = myCourses(), c = cfg();
+  const ds = await Promise.all(mine.map(x => getChunk(chunkOf(x.c.id, x.lvl)).catch(() => null)));
+  const com = await getChunk('commun');
+  const cs = courseSummary(com);
+  let lr = cs.lecons[0], lt = cs.lecons[1], ok = cs.reussite[0], ko = cs.reussite[1];
+  ds.forEach(d => { if (!d) return; const s = courseSummary(d); lr += s.lecons[0]; lt += s.lecons[1]; ok += s.reussite[0]; ko += s.reussite[1]; });
+  const cur = P.cur && !P.cur.over ? P.cur : null;
+  const firstName = String(SES.rec.nom || SES.rec.id).split(' ')[0];
+  V(`<section class="hero band"><div class="wrap"><div><h1>Bonjour ${esc(firstName)}</h1>
+  <p>${SES.admin ? 'Tu as accès à tous les cours en tant qu\'administrateur. Le tableau de bord est dans l\'onglet Admin.' : mine.length ? 'Ton programme : ' + mine.map(x => esc(x.c.court) + ' (' + NIV[x.lvl] + ')').join(', ') + '. Avance jour après jour avec le plan de 20 jours.' : 'Aucun cours ne t\'est encore attribué : contacte ton administrateur.'}</p>
+  <div class="cta">${cur ? `<a class="btn p" href="#epreuve">Reprendre l'épreuve en cours</a>` : ''}<a class="btn${cur ? '' : ' p'}" href="#tronc">Tronc commun</a><a class="btn" href="#epreuves">Passer une épreuve</a></div>
+  <div class="kpis"><div class="kpi"><b>${mine.length}</b><span>${mine.length > 1 ? 'cours' : 'cours'} au programme</span></div><div class="kpi"><b>${lr}<small style="font-size:.55em;font-weight:600"> / ${lt}</small></b><span>leçons lues</span></div><div class="kpi"><b>${ok + ko ? pct(ok, ok + ko) + ' %' : '–'}</b><span>de bonnes réponses</span></div></div></div></div></section>
+  <section class="band"><div class="wrap"><h2>${SES.admin ? 'Tous les cours' : 'Mes cours'}</h2>
+  <div class="grid">
+  <div class="card ccard"><div class="hd"><span class="ic" style="background:#264653">TC</span><span><b>Tronc commun</b><span class="note">Pour tous les apprenants</span></span></div>
+    <p class="note" style="margin:0">Introduction à l'informatique, méthode pour réussir les concours, culture générale et tests psychotechniques.</p>
+    <div class="bars">${barHTML('Leçons lues', cs.lecons[0], cs.lecons[1])}</div>
+    <div class="acts"><a class="btn p s" href="#tronc">Ouvrir</a><button class="btn s" data-cult="1">Culture et psychotechnique</button></div></div>
+  ${mine.map((x, i) => ds[i] ? courseCard(x, ds[i]) : '').join('')}
+  </div>
+  ${SES.admin ? '' : soonList()}
+  </div></section>`);
+  $$('[data-ex]').forEach(b => b.onclick = () => { selCourse = b.dataset.ex; selMode = null; go('epreuves'); });
+  $$('[data-cult]').forEach(b => b.onclick = () => { selMode = 'culture'; go('epreuves'); });
+};
+function soonList() {
+  const soon = CAT.cours.filter(c => !c.dispo);
+  if (!soon.length) return '';
+  return `<p class="note" style="margin-top:18px">Prochainement sur la plateforme : ${soon.map(c => esc(c.court)).join(', ')}.</p>`;
+}
+
+/* ---------------- liste des cours ---------------- */
+R.cours = async () => {
+  const mine = myCourses();
+  const lv = LS.get('pci-admin-lvl', {});
+  V(`<section class="band"><div class="wrap"><h2>${SES.admin ? 'Tous les cours' : 'Mes cours'}</h2>
+  <p class="lead">Chaque cours commence, quand il le faut, par l'installation de son environnement de travail, puis par les maths utiles, et avance en trois parties : le basique, les notions essentielles et les notions avancées.${SES.admin ? ' Choisis le niveau que tu veux consulter.' : ''}</p>
+  <div class="grid">
+    <a class="card ccard" href="#tronc" style="text-decoration:none;color:inherit"><div class="hd"><span class="ic" style="background:#264653">TC</span><span><b>Tronc commun</b><span class="note">Introduction à l'informatique, méthode, culture générale, psychotechnique</span></span></div></a>
+    ${mine.map(x => `<div class="card ccard"><div class="hd"><span class="ic" style="background:${x.c.couleur}">${esc(x.c.court.slice(0, 2).toUpperCase())}</span><span><b>${esc(x.c.titre)}</b><span class="note">${x.c.nbLecons ? x.c.nbLecons[x.lvl] + ' leçons · ' : ''}${x.c.nbQuestions ? x.c.nbQuestions[x.lvl].toLocaleString('fr-FR') + ' questions' : ''}</span></span></div>
+      ${SES.admin ? `<div class="seg" role="group" aria-label="Niveau">${['L', 'M'].map(l => `<button data-lv="${x.c.id}:${l}" aria-pressed="${(lv[x.c.id] || 'L') === l}">${NIV[l]}</button>`).join('')}</div>` : `<span class="pill${x.lvl === 'M' ? ' m' : ''}" style="align-self:flex-start">${NIV[x.lvl]}</span>`}
+      <div class="acts" style="margin-top:0"><a class="btn p s" href="#cours-${x.c.id}">Ouvrir le cours</a><a class="btn s" href="#plan-${x.c.id}">Plan 20 jours</a></div></div>`).join('')}
+    ${CAT.cours.filter(c => !c.dispo).map(c => `<div class="card ccard soon"><div class="hd"><span class="ic" style="background:${c.couleur}">${esc(c.court.slice(0, 2).toUpperCase())}</span><span><b>${esc(c.titre)}</b><span class="note">Bientôt disponible</span></span></div></div>`).join('')}
+  </div></div></section>`);
+  $$('[data-lv]').forEach(b => b.onclick = () => { const [cid, l] = b.dataset.lv.split(':'); const o = LS.get('pci-admin-lvl', {}); o[cid] = l; LS.set('pci-admin-lvl', o); R.cours(); });
+};
+
+/* ---------------- page d'un cours ---------------- */
+R.course = async cid => {
+  const x = myCourses().find(x => x.c.id === cid);
+  if (!x) throw new Error('Ce cours ne fait pas partie de ton programme.');
+  const d = await getChunk(chunkOf(cid, x.lvl)), s = courseSummary(d);
+  let k = 0;
+  V(`<section class="band"><div class="wrap" style="max-width:860px"><div class="crumbs"><a href="#cours">Cours</a> › ${esc(x.c.court)}</div>
+  <h2>${esc(x.c.titre)} <span class="pill${x.lvl === 'M' ? ' m' : ''}" style="vertical-align:middle">${NIV[x.lvl]}</span></h2>
+  <p class="lead">${d.order.length} leçons · ${d.items.length.toLocaleString('fr-FR')} questions et ${d.cases.length} cas pratiques pour s'entraîner.</p>
+  <div class="acts" style="margin-top:0"><a class="btn p" href="#plan-${cid}">Plan sur 20 jours</a><button class="btn" id="pdf">Télécharger le cours en PDF</button><a class="btn" href="#glossaire-${cid}">Glossaire</a><button class="btn" id="train">S'entraîner</button></div>
+  <div id="pdfmsg"></div>
+  <div class="card" style="margin-top:16px"><h3 style="margin-bottom:10px">Progression par domaine</h3><div class="bars">${barHTML('Maths utiles', s.dom.maths[0], s.dom.maths[1], '', '#6B7B83')}${(d.domaines || []).map(dm => { const v = s.dom[dm.id], n = v[2] + v[3]; return barHTML(dm.court, v[0], v[1], n ? 'réussite ' + pct(v[2], n) + ' %' : ''); }).join('')}</div></div>
+  ${d.parties.map(p => `<div class="part"><h3><span class="num" style="background:${PARTCOL[p.n] || (p.n === 'E' ? '#C86A14' : '#0E7C86')}">${p.n === 'E' ? '▶' : (p.n || 'M')}</span>${esc(p.titre)}</h3>
+    ${p.lecons.map(lid => { const l = d.lecons[lid]; k++; return `<a class="li" href="#lecon-${cid}-${lid}"><span class="k">${k}</span><span class="tt">${esc(l.titre)}<span class="meta">${esc(domLabel(d, l.dom))} · ${l.duree} min${l.niveau === 'M' ? ' · <b style="color:var(--m)">Master</b>' : ''}</span></span>${P.read[lid] ? '<span class="done">lue ✓</span>' : ''}</a>`; }).join('')}</div>`).join('')}
+  </div></section>`);
+  $('#pdf').onclick = () => downloadPdf(chunkOf(cid, x.lvl), 'Cours ' + x.c.court + ' ' + NIV[x.lvl] + '.pdf', $('#pdfmsg'));
+  $('#train').onclick = () => { selCourse = cid; selMode = null; go('epreuves'); };
+};
+const domLabel = (d, id) => id === 'maths' ? 'Maths utiles' : ((d.domaines || []).find(x => x.id === id) || {court: id}).court;
+
+/* ---------------- tronc commun ---------------- */
+R.tronc = async () => {
+  const d = await getChunk('commun');
+  let k = 0;
+  V(`<section class="band"><div class="wrap" style="max-width:860px"><div class="crumbs"><a href="#cours">Cours</a> › Tronc commun</div>
+  <h2>Tronc commun</h2><p class="lead">À lire une fois avant d'entrer dans ta spécialité : les bases de l'informatique, la méthode pour réussir un concours, puis la culture générale et les tests psychotechniques.</p>
+  <div class="acts" style="margin-top:0"><button class="btn p" id="cult">Épreuve de culture et psychotechnique</button><button class="btn" id="pdf">Télécharger en PDF</button><a class="btn" href="#glossaire-commun">Glossaire</a></div><div id="pdfmsg"></div>
+  ${d.modules.map(m => `<div class="part"><h3>${esc(m.titre)}</h3>${m.lecons.map(lid => { const l = d.lecons[lid]; k++; return `<a class="li" href="#lecon-commun-${lid}"><span class="k">${k}</span><span class="tt">${esc(l.titre)}<span class="meta">${l.duree} min</span></span>${P.read[lid] ? '<span class="done">lue ✓</span>' : ''}</a>`; }).join('')}</div>`).join('')}
+  </div></section>`);
+  $('#cult').onclick = () => { selMode = 'culture'; go('epreuves'); };
+  $('#pdf').onclick = () => downloadPdf('commun', 'Tronc commun.pdf', $('#pdfmsg'));
+};
+
+/* ---------------- leçon ---------------- */
+R.lesson = async (cid, lid) => {
+  let d, label, lvl = 'L', back;
+  if (cid === 'commun') { d = await getChunk('commun'); label = 'Tronc commun'; back = '#tronc'; }
+  else { const x = myCourses().find(x => x.c.id === cid); if (!x) throw new Error('Ce cours ne fait pas partie de ton programme.'); lvl = x.lvl; d = await getChunk(chunkOf(cid, lvl)); label = x.c.court; back = '#cours-' + cid; }
+  let l = d.lecons[lid], src = cid;
+  if (!l && cid !== 'commun') { const com = await getChunk('commun'); l = com.lecons[lid]; if (l) { d = com; src = 'commun'; label = 'Tronc commun'; back = '#tronc'; } }
+  if (!l) throw new Error('Leçon introuvable.');
+  const order = d.order, i = order.indexOf(lid);
+  const prev = i > 0 ? order[i - 1] : null, next = i >= 0 && i < order.length - 1 ? order[i + 1] : null;
+  P.last[src] = lid; saveLocal();
+  const partName = src === 'commun' ? ((d.modules.find(m => m.lecons.includes(lid)) || {}).titre || '') : (l.partie === 0 ? PARTS[0] : 'Partie ' + l.partie + ' · ' + PARTS[l.partie]);
+  V(`<section class="band lesson"><div class="wrap" style="max-width:820px"><div class="crumbs"><a href="${back}">${esc(label)}</a> › ${esc(partName)}${i >= 0 ? ' › ' + (i + 1) + ' / ' + order.length : ''}</div>
+  <h1>${esc(l.titre)}</h1>
+  <div class="metas"><span class="pill">${esc(src === 'commun' ? partName : domLabel(d, l.dom))}</span><span class="pill a">${l.duree} min</span>${l.niveau === 'M' ? '<span class="pill m">Master</span>' : ''}${P.read[lid] ? '<span class="pill g">lue ✓</span>' : ''}</div>
+  ${l.objectifs && l.objectifs.length ? `<div class="obj"><b>À la fin de cette leçon, tu sauras :</b><ul>${l.objectifs.map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>` : ''}
+  ${l.svg ? `<div class="dia" id="dia" role="button" tabindex="0" aria-label="Agrandir le schéma">${l.svg}<span class="zoomb">Agrandir</span></div><p class="cap">${esc(l.legende || '')}</p>` : ''}
+  <div class="body">${l.html}</div>
+  ${l.retenir && l.retenir.length ? `<div class="ret"><b>À retenir</b><ul>${l.retenir.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
+  ${l.pieges && l.pieges.length ? `<div class="pie"><b>Les pièges à éviter</b><ul>${l.pieges.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
+  ${l.exo ? `<div class="exo"><b>Exercice</b><div class="body">${l.exo.q}</div><details><summary>Voir la solution</summary><div class="body">${l.exo.r}</div></details></div>` : ''}
+  <div class="acts"><button class="btn${P.read[lid] ? '' : ' p'} grow" id="lu">${P.read[lid] ? 'Leçon lue ✓' : 'J\'ai lu et compris cette leçon'}</button></div>
+  <div class="pager">${prev ? `<a class="btn" href="#lecon-${src}-${prev}">‹ Précédente</a>` : '<span></span>'}<span class="c">${i + 1} / ${order.length}</span>${next ? `<a class="btn p" id="nxl" href="#lecon-${src}-${next}">Suivante ›</a>` : `<a class="btn p" href="${back}">Fin ›</a>`}</div>
+  </div></section>`);
+  $('#lu').onclick = () => { markRead(lid); R.lesson(cid, lid); };
+  if ($('#nxl')) $('#nxl').addEventListener('click', () => markRead(lid));
+  const dz = $('#dia');
+  if (dz) { const open = () => zoom(l.svg, l.titre); dz.onclick = open; dz.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } }; }
+};
+function zoom(svg, title) {
+  const d = document.createElement('div');
+  d.className = 'zoom';
+  d.innerHTML = `<div class="bar2"><span>${esc(title)} · fais glisser pour te déplacer</span><button class="btn" id="zx" style="min-height:40px;border-color:#fff;color:#fff;background:transparent">Fermer</button></div><div class="pan"><div>${svg}</div></div>`;
+  document.body.appendChild(d);
+  const close = () => { d.remove(); document.removeEventListener('keydown', k); };
+  const k = e => { if (e.key === 'Escape') close(); };
+  d.querySelector('#zx').onclick = close; document.addEventListener('keydown', k); d.querySelector('#zx').focus();
+}
+
+/* ---------------- plan de 20 jours ---------------- */
+R.plan = async cid => {
+  const x = myCourses().find(x => x.c.id === cid);
+  if (!x) throw new Error('Ce cours ne fait pas partie de ton programme.');
+  const d = await getChunk(chunkOf(cid, x.lvl)), com = await getChunk('commun'), cur = planDay(d);
+  const title = it => { const src = it.c === 'commun' ? com : d; const l = src.lecons[it.l]; return l ? l.titre : it.l; };
+  const href = it => '#lecon-' + (it.c === 'commun' ? 'commun' : cid) + '-' + it.l;
+  V(`<section class="band"><div class="wrap" style="max-width:860px"><div class="crumbs"><a href="#cours-${cid}">${esc(x.c.court)}</a> › Plan</div>
+  <h2>Plan sur ${d.plan.length} jours</h2><p class="lead">Environ 1 h 30 à 2 h par jour : lis les leçons du jour, puis fais l'entraînement proposé. Une journée est cochée quand toutes ses leçons sont lues.</p>
+  ${d.plan.map(day => { const done = day.items.length && day.items.every(it => P.read[it.l]); return `<div class="day${done ? ' ok' : ''}${day.jour === cur && !done ? ' now' : ''}"><span class="dn">${day.jour}<small>jour</small></span><div><b>${esc(day.titre)}</b>
+    ${day.items.length ? `<ul>${day.items.map(it => `<li><a class="dl${P.read[it.l] ? ' r' : ''}" href="${href(it)}">${esc(title(it))}</a>${P.read[it.l] ? ' ✓' : ''}</li>`).join('')}</ul>` : ''}
+    ${day.texte ? `<p class="note" style="margin:6px 0 0">${esc(day.texte)}</p>` : ''}
+    ${day.entr ? `<div class="acts" style="margin-top:8px"><button class="btn s" data-tr="${day.jour}">${esc(day.entr.label)}</button></div>` : ''}</div></div>`; }).join('')}
+  </div></section>`);
+  $$('[data-tr]').forEach(b => b.onclick = () => {
+    const day = d.plan.find(p => p.jour === +b.dataset.tr);
+    selCourse = cid;
+    if (day.entr.mode === 'domaine') { selMode = 'domaine'; selDoms = day.entr.doms.slice(); }
+    else selMode = day.entr.mode;
+    if (day.entr.taille) selSize = day.entr.taille;   // outils Microsoft : épreuve complète de 80 ou de 100 questions
+    go('epreuves');
+  });
+};
+
+/* ---------------- glossaire ---------------- */
+R.glossaire = async cid => {
+  let d, label;
+  if (cid === 'commun') { d = await getChunk('commun'); label = 'Tronc commun'; }
+  else { const x = myCourses().find(x => x.c.id === cid); if (!x) throw new Error('Ce cours ne fait pas partie de ton programme.'); d = await getChunk(chunkOf(cid, x.lvl)); label = x.c.court; }
+  const G = d.glossaire || [];
+  V(`<section class="band"><div class="wrap" style="max-width:820px"><div class="crumbs"><a href="${cid === 'commun' ? '#tronc' : '#cours-' + cid}">${esc(label)}</a> › Glossaire</div><h2>Glossaire</h2><p class="lead">${G.length} mots et sigles expliqués simplement.</p>
+  <input class="search" id="gq" type="search" placeholder="Chercher un mot…" autocomplete="off" aria-label="Chercher dans le glossaire">
+  <p class="note" id="gn"></p><dl class="gl" id="gl"></dl></div></section>`);
+  const draw = () => {
+    const q = norm($('#gq').value.trim());
+    const list = G.filter(g => !q || norm(g.t).includes(q) || norm(g.d).includes(q));
+    $('#gn').textContent = list.length + (list.length > 1 ? ' résultats' : ' résultat');
+    $('#gl').innerHTML = list.map(g => `<dt>${esc(g.t)}</dt><dd>${esc(g.d)}</dd>`).join('');
+  };
+  $('#gq').oninput = draw; draw();
+};
+
+/* ---------------- téléchargement du PDF ---------------- */
+/* Enregistrement de fichiers quand la plateforme tourne dans Claude (capacité « downloads ») ;
+   ailleurs (hébergement classique), on utilise le téléchargement habituel du navigateur. */
+let DLP = null;
+function dlNamespace() {
+  if (!DLP) DLP = (window.claude && typeof window.claude.use === 'function') ? Promise.resolve().then(() => window.claude.use('downloads')).catch(() => null) : Promise.resolve(null);
+  return DLP;
+}
+async function downloadPdf(id, name, box) {
+  const say = (t, k) => { if (box) box.innerHTML = `<div class="msg ${k || 'inf'}">${esc(t)}</div>`; };
+  try {
+    if (!CAT.pdfs || !CAT.pdfs[id]) throw new Error('Le PDF de ce cours n\'est pas encore disponible.');
+    say('Préparation du PDF…');
+    const key = await keyFor(id);
+    if (!key) throw new Error('Ce cours ne fait pas partie de ton programme.');
+    if (!window.__PDFS[id]) await loadScript(CAT.pdfs[id]);
+    const bytes = await dec(key, b64d(window.__PDFS[id]));
+    const blob = new Blob([bytes], {type: 'application/pdf'});
+    const dl = await Promise.race([dlNamespace(), new Promise(r => setTimeout(() => r(null), 5000))]);
+    if (dl && typeof dl.save === 'function') {
+      try { await dl.save({filename: name, data: blob}); say('PDF enregistré : ' + name, 'ok'); return; }
+      catch (e) {
+        const c = e && e.code;
+        if (c === 'declined') { say('Téléchargement annulé.'); return; }
+        if (c === 'rate_limited') { say('Une demande de téléchargement est déjà ouverte : réponds-y, puis réessaie.'); return; }
+        if (c === 'host_unavailable') { say('Cette application ne peut pas enregistrer de fichier : ouvre la plateforme dans un navigateur (Chrome, Safari) ou sur un ordinateur.', 'ko'); return; }
+        // autres cas : on essaie le téléchargement habituel du navigateur
+      }
+    }
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 120000);
+    say('PDF prêt : ' + name + ' (' + Math.round(bytes.length / 1024) + ' Ko). S\'il ne s\'ouvre pas, regarde dans tes téléchargements.', 'ok');
+  } catch (e) { say(e.message || String(e), 'ko'); }
+}
+
+/* ---------------- progrès ---------------- */
+R.progres = async () => {
+  const mine = myCourses();
+  const blocks = [];
+  for (const x of mine) {
+    let d; try { d = await getChunk(chunkOf(x.c.id, x.lvl)); } catch (e) { continue; }
+    const s = courseSummary(d);
+    blocks.push(`<div class="card"><h3 style="margin-bottom:4px">${esc(x.c.titre)} <span class="pill${x.lvl === 'M' ? ' m' : ''}">${NIV[x.lvl]}</span></h3><p class="note" style="margin:0 0 10px">${s.lecons[0]} leçons lues sur ${s.lecons[1]} · jour ${planDay(d)} du plan</p>
+    <div class="bars">${barHTML('Maths utiles', s.dom.maths[0], s.dom.maths[1], '', '#6B7B83')}${(d.domaines || []).map(dm => { const v = s.dom[dm.id], n = v[2] + v[3]; return barHTML(dm.court, v[0], v[1], n ? 'réussite ' + pct(v[2], n) + ' % (' + n + ' réponses)' : 'pas encore d\'entraînement'); }).join('')}</div></div>`);
+  }
+  V(`<section class="band"><div class="wrap"><h2>Mes progrès</h2><p class="lead">La barre montre les leçons lues dans chaque domaine ; la ligne dessous, ta réussite aux questions.${serverURL() ? ' Ta progression est envoyée à ton administrateur dès que tu es connecté à Internet.' : ''}</p>
+  <div class="two">${blocks.join('')}</div>
+  <div class="card" style="margin-top:12px"><h3 style="margin-bottom:10px">Dernières épreuves</h3>${P.hist.length ? `<div class="scroll"><table class="h"><thead><tr><th>Date</th><th>Épreuve</th><th class="n">Note</th><th class="n">Temps</th></tr></thead><tbody>${P.hist.slice(0, 40).map(h => `<tr><td>${esc(dateFr(h.t))}</td><td>${esc(h.title)}</td><td class="n">${frNum(n20(h.ok, h.n))}/20</td><td class="n">${clock(h.dur)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="note">Aucune épreuve terminée pour l\'instant.</p>'}</div>
+  </div></section>`);
+};
+
+/* ---------------- compte ---------------- */
+R.compte = async () => {
+  const srv = serverURL();
+  V(`<section class="band"><div class="wrap" style="max-width:720px"><h2>Mon compte</h2>
+  <div class="card"><p style="margin:0"><b>${esc(SES.rec.nom || '')}</b><br><span class="note">Identifiant : ${esc(SES.rec.id)} · ${SES.admin ? 'administrateur' : 'apprenant'}</span></p>
+  <p class="note">${srv ? (P.dirty ? 'Progression en attente d\'envoi au serveur.' : 'Progression synchronisée' + (P.sync ? ' le ' + esc(dateFr(P.sync)) : '') + '.') : 'Pas de serveur de suivi : ta progression reste sur cet appareil.'}</p>
+  <div class="acts">${srv ? '<button class="btn" id="sync">Synchroniser maintenant</button>' : ''}<button class="btn ko" id="out">Se déconnecter</button></div></div>
+  ${SES.admin ? '' : `<div class="card" style="margin-top:12px"><h3>Envoyer ma progression sans Internet</h3><p class="note">Copie ce code et envoie-le à ton administrateur (par message) : il l'importera dans son tableau de bord.</p><div class="copybox" id="pc">Préparation…</div><div class="acts"><button class="btn" id="cp">Copier le code</button></div></div>`}
+  <div class="card" style="margin-top:12px"><h3>Aide</h3><p class="note" style="margin:4px 0 10px">Le guide explique pas à pas la connexion, les leçons, le plan de 20 jours, les épreuves, la note et la progression.</p><a class="btn" href="guide/index.html">Ouvrir le guide d'utilisation</a></div>
+  <div class="card" style="margin-top:12px"><h3>Affichage</h3><div class="row"><span class="seg" role="group" aria-label="Thème">${[['', 'Automatique'], ['light', 'Clair'], ['dark', 'Sombre']].map(([v, t]) => `<button data-th="${v}" aria-pressed="${(LS.get('pci-theme', '') || '') === v}">${t}</button>`).join('')}</span></div></div>
+  </div></section>`);
+  $('#out').onclick = () => ask('Se déconnecter ?', 'Ta progression reste enregistrée sur cet appareil.', 'Se déconnecter', logout);
+  if ($('#sync')) $('#sync').onclick = async () => { P.dirty = true; await syncNow(); R.compte(); };
+  $$('[data-th]').forEach(b => b.onclick = () => { LS.set('pci-theme', b.dataset.th); applyTheme(); R.compte(); });
+  if ($('#pc')) {
+    const code = 'PCP1.' + await gzipB64(JSON.stringify({id: SES.rec.id, nom: SES.rec.nom, resume: await fullSummary(), upd: Date.now()}));
+    $('#pc').textContent = code;
+    $('#cp').onclick = () => copyText(code, $('#cp'));
+  }
+};
+function applyTheme() { const t = LS.get('pci-theme', ''); if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); }
+async function copyText(t, btn) {
+  try { await navigator.clipboard.writeText(t); if (btn) { const o = btn.textContent; btn.textContent = 'Copié ✓'; setTimeout(() => btn.textContent = o, 1800); } }
+  catch (e) { ask('Copie impossible', 'Sélectionne le texte à la main (appui long), puis copie-le.', null); }
+}
+
+/* ---------------- boîte de dialogue ---------------- */
+function ask(title, text, okLabel, onOk, danger) {
+  const d = document.createElement('div');
+  d.className = 'modal';
+  d.innerHTML = `<div class="card" role="dialog" aria-modal="true" aria-label="${esc(title)}"><h3>${esc(title)}</h3><p>${esc(text)}</p><div class="acts">${okLabel ? `<button class="btn ${danger === false ? 'p' : 'ko'}" id="dok">${esc(okLabel)}</button>` : ''}<button class="btn${okLabel ? '' : ' p'}" id="dno">${okLabel ? 'Annuler' : 'OK'}</button></div></div>`;
+  document.body.appendChild(d);
+  const close = () => d.remove();
+  d.querySelector('#dno').onclick = close;
+  d.onclick = e => { if (e.target === d) close(); };
+  if (okLabel) d.querySelector('#dok').onclick = () => { close(); onOk(); };
+  d.querySelector('#dno').focus();
+}
+
+/* =====================================================================
+   Épreuves : choix, tirage, passage, correction, résultats
+   ===================================================================== */
+const KIND = {qcm: 'QCM', vf: 'Vrai ou faux', qr: 'Question-réponse', tc: 'Texte à compléter'};
+let selMode = null, selDoms = [], selCourse = null, selSize = null;
+
+function modesFor(cm) {
+  const E = cm && cm.epreuves;
+  if (E) {
+    // cours Office : épreuve complète (taille au choix) et épreuve par domaine, plus la révision des erreurs
+    const sizes = Array.isArray(E.complete) ? E.complete : [E.complete || 100];
+    const n = sizes.includes(selSize) ? selSize : sizes[sizes.length - 1], nd = E.domaine || 30;
+    return {
+      complete: {t: 'Épreuve complète', n, sizes, min: Math.round(n * 0.72), d: (sizes.length > 1 ? sizes.join(' ou ') : n) + ' questions de tous les domaines du cours : QCM, vrai ou faux, questions-réponses, textes à compléter et cas pratiques.'},
+      domaine: {t: 'Épreuve par domaine', n: nd, min: Math.round(nd * 0.8), d: nd + ' questions sur le domaine de ton choix, ou sur un domaine tiré au hasard.'},
+      erreurs: {t: 'Revoir mes erreurs', n: 50, min: 0, d: 'Les questions que tu as manquées la dernière fois, jusqu\'à 50.'},
+      culture: {t: 'Culture générale et psychotechnique', n: 50, min: 35, d: 'L\'épreuve commune du tronc commun : culture générale, histoire de l\'informatique, logique, suites et calculs.'}
+    };
+  }
+  const n = cm ? cm.complet : 250;
+  return {
+    complete: {t: 'Épreuve complète', n, min: Math.round(n * 0.72), d: n + ' questions de tous les domaines : surtout des QCM, puis des vrai ou faux, des questions-réponses, des textes à compléter et des cas pratiques à la fin.'},
+    domaine: {t: 'Épreuve par domaine', n: 50, min: 40, d: '50 questions (QCM, vrai ou faux, textes à compléter) sur le domaine de ton choix, ou sur un domaine tiré au hasard.'},
+    culture: {t: 'Culture générale et psychotechnique', n: 50, min: 35, d: 'Culture générale, histoire de l\'informatique, logique, suites et calculs. Commune à tous les cours.'},
+    qcm: {t: 'Épreuve QCM', n: 100, min: 75, d: '100 QCM de tous les domaines, dont des QCM à images sur les schémas.'},
+    qr: {t: 'Questions-réponses', n: 50, min: 50, d: '50 questions où tu écris la réponse : questions courtes et textes à compléter.'},
+    erreurs: {t: 'Revoir mes erreurs', n: 50, min: 0, d: 'Les questions que tu as manquées la dernière fois, jusqu\'à 50.'}
+  };
+}
+const seenN = id => { const s = P.seen[id]; return s ? s[0] + s[1] : 0; };
+const pick = (pool, n) => {
+  let p = shuffle(pool);
+  if (P.prefs.unseen) p = p.map(q => [seenN(q.id), Math.random(), q]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+  return p.slice(0, Math.max(0, Math.round(n)));
+};
+const alloc = (sizes, n) => {
+  // part de chaque domaine proportionnelle à la racine carrée de sa taille : un très gros domaine
+  // (par exemple les calculs d'adressage IP) ne doit pas écraser les autres
+  const w = sizes.map(s => s > 0 ? Math.sqrt(s) : 0), out = sizes.map(() => 0);
+  let left = Math.min(n, sizes.reduce((a, b) => a + b, 0));
+  while (left > 0) {
+    const open = sizes.map((s, i) => s > out[i] ? i : -1).filter(i => i >= 0);
+    if (!open.length) break;
+    const tw = open.reduce((a, i) => a + w[i], 0) || 1;
+    const raw = open.map(i => [i, w[i] * left / tw]);
+    let given = 0;
+    raw.forEach(([i, r]) => { const g = Math.min(Math.floor(r), sizes[i] - out[i]); out[i] += g; given += g; });
+    left -= given;
+    if (!given) raw.sort((a, b) => (b[1] % 1) - (a[1] % 1)).forEach(([i]) => { if (left > 0 && out[i] < sizes[i]) { out[i]++; left--; } });
+  }
+  return out;
+};
+/* dosage des types de questions (QCM, vrai ou faux…) : répartition proportionnelle simple */
+const propAlloc = (w, n) => {
+  const tw = w.reduce((a, b) => a + b, 0) || 1, raw = w.map(x => x * n / tw), out = raw.map(Math.floor);
+  let left = n - out.reduce((a, b) => a + b, 0);
+  raw.map((r, i) => [r - Math.floor(r), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { out[i]++; left--; } });
+  return out;
+};
+/* tirage équilibré par domaine, en respectant la part Master pour un apprenant Master */
+function draw(pool, n, doms, lvl) {
+  if (n <= 0 || !pool.length) return [];
+  const per = alloc(doms.map(d => pool.filter(q => q.d === d).length), Math.min(n, pool.length));
+  let out = [];
+  doms.forEach((d, i) => {
+    const pd = pool.filter(q => q.d === d);
+    if (lvl === 'M') {
+      const pm = pd.filter(q => q.lvl === 'M'), pl = pd.filter(q => q.lvl !== 'M');
+      const nm = Math.min(pm.length, Math.ceil(per[i] * (CAT.partMaster || 0.4)));
+      out = out.concat(pick(pm, nm), pick(pl, per[i] - nm));
+      const miss = per[i] - out.filter(q => q.d === d).length;
+      if (miss > 0) out = out.concat(pick(pm.filter(q => !out.includes(q)), miss));
+    } else out = out.concat(pick(pd, per[i]));
+  });
+  return out;
+}
+
+R.epreuves = async () => {
+  const mine = myCourses();
+  if (!selCourse || !mine.find(x => x.c.id === selCourse)) selCourse = (P.lastCourse && mine.find(x => x.c.id === P.lastCourse)) ? P.lastCourse : (mine[0] ? mine[0].c.id : null);
+  const x = mine.find(x => x.c.id === selCourse);
+  const d = x ? await getChunk(chunkOf(x.c.id, x.lvl)) : null;
+  const com = await getChunk('commun');
+  const M = modesFor(x && x.c);
+  const cur = P.cur && !P.cur.over ? P.cur : null;
+  const pools = d ? Object.assign({}, d.QBY, com.QBY) : com.QBY;
+  const nErr = Object.keys(P.seen).filter(id => P.seen[id][2] === 0 && pools[id]).length;
+  const PR = P.prefs;
+  const keys = x ? Object.keys(M).filter(k => k !== 'culture' || !x.c.epreuves || selMode === 'culture') : ['culture', 'erreurs'];
+  V(`<section class="band"><div class="wrap"><h2>Épreuves</h2>
+  ${cur ? `<div class="card soft" style="margin-bottom:14px"><b>Épreuve en cours : ${esc(cur.title)}</b><p class="note" style="margin:4px 0 10px">${Object.keys(cur.ans).length} réponses sur ${cur.ids.length} · ${fmtT(cur.spent)}</p><div class="acts" style="margin:0"><a class="btn p" href="#epreuve">Reprendre</a><button class="btn ko" id="drop">Abandonner</button></div></div>` : ''}
+  ${mine.length > 1 ? `<p class="note" style="margin:0 0 6px">Cours :</p><div class="chips" style="margin-bottom:14px">${mine.map(y => `<button class="chip" data-c="${y.c.id}" aria-pressed="${y.c.id === selCourse}">${esc(y.c.court)} · ${NIV[y.lvl]}</button>`).join('')}</div>` : x ? `<p class="lead">${esc(x.c.titre)} · niveau ${NIV[x.lvl]}</p>` : ''}
+  <div class="grid">${keys.map(k => `<button class="mode${selMode === k ? ' sel' : ''}" data-m="${k}" aria-pressed="${selMode === k}"><span class="n">${k === 'erreurs' ? nErr : M[k].n}<small> questions</small></span><h3>${M[k].t}</h3><p>${M[k].d}</p></button>`).join('')}</div>
+  <div class="card cfg" id="cfg" style="margin-top:16px${selMode ? '' : ';display:none'}">
+    <h3>${selMode && M[selMode] ? esc(M[selMode].t) : ''}</h3>
+    ${selMode === 'complete' && M.complete && M.complete.sizes && M.complete.sizes.length > 1 ? `<div class="row"><span>Nombre de questions :</span><span class="seg" role="group" aria-label="Nombre de questions">${M.complete.sizes.map(z => `<button data-z="${z}" aria-pressed="${M.complete.n === z}">${z}</button>`).join('')}</span></div>` : ''}
+    <div id="doms"></div>
+    <div class="row"><span>Correction :</span><span class="seg" role="group" aria-label="Moment de la correction"><button id="fbi" aria-pressed="${PR.fb === 'imm'}">après chaque question</button><button id="fbf" aria-pressed="${PR.fb === 'fin'}">à la fin, comme au concours</button></span></div>
+    <div class="row"><label><input type="checkbox" id="chrono" ${PR.chrono ? 'checked' : ''}> Temps limité</label><span class="note" id="chronot"></span></div>
+    <div class="row"><label><input type="checkbox" id="unseen" ${PR.unseen ? 'checked' : ''}> Priorité aux questions jamais vues</label></div>
+    <div class="acts"><button class="btn p grow" id="start">Commencer</button></div>
+  </div></div></section>`);
+  $$('[data-z]').forEach(b => b.onclick = () => { selSize = +b.dataset.z; R.epreuves(); });
+  if ($('#drop')) $('#drop').onclick = () => ask('Abandonner l\'épreuve en cours ?', 'Tes réponses à cette épreuve seront perdues.', 'Abandonner', () => { P.cur = null; saveLocal(); render(); });
+  $$('[data-c]').forEach(b => b.onclick = () => { selCourse = b.dataset.c; selDoms = []; R.epreuves(); });
+  $$('[data-m]').forEach(b => b.onclick = () => { selMode = b.dataset.m; R.epreuves().then(() => $('#cfg').scrollIntoView({behavior: 'smooth', block: 'start'})); });
+  if (!selMode) return;
+  const m = M[selMode];
+  $('#chronot').textContent = m && m.min ? '(' + m.min + ' minutes pour ' + m.n + ' questions)' : '(sans limite pour cette épreuve)';
+  if (selMode === 'domaine' && d) {
+    $('#doms').innerHTML = `<p class="note" style="margin:4px 0 8px">Choisis un ou plusieurs domaines, ou laisse vide pour un domaine tiré au hasard.</p><div class="chips">${d.domaines.map(dm => `<button class="chip" data-d="${dm.id}" aria-pressed="${selDoms.includes(dm.id)}">${esc(dm.court)} <span class="note">(${d.items.filter(q => q.d === dm.id && q.k !== 'qr').length})</span></button>`).join('')}</div>`;
+    $$('[data-d]').forEach(b => b.onclick = () => { const id = b.dataset.d; selDoms = selDoms.includes(id) ? selDoms.filter(v => v !== id) : selDoms.concat(id); b.setAttribute('aria-pressed', selDoms.includes(id)); });
+  }
+  $('#fbi').onclick = () => { PR.fb = 'imm'; saveLocal(); $('#fbi').setAttribute('aria-pressed', true); $('#fbf').setAttribute('aria-pressed', false); };
+  $('#fbf').onclick = () => { PR.fb = 'fin'; saveLocal(); $('#fbf').setAttribute('aria-pressed', true); $('#fbi').setAttribute('aria-pressed', false); };
+  $('#chrono').onchange = e => { PR.chrono = e.target.checked; saveLocal(); };
+  $('#unseen').onchange = e => { PR.unseen = e.target.checked; saveLocal(); };
+  $('#start').onclick = () => { if (P.cur && !P.cur.over) ask('Remplacer l\'épreuve en cours ?', 'Une épreuve est déjà commencée. La nouvelle la remplacera.', 'Remplacer', () => start(x, d, com)); else start(x, d, com); };
+};
+
+function buildExam(mode, x, d, com) {
+  const M = modesFor(x && x.c), lvl = x ? x.lvl : 'L';
+  const doms = d ? d.domaines.map(v => v.id) : [];
+  const ofK = ks => d.items.filter(q => ks.includes(q.k));
+  if (mode === 'complete') {
+    const n = M.complete.n, mix = CAT.mix || [['qcm', .6], ['vf', .16], ['qr', .08], ['tc', .08], ['cas', .08]];
+    let ids = [];
+    let left = n;
+    const nCas = Math.round(n * (mix.find(v => v[0] === 'cas') || [0, 0])[1]);
+    const caseIds = [];
+    if (nCas > 0) {
+      let cases = shuffle(d.cases.filter(c => lvl === 'M' || c.lvl !== 'M'));
+      if (lvl === 'M') cases = cases.filter(c => c.lvl === 'M').concat(cases.filter(c => c.lvl !== 'M'));
+      let got = 0;
+      for (const c of cases) { if (got >= nCas) break; c.sub.forEach((s, i) => caseIds.push(c.id + '.' + (i + 1))); got += c.sub.length; }
+      left -= caseIds.length;
+    }
+    const kinds = mix.filter(v => v[0] !== 'cas');
+    const tot = kinds.reduce((a, v) => a + v[1], 0);
+    const counts = propAlloc(kinds.map(v => v[1]), left);
+    kinds.forEach(([k], i) => { ids = ids.concat(draw(ofK([k]), counts[i], doms, lvl).map(q => q.id)); });
+    if (ids.length < left) ids = ids.concat(draw(ofK(['qcm', 'vf']).filter(q => !ids.includes(q.id)), left - ids.length, doms, lvl).map(q => q.id));
+    void tot;
+    return {ids: shuffle(ids).concat(caseIds), title: M.complete.t + ' · ' + x.c.court};
+  }
+  if (mode === 'domaine') {
+    const ds = selDoms.length ? selDoms.slice() : [doms[Math.floor(Math.random() * doms.length)]];
+    const pool = d.items.filter(q => ds.includes(q.d));
+    const qc = pool.filter(q => q.k === 'qcm'), vf = pool.filter(q => q.k === 'vf'), tc = pool.filter(q => q.k === 'tc');
+    const N = M.domaine.n;
+    const ntc = Math.min(tc.length, Math.round(N * 0.12)), nvf = Math.min(vf.length, Math.round(N * 0.24)), nqc = Math.min(qc.length, N - ntc - nvf);
+    let sel = draw(qc, nqc, ds, lvl).concat(draw(vf, nvf, ds, lvl), draw(tc, ntc, ds, lvl));
+    if (sel.length < N) sel = sel.concat(draw(pool.filter(q => !sel.includes(q) && q.k !== 'qr'), N - sel.length, ds, lvl));
+    return {ids: shuffle(sel.map(q => q.id)), title: 'Domaine : ' + ds.map(v => domLabel(d, v)).join(', '), doms: ds};
+  }
+  if (mode === 'culture') {
+    let ids = [];
+    (CAT.culture || [['cg', 25], ['psy', 15], ['hist', 6], ['inf', 4]]).forEach(([dm, n]) => { ids = ids.concat(pick(com.items.filter(q => q.d === dm && q.k !== 'qr' && q.k !== 'tc'), n).map(q => q.id)); });
+    return {ids: shuffle(ids), title: M.culture.t, commun: true};
+  }
+  if (mode === 'qcm') return {ids: shuffle(draw(ofK(['qcm']), M.qcm.n, doms, lvl).map(q => q.id)), title: M.qcm.t + ' · ' + x.c.court};
+  if (mode === 'qr') {
+    const nqr = 33, a = draw(ofK(['qr']), nqr, doms, lvl), b = draw(ofK(['tc']), M.qr.n - a.length, doms, lvl);
+    let sel = a.concat(b);
+    if (sel.length < M.qr.n) sel = sel.concat(draw(ofK(['qr', 'tc']).filter(q => !sel.includes(q)), M.qr.n - sel.length, doms, lvl));
+    return {ids: shuffle(sel.map(q => q.id)), title: M.qr.t + ' · ' + x.c.court};
+  }
+  const pools = d ? Object.assign({}, d.QBY, com.QBY) : com.QBY;
+  const err = Object.keys(P.seen).filter(id => P.seen[id][2] === 0 && pools[id] && pools[id].k !== 'cas');
+  return {ids: shuffle(err).slice(0, 50), title: M.erreurs.t};
+}
+function start(x, d, com, fromIds) {
+  const mode = fromIds ? 'erreurs' : selMode;
+  const b = fromIds ? {ids: fromIds.slice(0, 80), title: 'Refaire mes erreurs'} : buildExam(mode, x, d, com);
+  if (!b.ids.length) { ask('Aucune question', mode === 'erreurs' ? 'Tu n\'as aucune erreur à revoir pour le moment. Bravo !' : 'Aucune question ne correspond à ce choix.', null); return; }
+  const ord = {}, by = lookup(x, d, com);
+  b.ids.forEach(id => { const q = by[id]; if (q && q.k === 'qcm') ord[id] = shuffle([0, 1, 2, 3]); });
+  const m = modesFor(x && x.c)[mode];
+  P.lastCourse = x ? x.c.id : P.lastCourse;
+  P.cur = {mode, c: x && mode !== 'culture' ? x.c.id : null, lvl: x ? x.lvl : 'L', title: b.title, ids: b.ids, ord, ans: {}, self: {}, rec: {}, locked: {}, i: 0, fb: P.prefs.fb, spent: 0, limit: P.prefs.chrono && m && m.min ? Math.round(m.min * 60 * b.ids.length / m.n) : 0, t0: Date.now()};
+  saveLocal(); go('epreuve');
+}
+function anyDomLabel(d, dm) { const a = d && (d.domaines || []).find(v => v.id === dm); if (a) return a.court; const b = (CAT.tronc.domaines || []).find(v => v.id === dm); return b ? b.court : dm; }
+function lookup(x, d, com) { return Object.assign({}, com ? com.QBY : {}, d ? d.QBY : {}); }
+async function curLookup(cur) {
+  const com = await getChunk('commun');
+  let d = null;
+  if (cur.c) { try { d = await getChunk(chunkOf(cur.c, cur.lvl)); } catch (e) {} }
+  return {by: lookup(null, d, com), d, com};
+}
+
+/* ---------------- passage ---------------- */
+const answered = v => v !== undefined && v !== null && v !== '' && !(Array.isArray(v) && v.every(s => !String(s || '').trim()));
+const isWritten = q => q.k === 'qr' || q.k === 'tc';
+const isOk = (q, cur) => {
+  const v = cur.ans[q.id];
+  if (!answered(v)) return false;
+  if (q.k === 'qcm' || q.k === 'vf') return v === q.a;
+  return autoOk(q, v) || cur.self[q.id] === true;
+};
+const wState = (q, cur) => { const v = cur.ans[q.id]; if (!answered(v)) return 'vide'; if (autoOk(q, v)) return 'auto'; if (cur.self[q.id] === true) return 'oui'; if (cur.self[q.id] === false) return 'non'; return 'attente'; };
+const tcHTML = (q, fill) => esc(q.q).split('___').map((s, i, a) => s + (i < a.length - 1 ? `<span class="blank">${fill ? esc(fill[i] || '') : (a.length > 2 ? '(' + (i + 1) + ')' : '')}</span>` : '')).join('');
+
+R.epreuve = async () => {
+  const cur = P.cur;
+  if (!cur || cur.over) { go('epreuves'); return; }
+  const {by, d} = await curLookup(cur);
+  if (cur.i >= cur.ids.length) cur.i = cur.ids.length - 1;
+  const q = by[cur.ids[cur.i]], n = cur.ids.length, i = cur.i;
+  if (!q) { cur.ids.splice(i, 1); saveLocal(); return R.epreuve(); }
+  const imm = cur.fb === 'imm', locked = !!cur.locked[q.id];
+  const nAns = cur.ids.filter(id => answered(cur.ans[id])).length;
+  let opts = '';
+  if (q.k === 'qcm') {
+    const ord = cur.ord[q.id] || [0, 1, 2, 3], im = isSvg(q.o[0]);
+    opts = `<div class="opts${im ? ' im' : ''}" role="group" aria-label="Réponses">${ord.map((oi, p) => {
+      let cls = cur.ans[q.id] === oi ? ' sel' : '';
+      if (imm && locked) cls = oi === q.a ? ' good' : (cur.ans[q.id] === oi ? ' bad' : '');
+      return `<button class="opt${cls}" data-o="${oi}" ${imm && locked ? 'disabled' : ''} aria-label="Réponse ${'ABCD'[p]}"><span class="l">${'ABCD'[p]}</span><span class="x">${im ? q.o[oi] : esc(q.o[oi])}</span></button>`;
+    }).join('')}</div>`;
+  } else if (q.k === 'vf') {
+    opts = `<div class="opts vf" role="group" aria-label="Vrai ou faux">${[true, false].map(v => {
+      let cls = cur.ans[q.id] === v ? ' sel' : '';
+      if (imm && locked) cls = v === q.a ? ' good' : (cur.ans[q.id] === v ? ' bad' : '');
+      return `<button class="opt${cls}" data-v="${v}" ${imm && locked ? 'disabled' : ''}>${v ? 'Vrai' : 'Faux'}</button>`;
+    }).join('')}</div>`;
+  } else if (q.k === 'tc') {
+    const v = Array.isArray(cur.ans[q.id]) ? cur.ans[q.id] : [];
+    const nb = q.ans.length;
+    opts = q.ans.map((_, j) => `<div class="fld"><label for="tc${j}">${nb > 1 ? 'Trou ' + (j + 1) : 'Le mot ou le groupe de mots qui manque'}</label><input class="ans tcin" id="tc${j}" data-j="${j}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(v[j] || '')}" ${imm && locked ? 'readonly' : ''}></div>`).join('') + `<p class="hint">${esc(q.hint || 'Les accents et les majuscules ne comptent pas.')}</p>`;
+  } else {
+    const v = cur.ans[q.id] || '';
+    opts = q.open ? `<textarea class="ans" id="qa" aria-label="Ta réponse" ${imm && locked ? 'readonly' : ''}>${esc(v)}</textarea>` : `<input class="ans" id="qa" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ta réponse" value="${esc(v)}" ${imm && locked ? 'readonly' : ''}>`;
+    opts += `<p class="hint">${esc(q.hint || (q.open ? 'Réponse libre : écris tes idées, puis compare avec le corrigé.' : 'Écris ta réponse, puis valide. Les accents et les majuscules ne comptent pas.'))}</p>`;
+  }
+  const fb = imm && locked ? feedback(q, cur) : '';
+  const last = i === n - 1;
+  let main;
+  if (isWritten(q) && !(imm && locked)) main = `<button class="btn p grow" id="val">${imm ? 'Valider ma réponse' : (last ? 'Enregistrer et terminer' : 'Enregistrer et continuer')}</button>`;
+  else main = last ? `<button class="btn p grow" id="fin">Terminer et voir la note</button>` : `<button class="btn p grow" id="nx" ${imm && !locked && !isWritten(q) ? 'disabled' : ''}>Question suivante ›</button>`;
+  const dl = anyDomLabel(d, q.d);
+  V(`<section class="band"><div class="wrap" style="max-width:820px">
+  <div class="qhead"><span class="pill">${esc(dl)}</span><span>${q.cas ? 'Cas pratique · ' : ''}${KIND[q.k]}</span>${q.lvl === 'M' ? '<span class="pill m">Master</span>' : ''}<span class="k">Question ${i + 1} / ${n}</span></div>
+  <div class="qbar"><i style="width:${Math.round((i + 1) / n * 100)}%"></i></div>
+  ${q.cas ? `<div class="ctx"><b>Cas pratique : ${esc(q.casT)}</b><p>${esc(q.ctx)}</p>${q.ctxCode ? `<pre class="code" style="margin:10px 0 0">${esc(q.ctxCode)}</pre>` : ''}</div>` : ''}
+  <p class="qt">${q.k === 'tc' ? tcHTML(q) : esc(q.q)}</p>
+  ${q.code ? `<pre class="code">${esc(q.code)}</pre>` : ''}${q.img ? `<div class="qimg">${q.img}</div>` : ''}
+  ${opts}<div id="fbx">${fb}</div>
+  <div class="acts">${i > 0 ? `<button class="btn" id="pv" aria-label="Question précédente">‹</button>` : ''}${main}</div>
+  <div class="acts" style="justify-content:space-between"><button class="btn" id="pause">Pause</button>${!last ? `<button class="btn" id="fin2">Terminer</button>` : ''}</div>
+  <details class="sum" ${cur.nav ? 'open' : ''} id="navd"><summary>Aller à une question (${nAns} / ${n} répondues)</summary><div class="navq">${cur.ids.map((id, k) => `<button data-j="${k}" class="${answered(cur.ans[id]) ? 'a' : ''}${k === i ? ' c' : ''}" aria-label="Question ${k + 1}">${k + 1}</button>`).join('')}</div></details>
+  </div></section>`);
+  const lockRec = ok => { if (imm && !cur.locked[q.id]) { cur.locked[q.id] = 1; if (!cur.rec[q.id]) { record(q.id, ok); cur.rec[q.id] = ok ? 1 : 2; } } };
+  $$('[data-o]').forEach(b => b.onclick = () => { cur.ans[q.id] = +b.dataset.o; if (imm) lockRec(cur.ans[q.id] === q.a); saveLocal(); R.epreuve(); });
+  $$('[data-v]').forEach(b => b.onclick = () => { cur.ans[q.id] = b.dataset.v === 'true'; if (imm) lockRec(cur.ans[q.id] === q.a); saveLocal(); R.epreuve(); });
+  const readW = () => q.k === 'tc' ? $$('.tcin').map(e => e.value.trim()) : ($('#qa') ? $('#qa').value.trim() : '');
+  const qa = $('#qa'), tcs = $$('.tcin');
+  if (qa) { qa.oninput = () => { cur.ans[q.id] = qa.value; }; if (!(imm && locked) && window.matchMedia('(min-width:700px)').matches) qa.focus(); qa.onkeydown = e => { if (e.key === 'Enter' && qa.tagName === 'INPUT') { e.preventDefault(); $('#val') && $('#val').click(); } }; }
+  tcs.forEach((e, j) => { e.oninput = () => { cur.ans[q.id] = readW(); }; e.onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); if (tcs[j + 1]) tcs[j + 1].focus(); else if ($('#val')) $('#val').click(); } }; });
+  if (tcs[0] && !(imm && locked) && window.matchMedia('(min-width:700px)').matches) tcs[0].focus();
+  if ($('#val')) $('#val').onclick = () => {
+    cur.ans[q.id] = readW();
+    if (imm) { cur.locked[q.id] = 1; if (autoOk(q, cur.ans[q.id]) && !cur.rec[q.id]) { record(q.id, true); cur.rec[q.id] = 1; } saveLocal(); R.epreuve(); }
+    else { saveLocal(); if (last) askFin(); else { cur.i++; saveLocal(); R.epreuve(); window.scrollTo(0, 0); } }
+  };
+  $$('[data-self]').forEach(b => b.onclick = () => {
+    const ok = b.dataset.self === '1', prev = cur.rec[q.id];
+    if (prev) unrecord(q.id, prev === 1);
+    record(q.id, ok); cur.rec[q.id] = ok ? 1 : 2; cur.self[q.id] = ok; saveLocal(); R.epreuve();
+  });
+  if ($('#nx')) $('#nx').onclick = () => { cur.i++; saveLocal(); R.epreuve(); window.scrollTo(0, 0); };
+  if ($('#pv')) $('#pv').onclick = () => { cur.i--; saveLocal(); R.epreuve(); window.scrollTo(0, 0); };
+  const askFin = () => { const left = cur.ids.filter(id => !answered(cur.ans[id])).length; if (left > 0) ask('Terminer maintenant ?', left + (left > 1 ? ' questions sont restées sans réponse : elles compteront comme fausses.' : ' question est restée sans réponse : elle comptera comme fausse.'), 'Terminer', finish); else finish(); };
+  if ($('#fin')) $('#fin').onclick = askFin;
+  if ($('#fin2')) $('#fin2').onclick = askFin;
+  $('#pause').onclick = () => { saveLocal(); go('epreuves'); };
+  $('#navd').ontoggle = e => { cur.nav = e.target.open; };
+  $$('[data-j]').forEach(b => b.onclick = () => { cur.i = +b.dataset.j; saveLocal(); R.epreuve(); window.scrollTo(0, 0); });
+  const show = () => { const t = cur.limit ? cur.limit - cur.spent : cur.spent; setStat(`<span>${nAns}/${n}</span><span><b>${clock(t)}</b>${cur.limit ? ' restantes' : ''}</span>`); };
+  show();
+  stopTick();
+  tick = setInterval(() => { if (document.hidden) return; cur.spent++; show(); if (cur.spent % 15 === 0) saveLocal(); if (cur.limit && cur.spent >= cur.limit) { stopTick(); finish(true); } }, 1000);
+};
+
+function rightAnswer(q) {
+  if (q.k === 'vf') return q.a ? 'Vrai' : 'Faux';
+  if (q.k === 'qcm') return isSvg(q.o[q.a]) ? 'l\'image entourée en vert' : q.o[q.a];
+  if (q.k === 'tc') return q.ans.map(a => a[0]).join(' / ');
+  return q.model;
+}
+function feedback(q, cur) {
+  if (isWritten(q)) {
+    const st = wState(q, cur);
+    const model = q.k === 'tc' ? `<p><b>Texte complet :</b> ${tcHTML(q, q.ans.map(a => a[0]))}</p>` : (q.open ? `<pre>${esc(q.model)}</pre>` : `<p><b>Réponse attendue :</b> ${esc(q.model)}</p>`);
+    if (st === 'auto') return `<div class="fb ok"><b class="v">Bonne réponse</b>${q.k === 'tc' ? model : ''}${q.e ? `<p>${esc(q.e)}</p>` : ''}</div>`;
+    if (st === 'attente') return `<div class="fb mid"><b class="v">Compare avec le corrigé</b>${model}${q.e ? `<p>${esc(q.e)}</p>` : ''}<p style="margin-top:10px">Ta réponse dit-elle la même chose ?</p><div class="acts" style="margin-top:8px"><button class="btn ok" data-self="1">Oui, j'avais juste</button><button class="btn ko" data-self="0">Non, j'avais faux</button></div></div>`;
+    return `<div class="fb ${st === 'oui' ? 'ok' : 'ko'}"><b class="v">${st === 'oui' ? 'Compté juste' : 'Compté faux'}</b>${model}${q.e ? `<p>${esc(q.e)}</p>` : ''}</div>`;
+  }
+  const ok = cur.ans[q.id] === q.a;
+  return `<div class="fb ${ok ? 'ok' : 'ko'}"><b class="v">${ok ? 'Bonne réponse' : 'Mauvaise réponse'}</b>${ok ? '' : `<p><b>La bonne réponse :</b> ${esc(rightAnswer(q))}</p>`}<p>${esc(q.e)}</p></div>`;
+}
+
+async function finish(timeout) {
+  const cur = P.cur; if (!cur) return;
+  stopTick();
+  const {by} = await curLookup(cur);
+  cur.ids.forEach(id => { const v = cur.ans[id]; if (!answered(v) || cur.rec[id] || !by[id]) return; const ok = isOk(by[id], cur); record(id, ok); cur.rec[id] = ok ? 1 : 2; });
+  cur.over = 1; cur.timeout = !!timeout; cur.end = Date.now();
+  const r = score(cur, by);
+  P.hist.unshift({t: Date.now(), c: cur.c, lvl: cur.lvl, mode: cur.mode, title: cur.title, n: r.n, ok: r.ok, dur: cur.spent, by: r.by});
+  P.hist = P.hist.slice(0, 120);
+  P.done = cur; P.cur = null; touch(); go('resultats');
+}
+const score = (cur, by) => { let ok = 0; const r = {}; cur.ids.forEach(id => { const q = by[id]; if (!q) return; r[q.d] = r[q.d] || [0, 0]; r[q.d][1]++; if (isOk(q, cur)) { ok++; r[q.d][0]++; } }); return {ok, n: cur.ids.length, by: r}; };
+
+/* ---------------- résultats ---------------- */
+let showAll = false;
+R.resultats = async () => {
+  const cur = P.done;
+  if (!cur) { go('epreuves'); return; }
+  const {by, d} = await curLookup(cur);
+  const r = score(cur, by), note = n20(r.ok, r.n);
+  const pend = cur.ids.filter(id => by[id] && isWritten(by[id]) && wState(by[id], cur) === 'attente');
+  const wrong = cur.ids.filter(id => by[id] && !isOk(by[id], cur));
+  const label = dm => anyDomLabel(d, dm);
+  const yourAns = q => { const v = cur.ans[q.id]; if (!answered(v)) return '<i>pas de réponse</i>'; if (q.k === 'vf') return v ? 'Vrai' : 'Faux'; if (q.k === 'qcm') return isSvg(q.o[v]) ? 'image choisie (à gauche)' : esc(q.o[v]); if (q.k === 'tc') return esc(v.join(' / ')); return esc(v); };
+  const item = (id, cls) => { const q = by[id], v = cur.ans[id];
+    const right = q.k === 'qcm' && isSvg(q.o[q.a]) ? '' : (q.open ? `<pre class="code" style="margin:4px 0">${esc(q.model)}</pre>` : esc(rightAnswer(q)));
+    const imgs = q.k === 'qcm' && isSvg(q.o[q.a]) ? `<div class="mini"><div>Ta réponse${v === undefined ? ' : aucune' : ''}${v !== undefined ? q.o[v] : ''}</div><div>Bonne réponse${q.o[q.a]}</div></div>` : '';
+    return `<div class="err ${cls}">${q.cas ? `<p class="note" style="margin:0 0 4px"><b>Cas pratique : ${esc(q.casT)}</b></p>` : ''}<div class="q">${q.k === 'tc' ? tcHTML(q) : esc(q.q)}</div>${q.code ? `<pre class="code" style="margin:6px 0">${esc(q.code)}</pre>` : ''}${q.img ? `<div class="qimg" style="max-width:300px">${q.img}</div>` : ''}
+    ${imgs || `<div class="l"><b>Ta réponse :</b> ${yourAns(q)}</div><div class="l"><b>Bonne réponse :</b> ${right}</div>`}
+    ${q.e ? `<div class="e">${esc(q.e)}</div>` : ''}
+    ${cls === 'p' ? `<div class="acts" style="margin-top:8px"><button class="btn ok" data-sid="${id}" data-s="1">J'avais juste</button><button class="btn ko" data-sid="${id}" data-s="0">J'avais faux</button></div>` : ''}<p class="note" style="margin:6px 0 0">${esc(label(q.d))} · ${KIND[q.k]}${q.lvl === 'M' ? ' · Master' : ''}</p></div>`; };
+  V(`<section class="hero band"><div class="wrap" style="display:block"><p style="margin:0 0 6px;color:#d8eef0">${esc(cur.title)}${cur.timeout ? ' · temps écoulé' : ''}</p>
+  <div class="score"><span class="big">${frNum(note)}</span><span class="of">/ 20</span><span class="pill" style="background:#fff;color:var(--deep)">${mention(note)}</span></div>
+  <div class="kpis"><div class="kpi"><b>${r.ok} / ${r.n}</b><span>bonnes réponses</span></div><div class="kpi"><b>${pct(r.ok, r.n)} %</b><span>de réussite</span></div><div class="kpi"><b>${clock(cur.spent)}</b><span>temps passé</span></div></div></div></section>
+  <section class="band"><div class="wrap">
+  ${pend.length ? `<h2>À corriger toi-même (${pend.length})</h2><p class="lead">Compare ta réponse avec le corrigé et indique si elle était juste : la note se met à jour.</p>${pend.map(id => item(id, 'p')).join('')}` : ''}
+  <h2 style="margin-top:${pend.length ? '24px' : '0'}">Résultat par domaine</h2>
+  <div class="bars" style="margin-bottom:22px">${Object.keys(r.by).map(dm => { const [a, nn] = r.by[dm], p = pct(a, nn); return `<div class="bar"><span class="t">${esc(label(dm))}</span><span class="tr"><i style="width:${p}%;background:${okCol(p, nn)}"></i></span><span class="v">${a}/${nn}</span></div>`; }).join('')}</div>
+  <div class="acts" style="margin-bottom:12px">${wrong.length ? `<button class="btn p" id="redo">Refaire mes ${wrong.length} erreurs</button>` : ''}<a class="btn" href="#epreuves">Nouvelle épreuve</a></div>
+  <h2 style="margin-top:22px">${showAll ? 'Toutes les questions' : 'Les questions manquées (' + wrong.filter(id => !pend.includes(id)).length + ')'}</h2>
+  <button class="btn" id="tog" style="margin-bottom:6px">${showAll ? 'Voir seulement les erreurs' : 'Voir aussi les bonnes réponses'}</button>
+  ${(showAll ? cur.ids : wrong).filter(id => by[id] && !pend.includes(id)).map(id => item(id, isOk(by[id], cur) ? 'g' : '')).join('') || '<p>Aucune erreur. Excellent travail !</p>'}
+  </div></section>`);
+  $$('[data-sid]').forEach(b => b.onclick = () => {
+    const id = b.dataset.sid, ok = b.dataset.s === '1', prev = cur.rec[id];
+    if (prev) unrecord(id, prev === 1);
+    record(id, ok); cur.rec[id] = ok ? 1 : 2; cur.self[id] = ok;
+    const res = score(cur, by); if (P.hist[0] && P.hist[0].t >= cur.end) { P.hist[0].ok = res.ok; P.hist[0].by = res.by; }
+    touch(); R.resultats();
+  });
+  if ($('#redo')) $('#redo').onclick = async () => {
+    const x = cur.c ? myCourses().find(y => y.c.id === cur.c) : null;
+    const dd = x ? await getChunk(chunkOf(x.c.id, x.lvl)) : null;
+    start(x, dd, await getChunk('commun'), wrong);
+  };
+  $('#tog').onclick = () => { showAll = !showAll; R.resultats(); };
+};
+
+/* ---------------- clavier ---------------- */
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (location.hash === '#epreuve') {
+    const k = e.key.toUpperCase(), idx = 'ABCD'.indexOf(k) >= 0 ? 'ABCD'.indexOf(k) : '1234'.indexOf(k);
+    const btns = $$('.opts .opt');
+    if (idx >= 0 && btns[idx] && !btns[idx].disabled) btns[idx].click();
+    if (e.key === 'ArrowRight' && $('#nx') && !$('#nx').disabled) $('#nx').click();
+    if (e.key === 'ArrowLeft' && $('#pv')) $('#pv').click();
+  }
+});
+
+/* =====================================================================
+   Tableau de bord de l'administrateur
+   ===================================================================== */
+/* Registre local : comptes et résumés de progression vus par l'administrateur.
+   Avec un serveur, il est rafraîchi depuis Google Sheets ; sans serveur, il est la seule source. */
+const REG = () => LS.get('pci-registre', {comptes: {}, resumes: {}, maj: 0});
+const setREG = r => LS.set('pci-registre', r);
+let adminMsg = '';
+
+async function refreshRegistry() {
+  const r = REG();
+  if (!serverURL()) return {r, from: 'local'};
+  try {
+    const j = await api('list', adminAuth());
+    const comptes = {}, resumes = {};
+    (j.comptes || []).forEach(c => { comptes[c.id] = c; });
+    Object.assign(resumes, j.resumes || {});
+    // garde les résumés importés à la main s'ils sont plus récents
+    for (const id in r.resumes) if (!resumes[id] || (r.resumes[id].maj || 0) > (resumes[id].maj || 0)) resumes[id] = r.resumes[id];
+    const nr = {comptes, resumes, maj: Date.now()};
+    setREG(nr);
+    return {r: nr, from: 'serveur'};
+  } catch (e) { return {r, from: 'local', err: e.message}; }
+}
+const learners = r => Object.values(r.comptes).filter(c => c.role !== 'admin').sort((a, b) => String(a.nom).localeCompare(String(b.nom), 'fr'));
+function overall(res) {
+  if (!res || !res.cours) return null;
+  let a = 0, b = 0;
+  for (const cid in res.cours) { a += res.cours[cid].lecons[0]; b += res.cours[cid].lecons[1]; }
+  return b ? pct(a, b) : 0;
+}
+const daysAgo = t => t ? Math.floor((Date.now() - t) / 86400000) : null;
+
+R.admin = async () => {
+  V(`<section class="band"><div class="wrap"><p class="note">Chargement des apprenants…</p></div></section>`);
+  const {r, from, err} = await refreshRegistry();
+  const L = learners(r);
+  const active = L.filter(c => { const res = r.resumes[c.id]; return res && daysAgo(res.maj) !== null && daysAgo(res.maj) <= 7; }).length;
+  const avg = (() => { const v = L.map(c => overall(r.resumes[c.id])).filter(x => x !== null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; })();
+  V(`<section class="hero band"><div class="wrap"><div><h1>Tableau de bord</h1>
+  <p>${from === 'serveur' ? 'Données à jour depuis Google Sheets.' : serverURL() ? 'Serveur injoignable : affichage des dernières données gardées sur cet appareil.' + (err ? ' (' + esc(err) + ')' : '') : 'Pas de serveur configuré : les comptes et la progression importée restent sur cet appareil.'}</p>
+  <div class="cta"><a class="btn p" href="#nouveau">Nouvel apprenant</a><a class="btn" href="#reglages">Réglages</a><button class="btn" id="imp">Importer un code de progression</button></div>
+  <div class="kpis"><div class="kpi"><b>${L.length}</b><span>${L.length > 1 ? 'apprenants' : 'apprenant'}</span></div><div class="kpi"><b>${active}</b><span>actifs sur 7 jours</span></div><div class="kpi"><b>${avg === null ? '–' : avg + ' %'}</b><span>des leçons lues en moyenne</span></div></div></div></div></section>
+  <section class="band"><div class="wrap">${adminMsg ? `<div class="msg ok">${esc(adminMsg)}</div>` : ''}
+  <h2>Apprenants</h2>
+  ${L.length ? `<input class="search" id="aq" type="search" placeholder="Chercher un apprenant…" aria-label="Chercher un apprenant" style="margin-bottom:6px"><div id="al"></div>` : '<p class="lead">Aucun apprenant pour l\'instant. Crée le premier avec le bouton « Nouvel apprenant ».</p>'}
+  <h2 style="margin-top:28px">Avancement par cours</h2>
+  <div class="grid">${CAT.cours.filter(c => c.dispo).map(c => { const Lc = L.filter(l => l.cours && l.cours[c.id]); const v = Lc.map(l => { const res = r.resumes[l.id]; const x = res && res.cours && res.cours[c.id]; return x ? pct(x.lecons[0], x.lecons[1]) : 0; }); const m = v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : 0; return `<div class="card"><b>${esc(c.titre)}</b><p class="note" style="margin:4px 0 8px">${Lc.length} apprenant${Lc.length > 1 ? 's' : ''}</p>${barHTML('Leçons lues (moy.)', m, Lc.length ? 100 : 0)}</div>`; }).join('')}</div>
+  </div></section>`);
+  adminMsg = '';
+  const drawList = () => {
+    const q = norm(($('#aq') || {}).value || '');
+    const list = L.filter(c => !q || norm(c.nom + ' ' + c.id).includes(q));
+    $('#al').innerHTML = list.map(c => { const res = r.resumes[c.id], o = overall(res), da = res ? daysAgo(res.maj) : null; return `<a class="lrow" href="#apprenant-${esc(c.id)}"><div><span class="nm">${esc(c.nom)}</span> <span class="note">· ${esc(c.id)}</span>${c.actif === false ? ' <span class="pill r">désactivé</span>' : ''}
+      <div class="badges">${Object.keys(c.cours || {}).map(cid => { const m = courseMeta(cid); const x = res && res.cours && res.cours[cid]; return `<span class="pill${c.cours[cid] === 'M' ? ' m' : ''}">${esc(m ? m.court : cid)} ${c.cours[cid]}${x ? ' · ' + pct(x.lecons[0], x.lecons[1]) + ' %' : ''}</span>`; }).join('')}</div>
+      <div class="sub">${res ? 'Dernière activité : ' + (da === 0 ? 'aujourd\'hui' : da === 1 ? 'hier' : 'il y a ' + da + ' jours') : 'Pas encore de progression reçue'}</div></div><span class="big" style="font-size:22px;font-weight:800;color:var(--teal)">${o === null ? '–' : o + ' %'}</span></a>`; }).join('') || '<p class="note">Aucun résultat.</p>';
+  };
+  if ($('#al')) { drawList(); $('#aq').oninput = drawList; }
+  $('#imp').onclick = importProgressDialog;
+};
+
+function importProgressDialog() {
+  const d = document.createElement('div');
+  d.className = 'modal';
+  d.innerHTML = `<div class="card" role="dialog" aria-modal="true" aria-label="Importer un code de progression"><h3>Importer un code de progression</h3><p class="note">Colle le code que l'apprenant t'a envoyé (il commence par PCP1.).</p><div class="fld"><textarea id="pcode" spellcheck="false"></textarea></div><div id="pmsg"></div><div class="acts"><button class="btn p" id="pok">Importer</button><button class="btn" id="pno">Fermer</button></div></div>`;
+  document.body.appendChild(d);
+  d.querySelector('#pno').onclick = () => d.remove();
+  d.querySelector('#pok').onclick = async () => {
+    try {
+      const code = d.querySelector('#pcode').value.trim().replace(/\s+/g, '');
+      if (!code.startsWith('PCP1.')) throw new Error('Ce n\'est pas un code de progression.');
+      const o = JSON.parse(await gunzipB64(code.slice(5)));
+      const r = REG(); r.resumes[o.id] = Object.assign({}, o.resume, {maj: o.upd || Date.now()});
+      if (!r.comptes[o.id]) r.comptes[o.id] = {id: o.id, nom: o.nom || o.id, role: 'apprenant', cours: {}, actif: true};
+      setREG(r);
+      if (serverURL()) { try { await api('import', Object.assign(adminAuth(), {id: o.id, resume: r.resumes[o.id]})); } catch (e) {} }
+      d.remove(); adminMsg = 'Progression de ' + (o.nom || o.id) + ' importée.'; R.admin();
+    } catch (e) { d.querySelector('#pmsg').innerHTML = `<div class="msg ko">${esc(e.message)}</div>`; }
+  };
+}
+
+/* ---------------- création / modification d'un apprenant ---------------- */
+function coursePicker(sel) {
+  return CAT.cours.filter(c => c.dispo).map(c => `<div class="ccheck"><input type="checkbox" id="cc-${c.id}" data-cc="${c.id}" ${sel[c.id] ? 'checked' : ''}><label for="cc-${c.id}">${esc(c.titre)}</label><select data-cl="${c.id}" aria-label="Niveau pour ${esc(c.court)}">${['L', 'M'].map(l => `<option value="${l}" ${(sel[c.id] || 'L') === l ? 'selected' : ''}>${NIV[l]}</option>`).join('')}</select></div>`).join('') + (CAT.cours.some(c => !c.dispo) ? `<p class="note" style="margin-top:8px">Bientôt : ${CAT.cours.filter(c => !c.dispo).map(c => esc(c.court)).join(', ')}.</p>` : '');
+}
+const readPicker = () => { const o = {}; $$('[data-cc]').forEach(b => { if (b.checked) o[b.dataset.cc] = $(`[data-cl="${b.dataset.cc}"]`).value; }); return o; };
+async function saveLearner(rec) {
+  const r = REG(); r.comptes[rec.id] = rec; setREG(r);
+  if (serverURL()) await api('upsert', Object.assign(adminAuth(), {compte: rec}));
+}
+
+R.nouveau = async () => {
+  const pw = genPassword();
+  V(`<section class="band"><div class="wrap" style="max-width:640px"><div class="crumbs"><a href="#admin">Admin</a> › Nouvel apprenant</div><h2>Nouvel apprenant</h2>
+  <form class="card" id="nf">
+    <div class="fld"><label for="nnom">Nom complet</label><input id="nnom" required autocomplete="off"></div>
+    <div class="fld"><label for="nid">Identifiant de connexion</label><input id="nid" required autocapitalize="none" spellcheck="false" autocomplete="off"><span class="hint">Lettres, chiffres et points, sans espace. Il est proposé à partir du nom.</span></div>
+    <div class="fld"><label for="npw">Mot de passe</label><input id="npw" value="${esc(pw)}" required minlength="6" autocomplete="off" spellcheck="false"><span class="hint">Proposé au hasard : note-le pour le donner à l'apprenant.</span></div>
+    <div class="fld"><span class="lb">Cours attribués et niveau</span>${coursePicker({})}</div>
+    <div id="nmsg"></div>
+    <div class="acts"><button class="btn p grow" id="ngo">Créer le compte</button><a class="btn" href="#admin">Annuler</a></div>
+  </form></div></section>`);
+  let touched = false;
+  $('#nid').oninput = () => { touched = true; };
+  $('#nnom').oninput = () => { if (!touched) $('#nid').value = slugId($('#nnom').value); };
+  $('#nf').onsubmit = async e => {
+    e.preventDefault();
+    const id = slugId($('#nid').value), nom = $('#nnom').value.trim(), pass = $('#npw').value.trim(), cours = readPicker();
+    const msg = t => { $('#nmsg').innerHTML = `<div class="msg ko">${esc(t)}</div>`; };
+    if (!id) return msg('Identifiant invalide.');
+    if (!Object.keys(cours).length) return msg('Coche au moins un cours.');
+    if (REG().comptes[id]) return msg('Cet identifiant existe déjà.');
+    const b = $('#ngo'); b.disabled = true; b.textContent = 'Création…';
+    try {
+      const rec = await makeRecord({id, nom, role: 'apprenant', cours, pw: pass, M: SES.M});
+      await saveLearner(rec);
+      showCredentials(rec, pass, true);
+    } catch (err) { msg(err.message || String(err)); b.disabled = false; b.textContent = 'Créer le compte'; }
+  };
+};
+function showCredentials(rec, pass, isNew) {
+  const code = accessCode(rec);
+  V(`<section class="band"><div class="wrap" style="max-width:640px"><div class="crumbs"><a href="#admin">Admin</a> › ${esc(rec.nom)}</div><h2>${isNew ? 'Compte créé' : 'Mot de passe changé'}</h2>
+  <div class="card"><p style="margin-top:0">Donne ces informations à <b>${esc(rec.nom)}</b> :</p>
+  <table class="h"><tbody><tr><th>Identifiant</th><td><b>${esc(rec.id)}</b></td></tr><tr><th>Mot de passe</th><td><b>${esc(pass)}</b></td></tr><tr><th>Cours</th><td>${Object.keys(rec.cours).map(c => esc((courseMeta(c) || {court: c}).court) + ' (' + NIV[rec.cours[c]] + ')').join(', ')}</td></tr></tbody></table>
+  <div class="acts"><button class="btn" id="cpi">Copier ces informations</button></div>
+  <h3 style="margin-top:18px">Code d'accès (si l'apprenant n'a pas Internet à sa première connexion)</h3><p class="note">${serverURL() ? 'Avec le serveur, l\'identifiant et le mot de passe suffisent quand l\'apprenant est connecté à Internet.' : 'Sans serveur, l\'apprenant doit coller ce code à sa première connexion.'}</p>
+  <div class="copybox">${esc(code)}</div><div class="acts"><button class="btn" id="cpc">Copier le code d'accès</button><a class="btn p" href="#apprenant-${esc(rec.id)}">Voir la fiche</a></div></div></div></section>`);
+  $('#cpi').onclick = () => copyText(`${cfg().nom}\nIdentifiant : ${rec.id}\nMot de passe : ${pass}`, $('#cpi'));
+  $('#cpc').onclick = () => copyText(code, $('#cpc'));
+}
+
+/* ---------------- fiche d'un apprenant ---------------- */
+R.learner = async id => {
+  let r = REG();
+  if (!r.comptes[id] || serverURL()) r = (await refreshRegistry()).r;
+  const rec = r.comptes[id];
+  if (!rec) throw new Error('Apprenant introuvable.');
+  const res = r.resumes[id];
+  const blocks = Object.keys(rec.cours || {}).map(cid => {
+    const m = courseMeta(cid), x = res && res.cours && res.cours[cid];
+    if (!m) return '';
+    const doms = (m.domaines || []).map(dm => { const v = x && x.dom && x.dom[dm.id] || [0, 0, 0, 0], n = v[2] + v[3]; return barHTML(dm.court, v[0], v[1], n ? 'réussite ' + pct(v[2], n) + ' % (' + n + ' réponses)' : ''); }).join('');
+    return `<div class="card"><h3>${esc(m.titre)} <span class="pill${rec.cours[cid] === 'M' ? ' m' : ''}">${NIV[rec.cours[cid]]}</span></h3>
+    ${x ? `<p class="note" style="margin:4px 0 10px">${x.lecons[0]} leçons lues sur ${x.lecons[1]} · jour ${x.jour} du plan · ${x.nb} épreuve${x.nb > 1 ? 's' : ''}${x.notes && x.notes.length ? ' · dernières notes : ' + x.notes.map(v => frNum(v)).join(', ') + ' /20' : ''}</p>` : '<p class="note">Pas encore de progression reçue pour ce cours.</p>'}
+    <div class="bars">${x ? barHTML('Maths utiles', (x.dom.maths || [0, 0])[0], (x.dom.maths || [0, 0])[1], '', '#6B7B83') : ''}${doms}</div></div>`;
+  }).join('');
+  V(`<section class="band"><div class="wrap"><div class="crumbs"><a href="#admin">Admin</a> › ${esc(rec.nom)}</div>
+  <h2>${esc(rec.nom)}</h2><p class="lead">Identifiant : <b>${esc(rec.id)}</b>${rec.actif === false ? ' · <span class="pill r">désactivé</span>' : ''} · créé le ${esc(dateFr(rec.cree))}${res ? ' · dernière synchronisation : ' + esc(dateFr(res.maj)) : ''}</p>
+  <div class="acts" style="margin-top:0"><button class="btn" id="ec">Modifier les cours</button><button class="btn" id="rp">Nouveau mot de passe</button><button class="btn" id="ac">Code d'accès</button><button class="btn" id="tg">${rec.actif === false ? 'Réactiver' : 'Désactiver'}</button><button class="btn ko" id="del">Supprimer</button></div>
+  <div id="lmsg"></div>
+  ${res && res.commun ? `<div class="card" style="margin-top:14px"><h3>Tronc commun</h3>${barHTML('Leçons lues', res.commun.lecons[0], res.commun.lecons[1], res.commun.reussite[0] + res.commun.reussite[1] ? 'réussite ' + pct(res.commun.reussite[0], res.commun.reussite[0] + res.commun.reussite[1]) + ' %' : '')}</div>` : ''}
+  <div class="two" style="margin-top:14px">${blocks || '<p class="note">Aucun cours attribué.</p>'}</div>
+  </div></section>`);
+  const msg = (t, k) => { $('#lmsg').innerHTML = `<div class="msg ${k || 'ok'}">${esc(t)}</div>`; };
+  $('#ec').onclick = () => {
+    const d = document.createElement('div');
+    d.className = 'modal';
+    d.innerHTML = `<div class="card" role="dialog" aria-modal="true" aria-label="Modifier les cours"><h3>Cours de ${esc(rec.nom)}</h3><div>${coursePicker(rec.cours || {})}</div><div id="emsg"></div><div class="acts"><button class="btn p" id="eok">Enregistrer</button><button class="btn" id="eno">Annuler</button></div></div>`;
+    document.body.appendChild(d);
+    d.querySelector('#eno').onclick = () => d.remove();
+    d.querySelector('#eok').onclick = async () => {
+      const cours = readPicker();
+      if (!Object.keys(cours).length) { d.querySelector('#emsg').innerHTML = '<div class="msg ko">Coche au moins un cours.</div>'; return; }
+      try { const nr = await recWithCourses(rec, cours, SES.M); await saveLearner(nr); d.remove(); adminMsg = ''; await R.learner(id); msg('Cours mis à jour. L\'apprenant les verra à sa prochaine connexion avec Internet (ou avec un nouveau code d\'accès).'); }
+      catch (e) { d.querySelector('#emsg').innerHTML = `<div class="msg ko">${esc(e.message)}</div>`; }
+    };
+  };
+  $('#rp').onclick = () => {
+    const pass = genPassword();
+    ask('Nouveau mot de passe ?', 'Le mot de passe de ' + rec.nom + ' deviendra : ' + pass + '. L\'ancien ne marchera plus dès que l\'appareil de l\'apprenant joindra le serveur.', 'Changer', async () => {
+      try { const nr = await recWithPassword(rec, pass, SES.M); await saveLearner(nr); showCredentials(nr, pass, false); } catch (e) { msg(e.message, 'ko'); }
+    }, false);
+  };
+  $('#ac').onclick = () => {
+    const d = document.createElement('div');
+    d.className = 'modal';
+    const code = accessCode(rec);
+    d.innerHTML = `<div class="card" role="dialog" aria-modal="true" aria-label="Code d'accès"><h3>Code d'accès de ${esc(rec.nom)}</h3><p class="note">À coller à la première connexion, avec l'identifiant et le mot de passe.</p><div class="copybox">${esc(code)}</div><div class="acts"><button class="btn p" id="cc">Copier</button><button class="btn" id="cn">Fermer</button></div></div>`;
+    document.body.appendChild(d);
+    d.querySelector('#cn').onclick = () => d.remove();
+    d.querySelector('#cc').onclick = () => copyText(code, d.querySelector('#cc'));
+  };
+  $('#tg').onclick = async () => { try { await saveLearner(Object.assign({}, rec, {actif: rec.actif === false, modifie: Date.now()})); await R.learner(id); msg(rec.actif === false ? 'Compte réactivé.' : 'Compte désactivé : la connexion sera refusée dès que l\'appareil joindra le serveur.'); } catch (e) { msg(e.message, 'ko'); } };
+  $('#del').onclick = () => ask('Supprimer ' + rec.nom + ' ?', 'Le compte et sa progression seront effacés du serveur et de cet appareil.', 'Supprimer', async () => {
+    try { if (serverURL()) await api('delete', Object.assign(adminAuth(), {id})); const r2 = REG(); delete r2.comptes[id]; delete r2.resumes[id]; setREG(r2); adminMsg = rec.nom + ' a été supprimé.'; go('admin'); }
+    catch (e) { msg(e.message, 'ko'); }
+  });
+};
+
+/* ---------------- réglages ---------------- */
+R.reglages = async () => {
+  const c = cfg(), lc = LS.get('pci-cfg', {});
+  const IDF = {nom: c.nom, slogan: c.slogan, devise: c.devise, logo: okLogo(c.logo)};
+  V(`<section class="band"><div class="wrap" style="max-width:720px"><div class="crumbs"><a href="#admin">Admin</a> › Réglages</div><h2>Réglages</h2>
+  <div class="card soft" style="margin-bottom:12px"><p style="margin:0">Le <b>guide d'installation</b> pas à pas (serveur, GitHub Pages, Netlify, logo) est ici : <a href="guide/installation.html">Guide d'installation</a>. Le <b>guide d'utilisation complet</b> est dans le kit administrateur (<code>GUIDE_UTILISATION.pdf</code>). Les apprenants ont leur guide ici : <a href="guide/index.html">Guide de l'apprenant</a>.</p></div>
+  <div class="card" id="cident"><h3>Identité de la plateforme</h3>
+    <p class="note">Nom, slogan, phrase du bas et logo de ton entreprise, affichés sur la page de connexion et en haut des pages. ${serverURL() ? 'Ils sont enregistrés sur le serveur : tous tes apprenants les verront.' : 'Sans serveur, ils restent sur cet appareil : pour tes apprenants, mets à jour config.js (plus bas).'}</p>
+    ${identityForm(IDF, 's')}
+    <div id="idmsg"></div>
+    <div class="acts"><button class="btn p" id="idsave">Enregistrer l'identité</button></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h3>Serveur de suivi</h3>
+    <div class="fld"><label for="ssrv">Adresse du serveur Apps Script (Google Sheets)</label><input id="ssrv" type="url" spellcheck="false" value="${esc(lc.serveur || CONF0.serveur || '')}" placeholder="https://script.google.com/macros/s/…/exec"></div>
+    <div id="smsg"></div>
+    <div class="acts"><button class="btn p" id="ssave">Enregistrer</button><button class="btn" id="stest">Tester la connexion</button><button class="btn" id="sinit">Envoyer mon compte admin au serveur</button></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h3>Fichier config.js</h3><p class="note">Remplace le fichier <b>config.js</b> de ton site (à côté de index.html) par ce contenu : tes apprenants trouveront le serveur, verront ton identité et arriveront directement sur la page de connexion. Le logo y est intégré ; tu peux aussi déposer ton fichier (par exemple <code>logo.svg</code>) à côté de index.html et écrire <code>"logo": "logo.svg"</code>.</p>
+    <div class="copybox" id="cfgjs"></div><div class="acts"><button class="btn" id="ccfg">Copier</button><button class="btn" id="dcfg">Télécharger config.js</button></div></div>
+  <div class="card" style="margin-top:12px"><h3>Sauvegarde des comptes</h3><p class="note">Exporte tous les comptes (chiffrés) pour les garder ou les importer sur un autre appareil d'administrateur.</p>
+    <div class="acts"><button class="btn" id="exp">Exporter</button><button class="btn" id="impc">Importer</button></div><div id="bmsg"></div></div>
+  <div class="card" style="margin-top:12px"><h3>Mon mot de passe administrateur</h3><div class="fld"><label for="apw">Nouveau mot de passe</label><input id="apw" type="password" minlength="8" autocomplete="new-password"></div><div class="acts"><button class="btn" id="apok">Changer</button></div><div id="amsg"></div></div>
+  </div></section>`);
+  const cfgData = () => ({nom: IDF.nom.trim() || c.nom, slogan: IDF.slogan.trim(), devise: IDF.devise.trim(), logo: IDF.logo || (okLogo(c.logo) ? '' : c.logo), serveur: $('#ssrv').value.trim()});
+  const cfgText = () => configJs(cfgData());
+  const upd = () => { const t = cfgText(); $('#cfgjs').textContent = t.replace(/("logo": "data:[^;]+;base64,)[A-Za-z0-9+/=]{40,}"/, (m, p1) => p1 + '…(image intégrée)…"'); };
+  const idmsg = (t, k) => { $('#idmsg').innerHTML = t ? `<div class="msg ${k || 'ko'}">${esc(t)}</div>` : ''; };
+  bindIdentityForm(IDF, 's', t => idmsg(t), upd);
+  $('#ssrv').oninput = upd;
+  $('#idsave').onclick = async () => {
+    const b = $('#idsave'); b.disabled = true; idmsg('');
+    try {
+      const ou = await saveIdentity(IDF);
+      paintBrand(); upd();
+      idmsg(ou === 'serveur' ? 'Identité enregistrée sur le serveur : elle s\'affichera chez tous tes apprenants.' : 'Identité enregistrée sur cet appareil. Pour tes apprenants, télécharge config.js ci-dessous et remplace celui du site.', 'ok');
+    } catch (e) { idmsg(e.code === 'action' ? 'Ton Code.gs est ancien : remplace-le par celui du kit administrateur et redéploie-le (Gérer les déploiements › Nouvelle version), puis recommence.' : e.message); }
+    b.disabled = false;
+  };
+  const say = (t, k) => { $('#smsg').innerHTML = `<div class="msg ${k || 'ok'}">${esc(t)}</div>`; };
+  $('#ssave').onclick = () => { const o = LS.get('pci-cfg', {}); o.serveur = $('#ssrv').value.trim(); LS.set('pci-cfg', o); layout(); say('Adresse du serveur enregistrée sur cet appareil.'); };
+  $('#stest').onclick = async () => { const o = LS.get('pci-cfg', {}); o.serveur = $('#ssrv').value.trim(); LS.set('pci-cfg', o); try { const j = await api('ping', {}); say('Connexion réussie : serveur version ' + (j.version || '?') + '.'); } catch (e) { say(e.message, 'ko'); } };
+  $('#sinit').onclick = () => {
+    const d = document.createElement('div');
+    d.className = 'modal';
+    d.innerHTML = `<div class="card" role="dialog" aria-modal="true" aria-label="Envoyer le compte administrateur"><h3>Envoyer mon compte au serveur</h3><p class="note">Saisis le code d'installation écrit en haut du fichier Code.gs.</p><div class="fld"><input id="icode2" spellcheck="false" autocapitalize="characters"></div><div id="imsg2"></div><div class="acts"><button class="btn p" id="iok">Envoyer</button><button class="btn" id="ino">Fermer</button></div></div>`;
+    document.body.appendChild(d);
+    d.querySelector('#ino').onclick = () => d.remove();
+    d.querySelector('#iok').onclick = async () => {
+      try { const all = REG(); await api('setup', {code: d.querySelector('#icode2').value.trim(), compte: SES.rec, comptes: Object.values(all.comptes).filter(x => x.role !== 'admin')}); d.remove(); say('Compte administrateur (et apprenants déjà créés) envoyés au serveur.'); }
+      catch (e) { d.querySelector('#imsg2').innerHTML = `<div class="msg ko">${esc(e.message)}</div>`; }
+    };
+  };
+  $('#ccfg').onclick = () => copyText(cfgText(), $('#ccfg'));
+  $('#dcfg').onclick = () => download('config.js', cfgText(), 'text/javascript');
+  $('#exp').onclick = () => {
+    const blob = new Blob([JSON.stringify({type: 'pci-comptes', date: Date.now(), comptes: Object.values(REG().comptes), admin: SES.rec}, null, 1)], {type: 'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'comptes-plateforme.json'; document.body.appendChild(a); a.click(); a.remove();
+  };
+  $('#impc').onclick = () => {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
+    inp.onchange = async () => {
+      try {
+        const o = JSON.parse(await inp.files[0].text());
+        if (o.type !== 'pci-comptes') throw new Error('Fichier non reconnu.');
+        const r = REG(); (o.comptes || []).forEach(x => { r.comptes[x.id] = x; }); setREG(r);
+        $('#bmsg').innerHTML = `<div class="msg ok">${(o.comptes || []).length} comptes importés.</div>`;
+      } catch (e) { $('#bmsg').innerHTML = `<div class="msg ko">${esc(e.message)}</div>`; }
+    };
+    inp.click();
+  };
+  $('#apok').onclick = async () => {
+    const pw = $('#apw').value;
+    if (pw.length < 8) { $('#amsg').innerHTML = '<div class="msg ko">8 caractères au moins.</div>'; return; }
+    try {
+      const nr = await recWithPassword(SES.rec, pw, SES.M);
+      if (serverURL()) await api('upsert', Object.assign(adminAuth(), {compte: nr}));
+      cacheRecord(nr); SES.rec = nr; SES.ve = nr.ve;
+      const s = SSn.get('pci-ses', null) ? SSn : LS; const cur = s.get('pci-ses', {}); cur.ve = nr.ve; s.set('pci-ses', cur);
+      $('#amsg').innerHTML = '<div class="msg ok">Mot de passe changé.</div>'; $('#apw').value = '';
+    } catch (e) { $('#amsg').innerHTML = `<div class="msg ko">${esc(e.message)}</div>`; }
+  };
+};
+
+/* =====================================================================
+   Démarrage
+   ===================================================================== */
+async function boot() {
+  applyTheme();
+  if (!SUB || typeof DecompressionStream === 'undefined') {
+    V('<section class="band"><div class="wrap"><h2>Navigateur trop ancien</h2><p>Ouvre la plateforme avec une version récente de Chrome, Edge, Firefox ou Safari.</p></div></section>');
+    return;
+  }
+  V('<section class="band"><div class="wrap"><p class="note">Ouverture…</p></div></section>');
+  if (await restoreSession()) { try { await preloadMine(); } catch (e) {} }
+  addEventListener('hashchange', render);
+  dlNamespace(); // prépare l'enregistrement des PDF quand la plateforme tourne dans Claude
+  if (SES && (!location.hash || location.hash === '#connexion' || location.hash === '#installation')) location.hash = SES.admin ? 'admin' : 'accueil';
+  render();
+  if (SES) scheduleSync(2500);
+}
+boot();
+
+}
+</script>
+</body>
+</html>

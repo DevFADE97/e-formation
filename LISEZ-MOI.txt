@@ -1,0 +1,47 @@
+E-FORMATION — plateforme d'apprentissage en ligne (version 2026.12.27)
+=====================================================================
+
+CE QUE CONTIENT CE DOSSIER (tout est à mettre en ligne, tel quel)
+- index.html : la plateforme (connexion, assistant d'installation, cours, plans de 20 jours,
+  épreuves, tableau de bord de l'administrateur).
+- config.js : le nom, le slogan, la phrase du bas, le logo et l'adresse du serveur
+  Google Sheets. Après la première installation, remplace-le par celui que l'assistant
+  te fait télécharger : tes apprenants arriveront directement sur la page de connexion.
+- .nojekyll : demande à GitHub Pages de publier les fichiers tels quels.
+- data/ : les cours et les PDF, tous chiffrés. Un apprenant n'ouvre que les cours
+  attribués à son compte ; l'administrateur les ouvre tous.
+- guide/ : le guide de l'apprenant (index.html) et le guide d'installation
+  (installation.html), ouverts par les liens de la plateforme.
+
+POUR L'ADMINISTRATEUR
+Tout est expliqué pas à pas dans GUIDE_INSTALLATION.pdf (serveur, GitHub Pages, Netlify,
+assistant, logo, mises à jour, dépannage) et dans GUIDE_UTILISATION.pdf. En résumé :
+1. (Recommandé) Installe le serveur Google Sheets avec l'installateur automatique du kit
+   (clasp), ou en collant Code.gs à la main. Note son adresse en /exec.
+2. Mets ce dossier en ligne, toujours en https:// (GitHub Pages, Netlify…), ou ouvre
+   index.html sur un ordinateur pour un essai.
+3. Ouvre la plateforme : l'assistant d'installation s'affiche avant la connexion. Il relie
+   le serveur, crée ton compte administrateur avec la clé maître et règle le nom, le slogan
+   et le logo (SVG animé accepté). Pour le rouvrir plus tard : ajoute #installation à la
+   fin de l'adresse.
+4. Remplace config.js sur le site par celui que l'assistant te donne.
+5. Crée les apprenants (Admin > Nouvel apprenant) et donne à chacun l'adresse du site,
+   son identifiant et son mot de passe.
+
+NE METS JAMAIS EN LIGNE le kit administrateur (CLE_MAITRE.txt, Code.gs) : la clé maître
+ouvre tous les cours et tous les comptes.
+
+POUR L'APPRENANT
+- Ouvre l'adresse donnée par l'administrateur et connecte-toi avec ton identifiant et ton
+  mot de passe.
+- Commence par le tronc commun, puis suis le plan de 20 jours de chaque cours. Chaque
+  cours s'ouvre sur « Pour commencer » : la leçon qui installe ton environnement de travail
+  (logiciels gratuits, comptes, réglages), au programme du premier jour.
+- Chaque cours se télécharge en PDF depuis sa page.
+- Les épreuves se corrigent toutes seules ; les réponses libres et les cas pratiques
+  se comparent avec le corrigé.
+- Le guide de l'apprenant s'ouvre avec le lien « Guide d'utilisation », en bas de chaque page.
+
+CE QUI EST DISPONIBLE DANS CETTE VERSION
+Tronc commun ; Développeur web, mobile et desktop ; Base de données ; Administrateur systèmes ; Administrateur réseaux ; Analyste cybersécurité ; RSSI (responsable de la sécurité des SI) ; Gouvernance des systèmes d'information ; OSINT (renseignement en sources ouvertes) ; Intelligence artificielle ; Graphisme et design UI ; Réseaux et maintenance informatique et industrielle ; Génétique informatique : bio-informatique et algorithmes génétiques ; Python et Django : du premier programme à l'application web en production ; Data analyste : des données brutes à la décision ; Excel, des bases au VBA (Excel 2016 à Microsoft 365) ; Word, du premier document au publipostage (Word 2016 à Microsoft 365) ; PowerPoint, de la première diapositive à la présentation réussie (PowerPoint 2016 à Microsoft 365) ; Power BI, de la donnée au tableau de bord (Power BI Desktop et service, 2026)
+— chacun en niveau Licence et Master.
