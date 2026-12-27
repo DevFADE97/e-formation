@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide d'installation · e-Formation</title>
+<style>
+:root{--deep:#0e4d55;--teal:#0e7c86;--acc:#c86a14;--ink:#13262b;--mut:#5a6b70;--line:#d7e2e4;--soft:#eef5f6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"DejaVu Sans",Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--teal)}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 40px}
+.cover{background:var(--deep);color:#fff;padding:56px 22px 46px}
+.cover .wrap{padding-bottom:0}
+.cover .k{opacity:.85;letter-spacing:.4px;font-size:14px}
+.cover h1{font-size:40px;line-height:1.15;margin:10px 0 6px;color:#fff}
+.cover p{color:#d8eef0;font-size:18px;margin:0}
+.cover .v{margin-top:22px;font-size:13px;opacity:.8}
+.retour{margin:16px 0 0}.retour a{color:#fff;font-weight:600}
+nav.toc{background:var(--soft);border-radius:14px;padding:16px 20px;margin:26px 0}
+nav.toc h2{margin:0 0 8px;font-size:20px;color:var(--deep)}
+nav.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:28px;font-size:14px}
+nav.toc li{break-inside:avoid;margin:2px 0}
+nav.toc li.tp{font-weight:700;margin-top:8px;color:var(--teal)}
+nav.toc a{color:inherit;text-decoration:none}
+h1.part{font-size:30px;color:var(--deep);border-top:4px solid var(--acc);padding-top:14px;margin:46px 0 6px}
+h1.part span{display:block;font-size:14px;letter-spacing:.5px;color:var(--acc);text-transform:uppercase}
+h2{font-size:23px;color:var(--deep);margin:34px 0 10px;line-height:1.25}
+h4{font-size:16.5px;color:var(--teal);margin:18px 0 6px}
+h4.pt{font-size:17px;color:var(--deep);border-bottom:1px solid var(--line);padding-bottom:3px;margin-top:22px}
+p.lead{font-size:17px}
+.note{color:var(--mut);font-size:14px}
+code,pre{font-family:ui-monospace,Consolas,"DejaVu Sans Mono",monospace;font-size:13.5px}
+code{background:var(--soft);padding:1px 5px;border-radius:5px}
+table.t td code{overflow-wrap:anywhere;word-break:break-word}
+pre{background:#10262b;color:#e8f2f3;padding:12px 14px;border-radius:10px;overflow:auto;white-space:pre-wrap}
+ul.sp li,ol.st li{margin:5px 0}
+table.t{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px}
+table.t th{background:var(--deep);color:#fff;text-align:left;padding:7px 9px;font-weight:600}
+table.t td{border-bottom:1px solid var(--line);padding:7px 9px;vertical-align:top}
+table.small{font-size:13px}
+table.num td+td{white-space:nowrap;text-align:right}
+table.plan{font-size:12.5px}
+table.plan td:first-child{font-weight:700;color:var(--teal);white-space:nowrap;width:3em}
+table.plan td{padding:4px 8px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.kpis div{background:var(--soft);border-radius:12px;padding:12px}
+.kpis b{display:block;font-size:26px;color:var(--deep)}
+.kpis span{font-size:13px;color:var(--mut)}
+.bx,.box{border-radius:12px;padding:12px 14px;margin:14px 0;font-size:15px}
+.bx.i,.box.info{background:#e9f4f6;border:1px solid #b7dbe0}
+.bx.a,.box.att{background:#fdf3e7;border:1px solid #f1cfa6}
+.box.ok{background:#eaf6ec;border:1px solid #bfe0c5}
+.bx.k{background:#fbeaec;border:1px solid #efc0c6}
+figure{margin:14px auto;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+figure.tel img{max-width:300px}
+figcaption{font-size:13.5px;color:var(--mut);margin-top:6px}
+.pair,.trio{display:grid;gap:14px;margin:14px 0;align-items:start}
+.pair{grid-template-columns:1fr 1fr}.trio{grid-template-columns:1fr 1fr 1fr}
+.pair figure,.trio figure{margin:0}
+.pair figure.tel img,.trio figure.tel img{max-width:100%}
+.prog h4{margin:14px 0 4px}
+.prog ol{margin:0 0 6px;padding-left:24px;font-size:14px;columns:2;column-gap:26px}
+.prog li{break-inside:avoid}
+.m{background:#efe6f6;color:#6d4a8f;border-radius:6px;padding:0 6px;font-size:11.5px;font-weight:700;white-space:nowrap}
+dl.faq dt{font-weight:700;margin-top:12px}
+dl.faq dd{margin:3px 0 0 0;color:#2c3e43}
+.fiche{border:1.5px dashed #8aa5aa;border-radius:12px;padding:12px 16px;margin:10px 0;font-size:14.5px}
+.fiche .ft{font-weight:800;color:var(--deep);font-size:16px;margin:0 0 8px}
+.fiche p{margin:6px 0}
+.fiche ol{margin:8px 0;padding-left:22px}
+.ln{display:inline-block;min-width:60%;border-bottom:1px solid #6b8a90;height:1.1em;vertical-align:bottom}
+.ln.s{min-width:28%}
+.cut{text-align:center;color:#8aa5aa;margin:2px 0}
+@media (max-width:640px){.kpis{grid-template-columns:1fr 1fr}nav.toc ol,.prog ol{columns:1}.cover h1{font-size:31px}table.t{font-size:13.5px}}
+@media (max-width:520px){.pair,.trio{grid-template-columns:1fr}.pair figure.tel img,.trio figure.tel img{max-width:300px}}
+@media print{
+  @page{size:A4;margin:15mm 14mm 16mm}
+  html{scroll-behavior:auto}
+  body{font-size:10.5pt}
+  a{color:inherit;text-decoration:none}
+  .noprint{display:none}
+  .wrap{max-width:none;padding:0}
+  .cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:255mm;display:flex;align-items:center;break-after:page;padding:0 14mm}
+  nav.toc{break-after:page;padding:10px 14px}
+  nav.toc ol{font-size:9.5pt}
+  h1.part{break-before:page;margin-top:0}
+  h2,h4{break-after:avoid}
+  figure,table.t tr,.bx,.box,dl.faq dt,.fiche,.kpis{break-inside:avoid}
+  table.court{break-inside:avoid}
+  .pair,.trio{break-inside:avoid}
+  figure img{max-height:232mm;width:auto;height:auto}
+  figure.tel img,figure.tel.long img{max-width:64mm}
+  .pair figure.tel img{max-width:72mm;max-height:168mm}
+  .trio figure.tel img{max-width:54mm;max-height:120mm}
+  figure.pc img{max-width:172mm;max-height:200mm}
+  section#fiche{break-before:page}
+  .fiches{break-inside:avoid}
+  table.t th,.kpis div,.bx,.box,pre,.m{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head><body>
+<header class="cover"><div class="wrap"><div class="k">e-Formation</div><h1>Guide d'installation</h1><p>serveur Google Sheets, GitHub Pages, Netlify, première installation, logo et mises à jour</p><div class="v">Version 2026.12.27 · décembre 2026</div><p class="noprint retour"><a href="../index.html">‹ Retour à la plateforme</a></p></div></header>
+<main class="wrap">
+<nav class="toc"><h2>Sommaire</h2><ol><li class="tp"><a href="#i1">1. Avant de commencer</a></li><li><a href="#zip">1.1 Ce que contient le ZIP</a></li><li><a href="#schema">1.2 Comment les pièces s'assemblent</a></li><li><a href="#besoins">1.3 Ce qu'il te faut</a></li><li><a href="#ordre">1.4 L'ordre des opérations</a></li><li class="tp"><a href="#i2">2. Le serveur de suivi (Google Sheets)</a></li><li><a href="#serveur">2.1 Installer le serveur Google Sheets</a></li><li><a href="#feuille">2.2 Ce que contient la feuille</a></li><li class="tp"><a href="#i3">3. Mettre la plateforme en ligne</a></li><li><a href="#enligne">3.1 GitHub Pages, Netlify ou une simple clé USB</a></li><li class="tp"><a href="#i4">4. La première installation</a></li><li><a href="#install">4.1 L'assistant, étape par étape</a></li><li><a href="#cote-apprenant">4.2 Ce que voient tes apprenants</a></li><li class="tp"><a href="#i5">5. Le logo et l'identité</a></li><li><a href="#identite">5.1 Le nom, le slogan et le logo de ton entreprise</a></li><li class="tp"><a href="#i6">6. Ensuite</a></li><li><a href="#apprenants">6.1 Créer tes apprenants</a></li><li><a href="#horsligne">6.2 Sans serveur ou sans Internet</a></li><li><a href="#maj">6.3 Mettre à jour la plateforme</a></li><li><a href="#pannes">6.4 En cas de problème</a></li><li class="tp"><a href="#i7">7. Annexes</a></li><li><a href="#public">7.1 Ce qui est public, ce qui est privé</a></li><li><a href="#checklist">7.2 La liste de contrôle</a></li></ol></nav>
+<h1 class="part" id="i1"><span>Partie 1</span>Avant de commencer</h1>
+<section id="zip"><h2>1.1 Ce que contient le ZIP</h2><table class="t court"><thead><tr><th>Dossier</th><th>Ce qu'il contient</th><th>Où il va</th></tr></thead><tbody><tr><td><code>1_<wbr>PLATEFORME_<wbr>A_<wbr>METTRE_<wbr>EN_<wbr>LIGNE</code></td><td>Le dossier <code>plateforme</code> : index.html, config.js, .nojekyll, les cours chiffrés (data) et le guide de l'apprenant (guide).</td><td><b>En ligne</b>, sur GitHub Pages ou Netlify (section <a href="#enligne">3.1</a>).</td></tr><tr><td><code>2_<wbr>KIT_<wbr>ADMINISTRATEUR_<wbr>PRIVE_<wbr>NE_<wbr>PAS_<wbr>METTRE_<wbr>EN_<wbr>LIGNE</code></td><td>La clé maître (CLE_MAITRE.txt), le script du serveur (Code.gs), les installateurs clasp, les guides de l'administrateur.</td><td><b>Nulle part en ligne.</b> Sur ton ordinateur et une clé USB rangée en lieu sûr.</td></tr><tr><td><code>3_<wbr>GUIDES</code></td><td>Ce guide, le guide d'utilisation complet (PDF) et un exemple de logo animé.</td><td>À lire, à garder.</td></tr><tr><td><code>4_<wbr>AUTRES_<wbr>APPLICATIONS</code></td><td>Les autres applications : packs de révision CNHU (développeur, administrateur système, compléments) et le pack Réseaux et maintenance.</td><td>Indépendantes de la plateforme.</td></tr></tbody></table><div class="bx a"><b>La règle d'or</b><br>Le dossier 2 contient la clé maître : elle ouvre tous les cours et tous les comptes. Ne l'envoie jamais sur GitHub, Netlify, un drive partagé ou une messagerie.</div></section>
+<section id="schema"><h2>1.2 Comment les pièces s'assemblent</h2><figure class="pc"><svg viewBox="0 0 680 300" role="img" aria-label="Schéma : l'hébergeur sert les pages, le serveur Google Sheets garde les données" style="width:100%;height:auto;font-family:system-ui,Arial,sans-serif">
+<rect x="10" y="20" width="200" height="120" rx="14" fill="#eef5f6" stroke="#0e7c86" stroke-width="2"/><text x="110" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#0e4d55">Hébergeur</text><text x="110" y="76" text-anchor="middle" font-size="13" fill="#13262b">GitHub Pages ou Netlify</text><text x="110" y="100" text-anchor="middle" font-size="12" fill="#5a6b70">les fichiers du dossier</text><text x="110" y="118" text-anchor="middle" font-size="12" fill="#5a6b70">plateforme (cours chiffrés)</text>
+<rect x="470" y="20" width="200" height="120" rx="14" fill="#fdebd9" stroke="#c86a14" stroke-width="2"/><text x="570" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#8a4a0e">Serveur de suivi</text><text x="570" y="76" text-anchor="middle" font-size="13" fill="#13262b">Google Sheets + Apps Script</text><text x="570" y="100" text-anchor="middle" font-size="12" fill="#5a6b70">comptes, progression,</text><text x="570" y="118" text-anchor="middle" font-size="12" fill="#5a6b70">journal, identité (logo)</text>
+<rect x="240" y="180" width="200" height="104" rx="14" fill="#fff" stroke="#13262b" stroke-width="2"/><text x="340" y="212" text-anchor="middle" font-size="15" font-weight="700" fill="#13262b">Navigateur</text><text x="340" y="236" text-anchor="middle" font-size="13" fill="#13262b">de l'apprenant</text><text x="340" y="260" text-anchor="middle" font-size="12" fill="#5a6b70">déchiffre ses seuls cours</text>
+<path d="M150 142 L270 178" stroke="#0e7c86" stroke-width="3" fill="none" marker-end="url(#fl1)"/><text x="96" y="182" font-size="12" font-weight="700" fill="#0e7c86">1. pages et cours</text>
+<path d="M410 178 L530 142" stroke="#c86a14" stroke-width="3" fill="none" marker-end="url(#fl2)"/><path d="M520 152 L400 186" stroke="#c86a14" stroke-width="3" fill="none" marker-end="url(#fl2)" opacity=".55"/><text x="470" y="200" font-size="12" font-weight="700" fill="#8a4a0e">2. connexion, progression</text>
+<defs><marker id="fl1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0e7c86"/></marker><marker id="fl2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c86a14"/></marker></defs>
+</svg><figcaption>L'hébergeur envoie les pages ; le serveur Google Sheets garde les données. Les deux sont gratuits.</figcaption></figure><ul class="sp">
+<li><b>L'hébergeur</b> (GitHub Pages ou Netlify) donne l'adresse du site et envoie les fichiers. Il ne garde rien d'autre : ce n'est pas lui le « serveur » des comptes.</li>
+<li><b>Le serveur de suivi</b> est une feuille Google Sheets avec le script Code.gs. Il garde les comptes, la progression, le journal et l'identité (nom, slogan, logo). Il est facultatif : sans lui, la progression reste sur chaque appareil.</li>
+<li><b>Le navigateur</b> de chaque apprenant télécharge les pages, se connecte au serveur et déchiffre seulement les cours de son programme.</li></ul></section>
+<section id="besoins"><h2>1.3 Ce qu'il te faut</h2><ul class="sp">
+<li>Un <b>compte Google</b> (de préférence réservé à la plateforme) pour le serveur.</li>
+<li>Un <b>compte GitHub</b> gratuit, et si tu préfères Netlify, un compte Netlify gratuit en plus.</li>
+<li>Un <b>ordinateur</b> (Windows, macOS ou Linux) avec Chrome, Edge ou Firefox. Pour l'installateur automatique du serveur : <b>Node.js LTS</b> (22 ou plus) ; sinon, la méthode à la main suffit.</li>
+<li>Le <b>dossier 2</b> du ZIP, avec <code>CLE_MAITRE.txt</code>.</li>
+<li>Environ <b>45 minutes</b> la première fois.</li></ul></section>
+<section id="ordre"><h2>1.4 L'ordre des opérations</h2><ol class="st">
+<li><b>Installer le serveur</b> Google Sheets et noter son adresse en <code>/exec</code> (section <a href="#serveur">2.1</a>).</li>
+<li><b>Mettre la plateforme en ligne</b> sur GitHub Pages ou Netlify (section <a href="#enligne">3.1</a>).</li>
+<li><b>Ouvrir l'adresse du site</b> : l'assistant d'installation passe avant la connexion. Il relie le serveur, crée ton compte administrateur et règle l'identité (section <a href="#install">4.1</a>).</li>
+<li><b>Remplacer config.js</b> sur le site par celui que l'assistant te fait télécharger.</li>
+<li><b>Créer tes apprenants</b> et leur envoyer l'adresse, leur identifiant et leur mot de passe (section <a href="#apprenants">6.1</a>).</li></ol>
+<div class="bx i"><b>Ta plateforme est déjà en ligne avec l'ancienne version ?</b><br>Ne refais pas l'installation : suis la section <a href="#maj">6.3</a>. Tu mets le serveur à jour, tu remplaces les fichiers sauf <code>config.js</code>, puis tu règles ton nom et ton logo dans Admin › Réglages. Tes comptes et la progression de tes apprenants sont conservés.</div></section>
+<h1 class="part" id="i2"><span>Partie 2</span>Le serveur de suivi (Google Sheets)</h1>
+<section id="serveur"><h2>2.1 Installer le serveur Google Sheets</h2><div class="box info"><b>Fais-le avant d'ouvrir la plateforme pour la première fois</b> : l'assistant d'installation te demandera l'adresse du serveur. Tu peux aussi commencer sans serveur et l'ajouter plus tard (Admin › Réglages).</div>
+  <p>Sans serveur, chaque apprenant garde sa progression sur son appareil. Avec le serveur, les comptes et la progression sont centralisés dans une feuille Google Sheets, et ton tableau de bord se met à jour tout seul. Deux méthodes donnent exactement le même résultat :</p>
+  <table class="t court"><thead><tr><th>Méthode</th><th>Pour qui</th><th>Durée</th></tr></thead><tbody>
+    <tr><td><b>A. Automatique avec clasp</b></td><td>Tu as un ordinateur (Windows, macOS ou Linux) et tu acceptes d'installer Node.js</td><td>10 minutes la première fois, 1 minute pour chaque mise à jour</td></tr>
+    <tr><td><b>B. À la main dans le navigateur</b></td><td>Tout le monde, même sur un ordinateur où l'on ne peut rien installer</td><td>10 minutes</td></tr>
+  </tbody></table>
+
+  <h4>Méthode A — installation automatique avec clasp</h4>
+  <p><b>clasp</b> (« Command Line Apps Script Projects ») est l'outil officiel et gratuit de Google pour gérer des scripts Apps Script depuis l'ordinateur. Les scripts du kit l'utilisent pour créer la feuille Google Sheets, y envoyer le code et publier l'application Web, sans copier-coller.</p>
+  <p><b>Avant de commencer</b> (une seule fois) :</p>
+  <ol>
+    <li>Décompresse le kit dans un dossier de ton ordinateur (le script ne fonctionne pas depuis l'intérieur du fichier ZIP).</li>
+    <li>Installe <b>Node.js</b>, version LTS (22 ou plus), depuis nodejs.org : clasp en a besoin. Garde les options proposées par l'installateur.</li>
+    <li>Choisis le compte Google qui gardera les données (de préférence un compte réservé à la plateforme).</li>
+  </ol>
+  <p><b>Lancer l'installation</b> :</p>
+  <ul>
+    <li><b>Windows</b> : double-clique sur <code>INSTALLER_SERVEUR_Windows.bat</code>. Si Windows affiche « Windows a protégé votre ordinateur », clique sur <i>Informations complémentaires</i> puis <i>Exécuter quand même</i>.</li>
+    <li><b>macOS ou Linux</b> : ouvre un terminal dans le dossier du kit et tape <code>bash installer_serveur_Mac_Linux.sh</code>.</li>
+  </ul>
+  <p>Le script s'arrête et t'explique chaque étape :</p>
+  <ol>
+    <li>Il vérifie Node.js, puis installe clasp (<code>npm install -g @google/clasp</code>) s'il est absent.</li>
+    <li>Il ouvre la page des réglages Apps Script : mets l'interrupteur <b>API Google Apps Script</b> sur <i>Activé</i> (sans cela, clasp est refusé).</li>
+    <li>Il lance <code>clasp login</code> : le navigateur te demande de te connecter au compte Google choisi et d'autoriser clasp.</li>
+    <li>Il crée une nouvelle feuille <i>e-Formation - donnees</i> avec son script (<code>clasp create-script --type sheets</code>) dans ton Google Drive.</li>
+    <li>Il envoie <code>Code.gs</code> et les réglages de l'application Web (<code>clasp push</code>).</li>
+    <li><b>Première fois seulement</b> : il ouvre l'éditeur Apps Script. En haut, choisis la fonction <code>preparerClasseur</code>, clique sur <i>Exécuter</i> et accepte les autorisations (écran « Google n'a pas validé cette application » : <i>Paramètres avancés</i>, puis le lien vers ton projet). Le journal affiche « Onglets prêts ». Reviens dans la fenêtre du script et appuie sur Entrée.</li>
+    <li>Il publie l'application Web (<code>clasp create-deployment</code>), affiche son adresse en <code>/exec</code>, la copie dans le presse-papiers et l'écrit dans <code>ADRESSE_DU_SERVEUR.txt</code>, à côté du guide.</li>
+  </ol>
+  <p>Il te reste à coller cette adresse dans <code>plateforme/config.js</code> (voir ci-dessous) et à remettre le dossier en ligne.</p>
+  <div class="box ok"><b>Mettre à jour le serveur plus tard</b> : avec un nouveau kit, recopie le dossier <code>serveur_clasp</code> de l'ancien kit (il contient <code>.clasp.json</code> et <code>deploiement.txt</code>) dans le nouveau, en gardant les nouveaux <code>Code.gs</code> et <code>appsscript.modele.json</code>, puis relance le script. Il envoie le nouveau code et met à jour le même déploiement : <b>l'adresse du serveur ne change pas</b>, et les comptes restent dans la feuille.</div>
+  <p>Les mêmes opérations à la main, dans un terminal ouvert dans <code>serveur_clasp</code> (pour les curieux) :</p>
+  <pre>clasp login
+clasp create-script --type sheets --title "e-Formation - donnees"
+copy appsscript.modele.json appsscript.json     (macOS/Linux : cp)
+clasp push --force
+clasp open-script                                (exécuter preparerClasseur une fois)
+clasp create-deployment --description "e-Formation"
+clasp list-deployments                           (liste les identifiants AKfyc…)</pre>
+  <p>L'adresse du serveur est alors <code>https://script.google.com/macros/s/IDENTIFIANT/exec</code>, où IDENTIFIANT est celui du déploiement (pas celui marqué <code>@HEAD</code>). Pour une mise à jour : <code>clasp push --force</code> puis <code>clasp create-deployment --deploymentId IDENTIFIANT --description "…"</code>.</p>
+  <div class="box att"><b>clasp et la sécurité</b> : <code>clasp login</code> enregistre une autorisation d'accès à ton compte Google dans le fichier <code>.clasprc.json</code> de ton dossier personnel. Ne le partage jamais. Sur un ordinateur partagé, tape <code>clasp logout</code> après l'installation.</div>
+
+  <h4>Méthode B — à la main dans le navigateur</h4>
+  <ol>
+    <li>Sur drive.google.com, crée une feuille Google Sheets vide, par exemple « Plateforme - données ».</li>
+    <li>Menu <i>Extensions</i> &gt; <i>Apps Script</i>.</li>
+    <li>Efface le contenu du fichier <code>Code.gs</code> qui s'ouvre, colle tout le fichier <code>Code.gs</code> du kit, puis enregistre.</li>
+    <li>Bouton <i>Déployer</i> &gt; <i>Nouveau déploiement</i> &gt; type <i>Application Web</i>. Choisis « Exécuter en tant que : Moi » et « Qui a accès : Tout le monde ».</li>
+    <li>Autorise l'accès quand Google le demande (écran « Google n'a pas validé cette application » : clique sur <i>Paramètres avancés</i>, puis sur le lien vers ton projet).</li>
+    <li>Copie l'adresse de l'application Web, qui se termine par <code>/exec</code>.</li>
+  </ol>
+  <p>Si tu modifies plus tard le script, refais <i>Déployer</i> &gt; <i>Gérer les déploiements</i> &gt; modifier &gt; « Nouvelle version », pour garder la même adresse.</p>
+
+  <h4>Vérifier que le serveur répond</h4>
+  <p>Ouvre l'adresse <code>/exec</code> dans un navigateur : la page doit afficher « Serveur de la plateforme e-Formation : en service (version 2026.12.27) ». Si Google demande de se connecter, le déploiement n'est pas ouvert à « Tout le monde ».</p>
+  <h4>Dans les deux cas : brancher la plateforme sur le serveur</h4>
+  <p>Le plus simple : colle l'adresse <code>/exec</code> et le code d'installation dans l'<b>assistant d'installation</b> (section <a href="#install">4.1</a>). À la fin, il te fait télécharger un <code>config.js</code> déjà rempli, à mettre sur ton site. Tu peux aussi écrire ce fichier à la main, avec Bloc-notes :</p>
+  <pre>window.PLATEFORME_CONFIG = {
+  "nom": "e-Formation",
+  "slogan": "…",
+  "devise": "Réussir mon apprentissage le plus rapidement possible",
+  "logo": "",
+  "serveur": "https://script.google.com/macros/s/…/exec",
+  "installee": true
+};</pre>
+  <p>Le script crée lui-même quatre onglets dans la feuille : <b>Comptes</b>, <b>Progression</b>, <b>Journal</b> et <b>Reglages</b> (l'identité de la plateforme). Ne modifie pas leurs titres de colonnes.</p>
+  <div class="box att"><b>Serveur installé avec une version précédente ?</b> La version 2026.12.27 ajoute deux actions au serveur (<code>statut</code> et <code>identite</code>), utilisées par l'assistant et par le logo. Mets-le à jour : méthode A, relance le script clasp ; méthode B, recolle le nouveau <code>Code.gs</code>, puis <i>Déployer</i> › <i>Gérer les déploiements</i> › crayon › <i>Version</i> : <i>Nouvelle version</i> › <i>Déployer</i>. L'adresse <code>/exec</code> ne change pas.</div>
+  <div class="box info">Le script a été vérifié avec un serveur de simulation qui reproduit ses réponses, et les scripts clasp ont été relus, mais rien n'a pu être lancé ici sur un vrai compte Google ni sous Windows. Après l'installation, utilise le bouton <b>Tester la connexion</b> de l'assistant ou d'Admin › Réglages. Si Google modifie ses écrans ou clasp ses commandes, les libellés peuvent légèrement changer : la méthode B reste toujours possible.</div></section>
+<section id="feuille"><h2>2.2 Ce que contient la feuille</h2><table class="t court"><thead><tr><th>Onglet</th><th>Contenu</th></tr></thead><tbody><tr><td><b>Comptes</b></td><td>Une ligne par compte : identifiant, nom, rôle, cours et niveaux, compte actif ou non, empreintes du mot de passe (jamais le mot de passe lui-même), dates.</td></tr><tr><td><b>Progression</b></td><td>Une ligne par apprenant : pourcentage de leçons lues, réussite, dernière note, puis les données détaillées découpées en morceaux.</td></tr><tr><td><b>Journal</b></td><td>Les actions importantes : installation, création, suppression, changement d'identité.</td></tr><tr><td><b>Reglages</b></td><td>L'identité de la plateforme : nom, slogan, phrase du bas, logo (découpé en morceaux) et date de mise à jour.</td></tr></tbody></table><p>Tu peux consulter, trier ou filtrer ces onglets, mais ne modifie pas leurs titres de colonnes ni les données chiffrées.</p></section>
+<h1 class="part" id="i3"><span>Partie 3</span>Mettre la plateforme en ligne</h1>
+<section id="enligne"><h2>3.1 GitHub Pages, Netlify ou une simple clé USB</h2><p>La plateforme est faite uniquement de fichiers (HTML, JavaScript et données chiffrées) : il n'y a ni base de données ni programme à installer sur un serveur web. Tu publies le <b>contenu</b> du dossier <code>1_PLATEFORME_A_METTRE_EN_LIGNE/plateforme</code> : <code>index.html</code>, <code>config.js</code>, <code>.nojekyll</code>, <code>LISEZ-MOI.txt</code> et les dossiers <code>data</code> et <code>guide</code>. L'ensemble pèse environ 204 Mo pour 107 fichiers ; le plus gros fait 10 Mo.</p>
+  <div class="box att"><b>Ne mets jamais en ligne le dossier <code>2_KIT_ADMINISTRATEUR_PRIVE_NE_PAS_METTRE_EN_LIGNE</code></b> : il contient la clé maître, qui ouvre tous les cours et tous les comptes. Un dépôt GitHub public est lisible par n'importe qui.</div>
+  <h4>GitHub, Netlify et le serveur : qui fait quoi ?</h4>
+  <table class="t court"><thead><tr><th>Service</th><th>Ce qu'il fait</th><th>Ce qu'il ne fait pas</th></tr></thead><tbody>
+    <tr><td><b>GitHub Pages</b> ou <b>Netlify</b></td><td>Héberge les fichiers de la plateforme et lui donne une adresse web (https://…)</td><td>Ne garde ni les comptes ni la progression : ce sont des hébergeurs de fichiers, pas des serveurs de données</td></tr>
+    <tr><td><b>Google Sheets + Apps Script</b> (le serveur de suivi)</td><td>Garde les comptes, la progression, le journal et l'identité de la plateforme (nom, slogan, logo)</td><td>N'héberge pas les pages : il répond seulement aux demandes de la plateforme</td></tr>
+  </tbody></table>
+  <p>Pour suivre des apprenants à distance, il faut donc les deux : un hébergeur pour les pages et le serveur Google Sheets pour les données. Sans serveur, la plateforme marche quand même : chaque apprenant garde sa progression sur son appareil et se connecte la première fois avec un code d'accès.</p>
+
+  <h4>a) GitHub Pages, pas à pas (gratuit, recommandé)</h4>
+  <ol>
+    <li><b>Compte</b> : crée un compte gratuit sur github.com (adresse e-mail, mot de passe, pseudo). Ton pseudo apparaîtra dans l'adresse du site.</li>
+    <li><b>Dépôt</b> : bouton <i>+</i> en haut à droite › <i>New repository</i>. Nom : par exemple <code>e-formation</code>. Choisis <b>Public</b> : GitHub Pages est gratuit pour les dépôts publics, un dépôt privé demande un abonnement payant. Coche <i>Add a README file</i>, puis <i>Create repository</i>.</li>
+    <li><b>Premier envoi</b>, tout sauf <code>data</code> : dans le dépôt, <i>Add file</i> › <i>Upload files</i>. Ouvre le dossier <code>plateforme</code> sur ton ordinateur, sélectionne <code>index.html</code>, <code>config.js</code>, <code>.nojekyll</code>, <code>LISEZ-MOI.txt</code> et le dossier <code>guide</code>, puis fais-les glisser dans la page. Attends la fin du chargement et clique sur <i>Commit changes</i>.</li>
+    <li><b>Second envoi</b> : recommence avec le dossier <code>data</code> seul (glisse le dossier lui-même, pour garder son nom), puis <i>Commit changes</i>. Pourquoi deux fois ? Le site web de GitHub accepte au plus 100 fichiers par envoi, et <code>data</code> en contient 75.</li>
+    <li><b>Activer le site</b> : onglet <i>Settings</i> › <i>Pages</i> (menu de gauche). Sous <i>Build and deployment</i> : <i>Source</i> = <i>Deploy from a branch</i>, <i>Branch</i> = <code>main</code> et <code>/ (root)</code>, puis <i>Save</i>.</li>
+    <li><b>Attendre</b> une à deux minutes : le haut de la page <i>Pages</i> affiche « Your site is live at https://ton-pseudo.github.io/e-formation/ ». C'est l'adresse à donner à tes apprenants. À la première visite, l'assistant d'installation s'ouvre (section <a href="#install">4.1</a>).</li>
+  </ol>
+  <div class="box info"><b>Vérifie</b> que <code>index.html</code> est à la racine du dépôt (la page d'accueil du dépôt le liste directement). Si tu as envoyé le dossier <code>plateforme</code> lui-même, l'adresse devient …/e-formation/plateforme/ : ça marche aussi, mais elle est plus longue. Le fichier <code>.nojekyll</code> dit à GitHub de publier les fichiers tels quels ; s'il manque, le site marche quand même.</div>
+  <p><b>Limites de GitHub, vérifiées en décembre 2026</b> :</p>
+  <table class="t court"><thead><tr><th>Limite</th><th>Valeur</th><th>Pour cette plateforme</th></tr></thead><tbody>
+    <tr><td>Taille d'un fichier envoyé par le site web</td><td>25 Mio</td><td>Le plus gros fait 10 Mo : ça passe</td></tr>
+    <tr><td>Fichiers par envoi depuis le site web</td><td>100</td><td>D'où les deux envois</td></tr>
+    <tr><td>Taille maximale d'un fichier dans un dépôt</td><td>100 Mio</td><td>Ça passe</td></tr>
+    <tr><td>Taille d'un site GitHub Pages</td><td>1 Go</td><td>204 Mo : ça passe</td></tr>
+    <tr><td>Trafic mensuel</td><td>100 Go (limite souple)</td><td>Un apprenant ne télécharge que ses cours</td></tr>
+    <tr><td>Publications par heure</td><td>10 (limite souple)</td><td>Groupe tes modifications</td></tr>
+  </tbody></table>
+  <p><b>Mettre à jour</b> : refais <i>Add file</i> › <i>Upload files</i> avec les nouveaux fichiers (ceux qui portent le même nom sont remplacés), puis <i>Commit changes</i>. Le site change en une ou deux minutes. Ne renvoie pas le <code>config.js</code> d'origine par-dessus celui que l'assistant t'a fait télécharger. Pour de gros envois réguliers, l'application gratuite <b>GitHub Desktop</b> est plus confortable : tu copies les fichiers dans le dossier du dépôt sur ton ordinateur, puis <i>Commit</i> et <i>Push</i>. Chaque mise à jour complète ajoute environ 204 Mo à l'historique du dépôt, et GitHub conseille de rester sous 1 Go : après plusieurs grosses mises à jour, crée un nouveau dépôt propre et réactive Pages.</p>
+
+  <h4>b) Netlify (gratuit, avec des crédits)</h4>
+  <p>Depuis septembre 2025, l'offre gratuite de Netlify fonctionne avec <b>300 crédits par mois</b>. Une publication en production coûte 15 crédits, chaque Go de trafic 20 crédits et chaque tranche de 10 000 requêtes 2 crédits. Quand les crédits sont épuisés, le site est mis en pause (« Site not available ») jusqu'au mois suivant. Par exemple, 4 mises à jour (60 crédits) laissent environ 12 Go de trafic dans le mois.</p>
+  <p><b>Méthode conseillée : relier Netlify à ton dépôt GitHub</b> (fais d'abord les étapes 1 à 4 du a) :</p>
+  <ol>
+    <li>Crée un compte gratuit sur netlify.com ; le plus simple est <i>Sign up with GitHub</i>.</li>
+    <li><i>Add new project</i> › <i>Import an existing project</i> › <i>GitHub</i>, autorise Netlify, puis choisis le dépôt <code>e-formation</code>.</li>
+    <li>Laisse la commande de construction (<i>Build command</i>) vide et le dossier de publication (<i>Publish directory</i>) vide ou à <code>.</code>, puis <i>Deploy</i>.</li>
+    <li>Netlify donne une adresse du type <code>https://nom-au-hasard.netlify.app</code>, que tu peux changer dans les réglages du projet (nom du projet).</li>
+  </ol>
+  <p>Ensuite, chaque envoi sur GitHub met le site Netlify à jour tout seul (15 crédits à chaque fois).</p>
+  <p><b>Netlify Drop</b> (app.netlify.com/drop, glisser-déposer du dossier) existe aussi, mais Netlify indique que les dépôts de moins de 50 Mo marchent le mieux et qu'un fichier de plus de 10 Mo peut bloquer un dépôt : avec 204 Mo, la plateforme dépasse ce confort. Si tu l'essaies, connecte-toi avant : sans compte, le site est protégé par un mot de passe temporaire et supprimé s'il n'est pas réclamé dans l'heure. Pour un gros dossier, Netlify conseille son outil en ligne de commande : <code>npx netlify-cli deploy --prod --dir=plateforme</code>.</p>
+
+  <h4>c) Sans hébergement : un ordinateur ou une clé USB</h4>
+  <p>Ouvre <code>plateforme/index.html</code> avec Chrome, Edge ou Firefox : tout fonctionne, même sans Internet (la progression reste dans ce navigateur si aucun serveur n'est joignable). Pratique pour tester ou pour une salle de formation. N'importe quel autre hébergeur de fichiers statiques convient aussi : hébergement mutualisé, Cloudflare Pages ou serveur web de l'entreprise.</p></section>
+<h1 class="part" id="i4"><span>Partie 4</span>La première installation</h1>
+<section id="install"><h2>4.1 L'assistant, étape par étape</h2><figure class="pc"><img src="img/i01_bienvenue.jpg" alt="À la première ouverture, l'assistant d'installation passe avant la connexion" width="1280" height="820" loading="lazy"><figcaption>À la première ouverture, l'assistant d'installation passe avant la connexion</figcaption></figure><p>À la première ouverture, la plateforme n'affiche pas la connexion mais un <b>assistant d'installation</b> : on installe tout l'environnement avant de se connecter. Garde sous la main le dossier privé du kit (<code>CLE_MAITRE.txt</code>) et, si tu l'as créé, l'adresse <code>/exec</code> du serveur.</p>
+  <ol>
+    <li><b>Bienvenue</b> : clique sur <i>Commencer l'installation</i>. Le lien « J'ai déjà un compte » mène à la connexion.</li>
+    <li><b>Serveur</b> : choisis <i>Avec un serveur Google Sheets</i>, colle l'adresse <code>/exec</code> et le <b>code d'installation</b> (en haut de <code>Code.gs</code> et dans <code>CLE_MAITRE.txt</code>), puis <i>Tester la connexion</i> : « Serveur joignable … et code d'installation correct ». Sinon, choisis <i>Sans serveur pour l'instant</i>.</li>
+    <li><b>Administrateur</b> : colle la clé maître, tirets compris ; « Clé maître reconnue » s'affiche. Saisis ton nom, ton identifiant (par exemple <code>admin</code>) et deux fois un mot de passe solide (8 caractères au moins ; une longue phrase de passe est idéale).</li>
+    <li><b>Identité</b> : nom de la plateforme, slogan, phrase du bas de page et logo de ton entreprise (section <a href="#identite">5.1</a>). Tout se change plus tard.</li>
+    <li><b>Installer maintenant</b> : la plateforme vérifie la clé, crée ton compte, l'envoie au serveur, enregistre l'identité et prépare les cours.</li>
+    <li><b>Télécharger config.js</b>, puis remplace le <code>config.js</code> de ton site : sur GitHub, <i>Add file</i> › <i>Upload files</i> › <i>Commit changes</i> (Netlify relié à GitHub suit tout seul). Ce fichier contient l'adresse du serveur, ton identité et la mention <code>"installee": true</code> : tes apprenants arrivent directement sur la page de connexion.</li>
+  </ol>
+  <div class="box info">La clé maître n'est demandée qu'à ce moment-là. Ensuite, ton mot de passe suffit. Sur un autre appareil, connecte-toi avec ton identifiant et ton mot de passe : avec le serveur, ton compte est retrouvé automatiquement.</div>
+  <div class="box att">Tant que le <code>config.js</code> du site n'est pas remplacé, un visiteur qui n'a jamais utilisé la plateforme voit l'assistant au lieu de la connexion (avec le lien « J'ai déjà un compte »). Si l'adresse du serveur est connue, la plateforme lui demande s'il est déjà installé et ouvre directement la connexion.</div><div class="pair"><figure class="tel"><img src="img/i02_serveur.jpg" alt="Étape 1 : le serveur (adresse et code fictifs)" width="780" height="2176" loading="lazy"><figcaption>Étape 1 : le serveur (adresse et code fictifs)</figcaption></figure><figure class="tel"><img src="img/i03_admin.jpg" alt="Étape 2 : le compte administrateur (clé fictive)" width="780" height="1780" loading="lazy"><figcaption>Étape 2 : le compte administrateur (clé fictive)</figcaption></figure></div><div class="pair"><figure class="tel"><img src="img/i04_identite.jpg" alt="Étape 3 : l'identité de la plateforme" width="780" height="2320" loading="lazy"><figcaption>Étape 3 : l'identité de la plateforme</figcaption></figure><figure class="tel"><img src="img/i05_terminee.jpg" alt="Terminé : télécharger config.js" width="780" height="2026" loading="lazy"><figcaption>Terminé : télécharger config.js</figcaption></figure></div></section>
+<section id="cote-apprenant"><h2>4.2 Ce que voient tes apprenants</h2><figure class="pc"><img src="img/a01_connexion.jpg" alt="La page de connexion sur ordinateur" width="1280" height="820" loading="lazy"><figcaption>La page de connexion sur ordinateur</figcaption></figure><div class="pair"><figure class="tel"><img src="img/l01_connexion.jpg" alt="La même page sur téléphone" width="780" height="1688" loading="lazy"><figcaption>La même page sur téléphone</figcaption></figure><figure class="tel"><img src="img/l02_accueil.jpg" alt="L'accueil d'un apprenant connecté" width="780" height="1688" loading="lazy"><figcaption>L'accueil d'un apprenant connecté</figcaption></figure></div><p>La grande illustration animée montre une personne qui lit : elle invite à se connecter et s'arrête si l'appareil demande moins d'animations. La phrase du bas rappelle l'objectif : <b>réussir son apprentissage le plus rapidement possible</b>.</p></section>
+<h1 class="part" id="i5"><span>Partie 5</span>Le logo et l'identité</h1>
+<section id="identite"><h2>5.1 Le nom, le slogan et le logo de ton entreprise</h2><p>Dans l'assistant (étape <i>Identité</i>), puis quand tu veux dans <b>Admin › Réglages › Identité de la plateforme</b>, tu choisis :</p>
+  <ul>
+    <li>le <b>nom</b>, affiché en grand sur la page de connexion et en haut de chaque page (par défaut « e-Formation ») ;</li>
+    <li>le <b>slogan</b>, sous le nom ;</li>
+    <li>la <b>phrase du bas</b> de la page de connexion (par défaut « Réussir mon apprentissage le plus rapidement possible ») ;</li>
+    <li>le <b>logo</b> : SVG, PNG, JPG, WebP ou GIF, <b>300 Ko au plus</b>.</li>
+  </ul>
+  <p>Avec un serveur, <i>Enregistrer l'identité</i> l'envoie dans l'onglet <b>Reglages</b> de la feuille : tous les apprenants la voient à leur visite suivante. Sans serveur, elle reste sur ton appareil : télécharge alors <code>config.js</code> (même page) et remplace celui du site.</p>
+  <h4>Un logo SVG animé ? Oui, et GitHub le supporte</h4>
+  <ul>
+    <li>GitHub Pages, comme Netlify, sert les fichiers <code>.svg</code> avec le type <code>image/svg+xml</code> : le navigateur les affiche comme des images, animations comprises.</li>
+    <li>Les animations <b>CSS</b> (<code>@keyframes</code>) et <b>SMIL</b> (<code>&lt;animate&gt;</code>, <code>&lt;animateTransform&gt;</code>) écrites dans le fichier fonctionnent.</li>
+    <li>Les <b>scripts</b> (<code>&lt;script&gt;</code>, animations en JavaScript) ne s'exécutent pas : la plateforme affiche le logo comme une image, par sécurité. Les polices et images externes ne se chargent pas non plus : transforme les textes en tracés (« vectoriser ») et intègre les images dans le fichier.</li>
+    <li>Si l'appareil du visiteur demande moins d'animations, un SVG bien fait s'arrête (règle <code>prefers-reduced-motion</code>).</li>
+  </ul>
+  <p>Deux façons de donner le logo à tes apprenants :</p>
+  <ol>
+    <li><b>Par la plateforme</b>, le plus simple : choisis le fichier dans l'assistant ou dans les Réglages. Il est gardé par le serveur et intégré dans <code>config.js</code>.</li>
+    <li><b>Par un fichier du site</b> : dépose <code>logo.svg</code> à côté de <code>index.html</code> sur GitHub ou Netlify, puis écris <code>"logo": "logo.svg"</code> dans <code>config.js</code>. Pratique pour un logo de plus de 300 Ko. Un logo enregistré sur le serveur passe avant celui de <code>config.js</code> ; sans logo sur le serveur, celui de <code>config.js</code> s'affiche. Attention aux majuscules : GitHub distingue <code>Logo.svg</code> et <code>logo.svg</code>.</li>
+  </ol>
+  <p>Le dossier des guides contient <code>logo_exemple_anime.svg</code>, un exemple de logo animé (CSS et SMIL) à ouvrir dans un navigateur ou à essayer dans les Réglages.</p><figure class="pc"><img src="img/i08_reglages_identite.jpg" alt="Admin › Réglages : l'identité d'une entreprise fictive, avec un logo SVG animé" width="1280" height="820" loading="lazy"><figcaption>Admin › Réglages : l'identité d'une entreprise fictive, avec un logo SVG animé</figcaption></figure><div class="pair"><figure class="tel"><img src="img/i06_connexion_marque.jpg" alt="Le résultat chez les apprenants, sur téléphone" width="780" height="1688" loading="lazy"><figcaption>Le résultat chez les apprenants, sur téléphone</figcaption></figure><figure class="tel"><img src="img/i05_terminee.jpg" alt="Rappel : télécharger config.js après un changement sans serveur" width="780" height="2026" loading="lazy"><figcaption>Rappel : télécharger config.js après un changement sans serveur</figcaption></figure></div><figure class="pc"><img src="img/i07_connexion_marque_pc.jpg" alt="Le résultat sur ordinateur" width="1280" height="820" loading="lazy"><figcaption>Le résultat sur ordinateur</figcaption></figure></section>
+<h1 class="part" id="i6"><span>Partie 6</span>Ensuite</h1>
+<section id="apprenants"><h2>6.1 Créer tes apprenants</h2><figure class="pc"><img src="img/a04_nouvel_apprenant.jpg" alt="Créer un apprenant : son nom, ses cours et un niveau par cours" width="1280" height="2086" loading="lazy"><figcaption>Créer un apprenant : son nom, ses cours et un niveau par cours</figcaption></figure><ol>
+    <li>Tableau de bord &gt; <b>Nouvel apprenant</b>.</li>
+    <li>Saisis le nom : l'identifiant et un mot de passe sont proposés (tu peux les changer).</li>
+    <li>Coche les cours de son programme et choisis, pour chacun, le niveau <b>Licence</b> ou <b>Master</b>. Le niveau Master comprend tout le contenu Licence, plus les notions avancées.</li>
+    <li>Clique sur <b>Créer le compte</b>, puis transmets l'identifiant et le mot de passe à l'apprenant.</li>
+  </ol>
+  <p>L'apprenant ne voit que ses cours, plus le tronc commun (introduction à l'informatique, méthode, culture générale, psychotechnique). Les autres cours restent invisibles et illisibles pour lui.</p>
+  <h4>Ce que tu peux expliquer à l'apprenant</h4>
+  <ul>
+    <li><b>Connexion</b> : l'adresse de la plateforme, son identifiant et son mot de passe. Il peut changer de téléphone ou d'ordinateur : avec le serveur, sa progression le suit.</li>
+    <li><b>Par où commencer</b> : le tronc commun, puis le <b>plan de 20 jours</b> de chaque cours (une ou plusieurs leçons par jour, avec les maths utiles au début, pour l'apprentissage seulement).</li>
+    <li><b>Chaque leçon</b> : objectifs, explications, schémas (bouton <i>Agrandir</i>), encadrés « À retenir » et « Pièges », exercice corrigé. À la fin, il clique sur <i>J'ai lu et compris cette leçon</i> pour faire avancer sa progression.</li>
+    <li><b>Le PDF</b> : bouton <i>Télécharger le cours en PDF</i> sur la page du cours, pour réviser hors ligne ou imprimer.</li>
+    <li><b>Les épreuves</b> (menu <i>Épreuves</i>) : complète (QCM, vrai/faux, questions-réponses, textes à compléter, puis cas pratiques), par domaine, culture générale et psychotechnique, QCM et questions-réponses. Il peut faire une pause et reprendre. La correction s'affiche à la fin, avec une explication pour chaque question.</li>
+    <li><b>Ses progrès</b> (menu <i>Progrès</i>) : leçons lues et réussite aux questions, domaine par domaine.</li>
+    <li><b>Sans Internet</b> : il continue à travailler ; la progression part au serveur dès que la connexion revient, ou il t'envoie son code de progression (partie 7).</li>
+  </ul>
+  <h4>Sur la fiche d'un apprenant</h4>
+  <ul>
+    <li><b>Modifier les cours</b> : ajouter ou retirer un cours, changer de niveau.</li>
+    <li><b>Nouveau mot de passe</b> : en cas d'oubli.</li>
+    <li><b>Désactiver</b> / <b>Réactiver</b> : bloquer temporairement l'accès.</li>
+    <li><b>Supprimer</b> : efface le compte et sa progression.</li>
+    <li><b>Code d'accès</b> : pour une première connexion sans Internet (voir la section <a href="#horsligne">6.2</a>).</li>
+  </ul></section>
+<section id="horsligne"><h2>6.2 Sans serveur ou sans Internet</h2><h4>Première connexion d'un apprenant sans serveur</h4>
+  <p>Sur la fiche de l'apprenant, clique sur <b>Code d'accès</b>, copie le code (il commence par <code>PCI1.</code>) et envoie-le-lui. Sur la page de connexion, il ouvre « J'ai un code d'accès », colle le code dans la case « Code d'accès donné par ton administrateur », puis saisit son identifiant et son mot de passe. Le code ne contient pas le mot de passe et ne sert à rien sans lui ; envoie-le seulement à l'apprenant concerné.</p>
+  <h4>Remonter la progression sans serveur</h4>
+  <p>Dans <b>Compte</b>, l'apprenant copie son <b>code de progression</b> (il commence par <code>PCP1.</code>) et te l'envoie, par exemple sur WhatsApp. Sur ton tableau de bord, clique sur <b>Importer un code de progression</b> et colle-le.</p></section>
+<section id="maj"><h2>6.3 Mettre à jour la plateforme</h2><p><b>Disponible dans cette version</b> : Développeur web, mobile et desktop ; Base de données ; Administrateur systèmes ; Administrateur réseaux ; Analyste cybersécurité ; RSSI (responsable de la sécurité des SI) ; Gouvernance des systèmes d'information ; OSINT (renseignement en sources ouvertes) ; Intelligence artificielle ; Graphisme et design UI ; Réseaux et maintenance informatique et industrielle ; Génétique informatique : bio-informatique et algorithmes génétiques ; Python et Django : du premier programme à l'application web en production ; Data analyste : des données brutes à la décision ; Excel, des bases au VBA (Excel 2016 à Microsoft 365) ; Word, du premier document au publipostage (Word 2016 à Microsoft 365) ; PowerPoint, de la première diapositive à la présentation réussie (PowerPoint 2016 à Microsoft 365) ; Power BI, de la donnée au tableau de bord (Power BI Desktop et service, 2026) (chacun en Licence et Master, plus le tronc commun).</p>
+  <p><b>Prévu dans les prochaines versions</b> : aucun : tout le catalogue est disponible.</p>
+  <ol>
+    <li>Remplace les fichiers en ligne par ceux du dossier <code>plateforme</code> de la nouvelle version, <b>sauf ton <code>config.js</code></b> (celui que l'assistant ou les Réglages t'ont fait télécharger).</li>
+    <li>Les comptes, la progression et l'identité sont conservés : la clé maître ne change pas.</li>
+    <li>Pour donner un nouveau cours à un apprenant : sa fiche › <b>Modifier les cours</b>.</li>
+    <li>Si une version modifie le serveur (c'est le cas de la version 2026.12.27), mets-le à jour : relance le script clasp (méthode A) ou recolle <code>Code.gs</code> puis crée une nouvelle version du déploiement (méthode B). L'adresse <code>/exec</code> ne change pas.</li>
+  </ol>
+  <div class="box ok"><b>Tu as déjà une ancienne version en ligne (« Prépa Concours Informatique ») ?</b> Voici l'ordre, sans rien perdre :
+    <ol>
+      <li><b>Le serveur d'abord</b> : mets <code>Code.gs</code> à jour (clasp, ou recolle-le puis <b>Déployer › Gérer les déploiements › Modifier › Nouvelle version</b>). Sans cela, la plateforme marche, mais le logo et l'identité ne sont pas partagés avec les apprenants.</li>
+      <li><b>Les fichiers ensuite</b> : sur GitHub, <b>Add file › Upload files</b> avec tout le contenu du dossier <code>plateforme</code> <b>sauf <code>config.js</code></b>, en deux envois (d'abord tout sauf <code>data</code>, puis <code>data</code>). Garde ton <code>config.js</code> actuel : il contient l'adresse de ton serveur.</li>
+      <li><b>Le nouveau nom</b> s'affiche tout seul : l'ancien nom par défaut inscrit dans ton <code>config.js</code> est remplacé par « e-Formation ». Si l'ancienne page apparaît encore, attends deux minutes puis recharge la page (Ctrl+F5 sur ordinateur).</li>
+      <li><b>Ton identité</b> : connecte-toi en administrateur, puis <b>Admin › Réglages › Identité</b> pour le nom, le slogan, la phrase du bas et le logo de ton entreprise (section <a href="#identite">5.1</a>). Tous les apprenants les verront.</li>
+      <li><b>Facultatif</b> : la carte <b>config.js</b> des Réglages te fait télécharger un <code>config.js</code> à jour ; remplace l'ancien sur GitHub. Il marque la plateforme comme installée et garde ton logo même sans Internet.</li>
+    </ol>
+  </div>
+  <div class="box info">Les faits datés (dirigeants, lois, versions et prix de logiciels) ont été vérifiés en décembre 2026. Ils évoluent : les nouvelles versions les mettront à jour.</div></section>
+<section id="pannes"><h2>6.4 En cas de problème</h2><table class="t"><thead><tr><th>Problème</th><th>Solution</th></tr></thead><tbody>
+    <tr><td>Mes apprenants voient l'assistant d'installation au lieu de la connexion</td><td>Remplace le <code>config.js</code> du site par celui téléchargé à la fin de l'installation (ou Admin › Réglages › Fichier config.js) : il contient <code>"installee": true</code> et l'adresse du serveur. En attendant, le lien « J'ai déjà un compte » mène à la connexion.</td></tr>
+    <tr><td>« Tester la connexion » échoue</td><td>Vérifie l'adresse <code>/exec</code> (pas celle de l'éditeur), et que l'accès du déploiement est « Tout le monde ». Ouvre l'adresse dans un navigateur : le message « en service » doit s'afficher.</td></tr>
+    <tr><td>« Ton Code.gs est ancien » ou « Action inconnue : statut »</td><td>Le serveur date d'une version précédente : mets-le à jour (section <a href="#serveur">2.1</a>, encadré rouge), puis recommence.</td></tr>
+    <tr><td>« Le code d'installation est différent »</td><td>Recopie le code écrit en haut du <code>Code.gs</code> réellement déployé (il est aussi dans <code>CLE_MAITRE.txt</code>), sans espace.</td></tr>
+    <tr><td>GitHub Pages affiche une erreur 404</td><td>Attends deux minutes après <i>Commit changes</i>. Vérifie <i>Settings</i> › <i>Pages</i> (branche <code>main</code>, dossier <code>/ (root)</code>), que le dépôt est public et que <code>index.html</code> est à la racine.</td></tr>
+    <tr><td>GitHub refuse l'envoi (fichier trop gros ou trop de fichiers)</td><td>Envoie en deux fois (tout sauf <code>data</code>, puis <code>data</code>). Par le site web, chaque fichier doit faire moins de 25 Mio ; sinon, passe par GitHub Desktop.</td></tr>
+    <tr><td>Netlify affiche « Site not available »</td><td>Les crédits gratuits du mois sont épuisés : attends le mois suivant, publie moins souvent, ou héberge la plateforme sur GitHub Pages.</td></tr>
+    <tr><td>Le logo ne s'affiche pas</td><td>Vérifie le format (SVG, PNG, JPG, WebP ou GIF) et la taille (300 Ko au plus). Un SVG qui appelle une police ou une image externe s'affiche mal : vectorise le texte. Avec <code>"logo": "logo.svg"</code>, vérifie le nom exact du fichier, majuscules comprises.</td></tr>
+    <tr><td>Un apprenant ne peut pas se connecter</td><td>Vérifie qu'il n'est pas désactivé, puis donne-lui un nouveau mot de passe. Sans serveur, envoie-lui un code d'accès.</td></tr>
+    <tr><td>La progression n'apparaît pas</td><td>L'apprenant doit avoir été connecté à Internet après avoir travaillé. Sinon, demande-lui son code de progression.</td></tr>
+    <tr><td>Un cours affiche « ne fait pas partie de ton programme »</td><td>Ajoute le cours sur sa fiche (<b>Modifier les cours</b>), puis demande-lui de se reconnecter.</td></tr>
+    <tr><td>clasp : « User has not enabled the Apps Script API »</td><td>Active l'API sur script.google.com/home/usersettings avec le même compte Google, attends une ou deux minutes, puis relance le script.</td></tr>
+    <tr><td>clasp : « Node.js … trop ancien » ou commande introuvable</td><td>Installe Node.js LTS (22 ou plus) depuis nodejs.org, ferme puis rouvre la fenêtre, et relance. En dernier recours, utilise la méthode B.</td></tr>
+    <tr><td>clasp : le déploiement ne donne pas d'adresse</td><td>Dans <code>serveur_clasp</code>, tape <code>clasp list-deployments</code> et prends l'identifiant qui n'est pas <code>@HEAD</code> ; l'adresse est <code>https://script.google.com/macros/s/IDENTIFIANT/exec</code>.</td></tr>
+    <tr><td>L'adresse <code>/exec</code> demande une connexion Google</td><td>Le déploiement n'est pas ouvert à « Tout le monde » : vérifie <code>appsscript.modele.json</code> (méthode A) ou les réglages du déploiement (méthode B), puis redéploie.</td></tr>
+    <tr><td>J'ai oublié mon mot de passe administrateur</td><td>Ajoute <code>#installation</code> à la fin de l'adresse du site pour rouvrir l'assistant, puis refais-le avec la clé maître, le même identifiant et un nouveau mot de passe (avec le serveur : son adresse et le code d'installation).</td></tr>
+    <tr><td>Le PDF ne se télécharge pas</td><td>Sur téléphone, autorise les téléchargements du navigateur ; sur une connexion lente, patiente : chaque PDF pèse entre 2 et 7 Mo.</td></tr>
+  </tbody></table></section>
+<h1 class="part" id="i7"><span>Partie 7</span>Annexes</h1>
+<section id="public"><h2>7.1 Ce qui est public, ce qui est privé</h2><table class="t court"><thead><tr><th>Élément</th><th>Public ?</th><th>Pourquoi</th></tr></thead><tbody><tr><td>Fichiers du dossier <code>plateforme</code></td><td>Oui</td><td>Les cours y sont chiffrés : sans compte, ils ne s'ouvrent pas.</td></tr><tr><td><code>config.js</code></td><td>Oui</td><td>Il ne contient que l'adresse du serveur, l'identité et la mention « installée ».</td></tr><tr><td>Adresse <code>/exec</code> du serveur</td><td>Oui</td><td>Le serveur vérifie chaque connexion et ne donne rien sans identifiants.</td></tr><tr><td><code>CLE_MAITRE.txt</code> et le code d'installation</td><td><b>Non</b></td><td>La clé ouvre tous les cours et tous les comptes ; le code permet de se déclarer administrateur.</td></tr><tr><td>La feuille Google Sheets</td><td><b>Non</b></td><td>Garde-la dans ton Drive, sans la partager.</td></tr><tr><td>Les mots de passe</td><td><b>Non</b></td><td>Chacun garde le sien ; l'administrateur peut en redonner un nouveau.</td></tr></tbody></table></section>
+<section id="checklist"><h2>7.2 La liste de contrôle</h2><ol class="st">
+<li>Le serveur répond : son adresse <code>/exec</code> affiche « en service (version 2026.12.27) ».</li>
+<li>Le site s'ouvre à son adresse GitHub Pages ou Netlify, et l'assistant d'installation s'affiche.</li>
+<li>L'assistant indique « Serveur joignable » puis « Clé maître reconnue », et se termine par « Ta plateforme est prête ! ».</li>
+<li>Le nouveau <code>config.js</code> est en ligne : une fenêtre de navigation privée ouvre directement la page de connexion, avec ton nom et ton logo.</li>
+<li>Un apprenant de test se connecte depuis un autre appareil et voit seulement ses cours.</li>
+<li>Sa progression apparaît dans ton tableau de bord et dans l'onglet Progression de la feuille.</li>
+<li>Le dossier 2 n'est nulle part en ligne, et une copie de <code>CLE_MAITRE.txt</code> est rangée en lieu sûr.</li></ol></section>
+</main></body></html>

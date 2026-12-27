@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide de l'apprenant · e-Formation</title>
+<style>
+:root{--deep:#0e4d55;--teal:#0e7c86;--acc:#c86a14;--ink:#13262b;--mut:#5a6b70;--line:#d7e2e4;--soft:#eef5f6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"DejaVu Sans",Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--teal)}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 40px}
+.cover{background:var(--deep);color:#fff;padding:56px 22px 46px}
+.cover .wrap{padding-bottom:0}
+.cover .k{opacity:.85;letter-spacing:.4px;font-size:14px}
+.cover h1{font-size:40px;line-height:1.15;margin:10px 0 6px;color:#fff}
+.cover p{color:#d8eef0;font-size:18px;margin:0}
+.cover .v{margin-top:22px;font-size:13px;opacity:.8}
+.retour{margin:16px 0 0}.retour a{color:#fff;font-weight:600}
+nav.toc{background:var(--soft);border-radius:14px;padding:16px 20px;margin:26px 0}
+nav.toc h2{margin:0 0 8px;font-size:20px;color:var(--deep)}
+nav.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:28px;font-size:14px}
+nav.toc li{break-inside:avoid;margin:2px 0}
+nav.toc li.tp{font-weight:700;margin-top:8px;color:var(--teal)}
+nav.toc a{color:inherit;text-decoration:none}
+h1.part{font-size:30px;color:var(--deep);border-top:4px solid var(--acc);padding-top:14px;margin:46px 0 6px}
+h1.part span{display:block;font-size:14px;letter-spacing:.5px;color:var(--acc);text-transform:uppercase}
+h2{font-size:23px;color:var(--deep);margin:34px 0 10px;line-height:1.25}
+h4{font-size:16.5px;color:var(--teal);margin:18px 0 6px}
+h4.pt{font-size:17px;color:var(--deep);border-bottom:1px solid var(--line);padding-bottom:3px;margin-top:22px}
+p.lead{font-size:17px}
+.note{color:var(--mut);font-size:14px}
+code,pre{font-family:ui-monospace,Consolas,"DejaVu Sans Mono",monospace;font-size:13.5px}
+code{background:var(--soft);padding:1px 5px;border-radius:5px}
+table.t td code{overflow-wrap:anywhere;word-break:break-word}
+pre{background:#10262b;color:#e8f2f3;padding:12px 14px;border-radius:10px;overflow:auto;white-space:pre-wrap}
+ul.sp li,ol.st li{margin:5px 0}
+table.t{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px}
+table.t th{background:var(--deep);color:#fff;text-align:left;padding:7px 9px;font-weight:600}
+table.t td{border-bottom:1px solid var(--line);padding:7px 9px;vertical-align:top}
+table.small{font-size:13px}
+table.num td+td{white-space:nowrap;text-align:right}
+table.plan{font-size:12.5px}
+table.plan td:first-child{font-weight:700;color:var(--teal);white-space:nowrap;width:3em}
+table.plan td{padding:4px 8px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.kpis div{background:var(--soft);border-radius:12px;padding:12px}
+.kpis b{display:block;font-size:26px;color:var(--deep)}
+.kpis span{font-size:13px;color:var(--mut)}
+.bx,.box{border-radius:12px;padding:12px 14px;margin:14px 0;font-size:15px}
+.bx.i,.box.info{background:#e9f4f6;border:1px solid #b7dbe0}
+.bx.a,.box.att{background:#fdf3e7;border:1px solid #f1cfa6}
+.box.ok{background:#eaf6ec;border:1px solid #bfe0c5}
+.bx.k{background:#fbeaec;border:1px solid #efc0c6}
+figure{margin:14px auto;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+figure.tel img{max-width:300px}
+figcaption{font-size:13.5px;color:var(--mut);margin-top:6px}
+.pair,.trio{display:grid;gap:14px;margin:14px 0;align-items:start}
+.pair{grid-template-columns:1fr 1fr}.trio{grid-template-columns:1fr 1fr 1fr}
+.pair figure,.trio figure{margin:0}
+.pair figure.tel img,.trio figure.tel img{max-width:100%}
+.prog h4{margin:14px 0 4px}
+.prog ol{margin:0 0 6px;padding-left:24px;font-size:14px;columns:2;column-gap:26px}
+.prog li{break-inside:avoid}
+.m{background:#efe6f6;color:#6d4a8f;border-radius:6px;padding:0 6px;font-size:11.5px;font-weight:700;white-space:nowrap}
+dl.faq dt{font-weight:700;margin-top:12px}
+dl.faq dd{margin:3px 0 0 0;color:#2c3e43}
+.fiche{border:1.5px dashed #8aa5aa;border-radius:12px;padding:12px 16px;margin:10px 0;font-size:14.5px}
+.fiche .ft{font-weight:800;color:var(--deep);font-size:16px;margin:0 0 8px}
+.fiche p{margin:6px 0}
+.fiche ol{margin:8px 0;padding-left:22px}
+.ln{display:inline-block;min-width:60%;border-bottom:1px solid #6b8a90;height:1.1em;vertical-align:bottom}
+.ln.s{min-width:28%}
+.cut{text-align:center;color:#8aa5aa;margin:2px 0}
+@media (max-width:640px){.kpis{grid-template-columns:1fr 1fr}nav.toc ol,.prog ol{columns:1}.cover h1{font-size:31px}table.t{font-size:13.5px}}
+@media (max-width:520px){.pair,.trio{grid-template-columns:1fr}.pair figure.tel img,.trio figure.tel img{max-width:300px}}
+@media print{
+  @page{size:A4;margin:15mm 14mm 16mm}
+  html{scroll-behavior:auto}
+  body{font-size:10.5pt}
+  a{color:inherit;text-decoration:none}
+  .noprint{display:none}
+  .wrap{max-width:none;padding:0}
+  .cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:255mm;display:flex;align-items:center;break-after:page;padding:0 14mm}
+  nav.toc{break-after:page;padding:10px 14px}
+  nav.toc ol{font-size:9.5pt}
+  h1.part{break-before:page;margin-top:0}
+  h2,h4{break-after:avoid}
+  figure,table.t tr,.bx,.box,dl.faq dt,.fiche,.kpis{break-inside:avoid}
+  table.court{break-inside:avoid}
+  .pair,.trio{break-inside:avoid}
+  figure img{max-height:232mm;width:auto;height:auto}
+  figure.tel img,figure.tel.long img{max-width:64mm}
+  .pair figure.tel img{max-width:72mm;max-height:168mm}
+  .trio figure.tel img{max-width:54mm;max-height:120mm}
+  figure.pc img{max-width:172mm;max-height:200mm}
+  section#fiche{break-before:page}
+  .fiches{break-inside:avoid}
+  table.t th,.kpis div,.bx,.box,pre,.m{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head><body>
+<header class="cover"><div class="wrap"><div class="k">e-Formation</div><h1>Guide de l'apprenant</h1><p>se connecter, apprendre, s'entraîner, progresser</p><div class="v">Version 2026.12.27 · décembre 2026</div><p class="noprint retour"><a href="../index.html">‹ Retour à la plateforme</a></p></div></header>
+<main class="wrap">
+<nav class="toc"><h2>Sommaire</h2><ol><li class="tp"><a href="#p1">1. Découvrir la plateforme</a></li><li><a href="#but">1.1 À quoi sert la plateforme</a></li><li><a href="#principes">1.2 Comment les cours sont construits</a></li><li><a href="#roles">1.3 Deux rôles : l'apprenant et l'administrateur</a></li><li><a href="#demarrer">1.4 Démarrer en dix minutes</a></li><li class="tp"><a href="#p2">2. Le catalogue des cours</a></li><li><a href="#catalogue">2.1 Les cours proposés</a></li><li><a href="#tronc-prog">2.2 Le tronc commun</a></li><li class="tp"><a href="#p3">3. Guide de l'apprenant</a></li><li><a href="#connexion">3.1 Se connecter</a></li><li><a href="#accueil">3.2 L'accueil et la navigation</a></li><li><a href="#tronc">3.3 Le tronc commun</a></li><li><a href="#cours">3.4 La page d'un cours</a></li><li><a href="#lecon">3.5 Lire une leçon</a></li><li><a href="#plan">3.6 Le plan sur 20 jours et le glossaire</a></li><li><a href="#pdf">3.7 Télécharger un cours en PDF</a></li><li><a href="#epreuves">3.8 Les épreuves</a></li><li><a href="#repondre">3.9 Répondre aux questions</a></li><li><a href="#resultats">3.10 Les résultats</a></li><li><a href="#note">3.11 Comment la note est calculée</a></li><li><a href="#tirage">3.12 Comment les questions sont choisies</a></li><li><a href="#progres">3.13 Mes progrès et mon compte</a></li><li><a href="#donnees">3.14 Ce qui est enregistré, et où</a></li><li><a href="#telephone">3.15 Utiliser la plateforme sur un téléphone</a></li><li><a href="#methode">3.16 La méthode conseillée</a></li><li><a href="#faq-a">3.17 Questions fréquentes de l'apprenant</a></li><li class="tp"><a href="#p5">4. Annexes</a></li><li><a href="#recap">4.1 Les épreuves de chaque cours</a></li><li><a href="#clavier">4.2 Raccourcis clavier</a></li><li><a href="#codes">4.3 Les codes et les fichiers</a></li><li><a href="#lexique">4.4 Les mots de la plateforme</a></li></ol></nav>
+<h1 class="part" id="p1"><span>Partie 1</span>Découvrir la plateforme</h1>
+<section id="but"><h2>1.1 À quoi sert la plateforme</h2>
+<p><b>e-Formation</b> est une plateforme d'apprentissage en ligne. Son catalogue couvre l'informatique et ce qui l'entoure : développement, bases de données, systèmes, réseaux, cybersécurité, données et Power BI, intelligence artificielle, design, bureautique… Chaque cours commence, quand il en faut un, par l'installation de l'environnement de travail, part des bases et va jusqu'aux notions avancées, puis prépare aux examens, aux <b>concours</b>, aux certifications et aux recrutements, au Bénin comme ailleurs. L'administrateur peut lui donner le nom, le slogan et le logo de son entreprise.</p>
+<p>Elle tient en quelques fichiers HTML, CSS et JavaScript : aucune base de données à installer. Les cours sont <b>chiffrés</b> : un apprenant n'ouvre que les cours que l'administrateur lui a attribués, plus le tronc commun. La progression de chacun est enregistrée sur son appareil et, si le serveur gratuit Google Sheets est installé, centralisée pour que l'administrateur la suive.</p>
+<div class="kpis"><div><b>18</b><span>cours</span></div><div><b>632</b><span>leçons différentes</span></div><div><b>14 633</b><span>questions corrigées</span></div><div><b>2</b><span>niveaux : Licence et Master</span></div></div></section>
+<section id="principes"><h2>1.2 Comment les cours sont construits</h2>
+<ul class="sp">
+<li><b>Un tronc commun pour tous</b> : l'introduction à l'informatique, la méthode pour réussir un concours, la culture générale et les tests psychotechniques. On le lit une fois, avant d'entrer dans sa spécialité.</li>
+<li><b>Des cours distincts par spécialité.</b> Quand une notion appartient à deux branches (par exemple le SQL, utile au développeur, à l'administrateur de bases de données et au data analyste), la leçon figure <b>dans les deux cours</b>, pour que chaque cours se suffise à lui-même.</li>
+<li><b>Deux niveaux</b> : <b>Licence</b> (le basique et les notions essentielles) et <b>Master</b> (tout le contenu Licence, plus les notions avancées). L'administrateur choisit le niveau de chaque apprenant, cours par cours.</li>
+<li><b>Trois parties dans chaque cours</b> : 1. le basique à connaître ; 2. les notions essentielles ; 3. les notions avancées. Elles sont précédées des <b>maths utiles</b>, à lire pour comprendre : elles ne donnent lieu à aucune question d'épreuve. Tout au début, une partie <b>« Pour commencer »</b> installe ton environnement de travail : les logiciels gratuits du cours, les comptes à créer et les bons réglages (pour le RSSI et la gouvernance, les référentiels et les modèles à réunir). Le plan de 20 jours la place au premier jour.</li>
+<li><b>Un plan de révision de 20 jours</b> au plus pour chaque cours et chaque niveau, d'environ 1 h 30 à 2 h par jour.</li>
+<li><b>Des leçons détaillées</b>, écrites pour quelqu'un qui aurait tout oublié : objectifs, schéma, explication pas à pas, encadrés « À retenir » et « Pièges », exercice corrigé.</li>
+<li><b>Des questions inspirées des concours béninois</b> et des connaissances essentielles à jour en décembre 2026, avec une explication pour chaque réponse.</li>
+<li><b>Un PDF par cours et par niveau</b>, pour réviser hors ligne ou imprimer. Aucun PDF ne dépasse 200 pages (le plus long en compte 195).</li>
+</ul></section>
+<section id="roles"><h2>1.3 Deux rôles : l'apprenant et l'administrateur</h2><table class="t court"><thead><tr><th>Rôle</th><th>Ce qu'il voit</th><th>Ce qu'il fait</th></tr></thead><tbody><tr><td><b>Apprenant</b></td><td>Le tronc commun et seulement les cours de son programme, au niveau choisi pour lui.</td><td>Il lit les leçons, suit le plan de 20 jours, télécharge le PDF de ses cours, passe les épreuves et suit ses progrès.</td></tr><tr><td><b>Administrateur</b></td><td>Tous les cours, aux deux niveaux, et le tableau de bord.</td><td>Il installe la plateforme, crée les comptes, attribue les cours et les niveaux, et suit la progression de chaque apprenant.</td></tr></tbody></table>
+<div class="bx i"><b>Ce qu'il faut pour l'utiliser</b><br>Un téléphone, une tablette ou un ordinateur avec un navigateur récent (Chrome, Edge, Firefox ou Safari). Internet sert à la connexion, au chargement des cours et à l'envoi de la progression. Une fois connecté, on peut continuer à lire et à s'entraîner si la connexion coupe, tant que la page reste ouverte ; pour réviser vraiment hors ligne, il y a le PDF de chaque cours.</div></section>
+<section id="demarrer"><h2>1.4 Démarrer en dix minutes</h2><h4>Pour l'apprenant</h4><ol class="st">
+<li>Ouvre l'adresse de la plateforme et connecte-toi avec ton identifiant et ton mot de passe.</li>
+<li>Lis le <b>tronc commun</b> : l'introduction à l'informatique et la méthode.</li>
+<li>Ouvre ton cours, puis le <b>plan sur 20 jours</b>.</li>
+<li>Chaque jour : les leçons du jour, le bouton « J'ai lu et compris cette leçon », puis l'entraînement proposé.</li>
+<li>À la fin : le concours blanc (épreuve complète en temps limité), puis la révision de tes erreurs.</li></ol></section>
+<h1 class="part" id="p2"><span>Partie 2</span>Le catalogue des cours</h1>
+<section id="catalogue"><h2>2.1 Les cours proposés</h2><p>Ton administrateur choisit ton programme : les cours et, pour chacun, le niveau Licence ou Master. Tu ne vois que tes cours, plus le tronc commun. Pour suivre un autre cours, demande-le-lui. Chaque case donne la valeur en Licence, puis en Master.</p><table class="t small num"><thead><tr><th>Cours</th><th>Leçons</th><th>Questions</th></tr></thead><tbody><tr><td>Développeur web, mobile et desktop</td><td>48 / 53</td><td>1 503 / 1 538</td></tr><tr><td>Base de données</td><td>29 / 33</td><td>1 082 / 1 202</td></tr><tr><td>Administrateur systèmes</td><td>62 / 70</td><td>1 430 / 1 470</td></tr><tr><td>Administrateur réseaux</td><td>51 / 60</td><td>1 154 / 1 223</td></tr><tr><td>Analyste cybersécurité</td><td>44 / 57</td><td>1 400 / 1 540</td></tr><tr><td>RSSI (responsable de la sécurité des SI)</td><td>32 / 37</td><td>665 / 717</td></tr><tr><td>Gouvernance des systèmes d'information</td><td>27 / 31</td><td>591 / 650</td></tr><tr><td>OSINT (renseignement en sources ouvertes)</td><td>31 / 37</td><td>605 / 682</td></tr><tr><td>Intelligence artificielle</td><td>35 / 45</td><td>830 / 922</td></tr><tr><td>Graphisme et design UI</td><td>37 / 43</td><td>610 / 661</td></tr><tr><td>Réseaux et maintenance informatique et industrielle</td><td>48 / 55</td><td>1 711 / 1 851</td></tr><tr><td>Génétique informatique : bio-informatique et algorithmes génétiques</td><td>38 / 43</td><td>1 289 / 1 364</td></tr><tr><td>Python et Django : du premier programme à l'application web en production</td><td>52 / 57</td><td>1 999 / 2 116</td></tr><tr><td>Data analyste : des données brutes à la décision</td><td>37 / 43</td><td>1 719 / 1 853</td></tr><tr><td>Excel, des bases au VBA (Excel 2016 à Microsoft 365)</td><td>35 / 41</td><td>365 / 441</td></tr><tr><td>Word, du premier document au publipostage (Word 2016 à Microsoft 365)</td><td>29 / 34</td><td>342 / 422</td></tr><tr><td>PowerPoint, de la première diapositive à la présentation réussie (PowerPoint 2016 à Microsoft 365)</td><td>26 / 31</td><td>339 / 402</td></tr><tr><td>Power BI, de la donnée au tableau de bord (Power BI Desktop et service, 2026)</td><td>31 / 38</td><td>376 / 448</td></tr></tbody></table></section>
+<section id="tronc-prog"><h2>2.2 Le tronc commun</h2><p>Il s'affiche pour tous les apprenants, quel que soit leur programme, avec son PDF, son glossaire et l'épreuve de culture générale et psychotechnique.</p><div class='prog'><h4>Introduction à l'informatique</h4><ol><li>L'informatique et l'ordinateur : les idées de base</li><li>Une brève histoire de l'informatique</li><li>Les données : bits, octets, unités et codage</li><li>Les composants d'un ordinateur</li><li>Le système d'exploitation</li><li>Logiciels, licences et bureautique</li><li>Les réseaux et Internet, comment ça marche</li><li>Le Web, la messagerie et le cloud</li><li>L'hygiène de sécurité numérique</li><li>Programmer : algorithmes et langages</li><li>Les bases de données en quelques mots</li><li>Les métiers de l'informatique et les tendances en 2026</li><li>Droit et éthique du numérique au Bénin</li></ol><h4>Réussir un concours : méthode et rythme</h4><ol><li>Comment apprendre avec cette plateforme</li><li>Le rythme d'apprentissage : mémoriser sans s'épuiser</li><li>Réussir un QCM et un vrai ou faux</li><li>Réussir une étude de cas et une question rédigée</li><li>Le jour du concours : avant, pendant, après</li><li>L'entretien et l'oral de recrutement</li></ol><h4>Culture générale</h4><ol><li>Le Bénin : repères géographiques, historiques et institutionnels</li><li>L'Afrique et ses organisations</li><li>Le monde : organisations internationales et repères de 2026</li><li>Sciences et techniques : repères de culture générale</li><li>Le numérique au Bénin : acteurs et services</li></ol><h4>Tests psychotechniques</h4><ol><li>Les tests psychotechniques : à quoi s'attendre</li><li>Les suites logiques : les règles qui reviennent</li><li>Aptitude numérique : calcul mental et problèmes</li><li>Le raisonnement logique</li><li>L'aptitude verbale : vocabulaire, analogies et intrus</li><li>Le raisonnement spatial et les figures</li></ol></div></section>
+<h1 class="part" id="p3"><span>Partie 3</span>Guide de l'apprenant</h1>
+<section id="connexion"><h2>3.1 Se connecter</h2>
+<p>L'administrateur te donne trois informations : <b>l'adresse de la plateforme</b>, ton <b>identifiant</b> et ton <b>mot de passe</b>.</p>
+<div class="pair"><figure class="tel"><img src="img/l01_connexion.jpg" alt="La page de connexion" width="780" height="1688" loading="lazy"><figcaption>La page de connexion</figcaption></figure><figure class="tel"><img src="img/l02_accueil.jpg" alt="L'accueil, une fois connecté" width="780" height="1688" loading="lazy"><figcaption>L'accueil, une fois connecté</figcaption></figure></div>
+<ol class="st">
+<li>Ouvre l'adresse dans ton navigateur.</li>
+<li>Saisis ton identifiant et ton mot de passe, puis touche <b>Se connecter</b>.</li>
+<li>Coche <b>Rester connecté sur cet appareil</b> seulement sur ton propre téléphone ou ordinateur, jamais sur un appareil partagé. Sans cette case, tu es déconnecté quand tu fermes le navigateur.</li>
+</ol>
+<div class="bx a"><b>Première connexion sans Internet</b><br>Si tu n'as pas Internet au moment de ta première connexion, ouvre <b>J'ai un code d'accès</b> et colle le code que l'administrateur t'a envoyé (il commence par PCI1.), puis saisis ton identifiant et ton mot de passe. Ensuite, ton identifiant et ton mot de passe suffisent.</div>
+<p>Tu peux changer de téléphone ou d'ordinateur : connecte-toi avec les mêmes identifiants et, si le serveur est installé, ta progression te suit. Tu as oublié ton mot de passe ? Seul l'administrateur peut t'en donner un nouveau. Sous le formulaire, une ligne indique si un serveur de suivi est configuré.</p></section>
+<section id="accueil"><h2>3.2 L'accueil et la navigation</h2>
+<p>L'accueil résume ton programme : les cours attribués et leur niveau, le nombre de leçons lues sur le total (tronc commun compris) et ton taux de bonnes réponses. Pour chaque cours, une carte montre ta progression et donne l'accès direct à la leçon suivante (<b>Commencer</b> ou <b>Continuer</b>), au cours et au plan de 20 jours.</p>
+<figure class="tel long"><img src="img/l02b_accueil_long.jpg" alt="L'accueil complet : le tronc commun et les cours de ton programme" width="780" height="3578" loading="lazy"><figcaption>L'accueil complet : le tronc commun et les cours de ton programme</figcaption></figure>
+<p>Le bouton <b>Tronc commun</b> ouvre les leçons communes ; <b>Passer une épreuve</b> ouvre la page des épreuves ; si une épreuve est commencée, <b>Reprendre l'épreuve en cours</b> apparaît en premier.</p>
+<p><b>La barre d'onglets</b> (en bas de l'écran sur téléphone, en haut sur un grand écran) donne accès à tout : <b>Accueil</b>, <b>Cours</b>, <b>Épreuves</b>, <b>Progrès</b> et <b>Compte</b>. Elle se cache pendant une épreuve, pour t'aider à te concentrer.</p>
+<p>En haut, une pastille indique l'état de l'envoi au serveur : <b>verte</b>, ta progression est envoyée ; <b>orange</b>, elle attend une connexion et partira toute seule ; <b>rouge</b>, l'envoi est refusé (par exemple un compte désactivé) : préviens ton administrateur.</p></section>
+<section id="tronc"><h2>3.3 Le tronc commun</h2>
+<div class="pair"><figure class="tel"><img src="img/l03_tronc.jpg" alt="Le tronc commun" width="780" height="1688" loading="lazy"><figcaption>Le tronc commun</figcaption></figure><figure class="tel"><img src="img/l20_accueil_sombre.jpg" alt="Le thème sombre, réglable dans Mon compte" width="780" height="1688" loading="lazy"><figcaption>Le thème sombre, réglable dans Mon compte</figcaption></figure></div>
+<p>À lire une fois, avant d'entrer dans ta spécialité : l'introduction à l'informatique (l'ordinateur, son histoire, les systèmes, les réseaux, le web, la sécurité…), la méthode pour réussir un concours, la culture générale et les tests psychotechniques. Le tronc commun a son propre PDF, son glossaire et le bouton <b>Culture et psychotechnique</b>, qui lance l'épreuve commune.</p></section>
+<section id="cours"><h2>3.4 La page d'un cours</h2>
+<div class="pair"><figure class="tel"><img src="img/l04_cours.jpg" alt="Le haut de la page d'un cours" width="780" height="1688" loading="lazy"><figcaption>Le haut de la page d'un cours</figcaption></figure><figure class="tel"><img src="img/l19_bouton_pdf.jpg" alt="Le bouton du PDF" width="780" height="1688" loading="lazy"><figcaption>Le bouton du PDF</figcaption></figure></div>
+<p>La page d'un cours affiche son niveau (Licence ou Master), le nombre de leçons, de questions et de cas pratiques, puis :</p>
+<ul class="sp">
+<li><b>Plan sur 20 jours</b> : les leçons à lire chaque jour ;</li>
+<li><b>Télécharger le cours en PDF</b> : tout le cours, à ton niveau, dans un seul fichier ;</li>
+<li><b>Glossaire</b> : les mots et les sigles du cours ;</li>
+<li><b>S'entraîner</b> : la page des épreuves, sur ce cours ;</li>
+<li><b>Progression par domaine</b> : pour chaque domaine, la part des leçons lues et ta réussite aux questions ;</li>
+<li>la <b>liste des leçons</b>, rangée en parties : les maths utiles, puis les parties 1, 2 et 3. Une leçon lue est cochée ; les leçons Master sont signalées.</li>
+</ul>
+<figure class="tel long"><img src="img/l04b_cours_long.jpg" alt="La page complète d'un cours : progression par domaine et liste des leçons" width="780" height="3600" loading="lazy"><figcaption>La page complète d'un cours : progression par domaine et liste des leçons</figcaption></figure></section>
+<section id="lecon"><h2>3.5 Lire une leçon</h2>
+<div class="pair"><figure class="tel"><img src="img/l05_lecon.jpg" alt="Le début d'une leçon : objectifs et schéma" width="780" height="1688" loading="lazy"><figcaption>Le début d'une leçon : objectifs et schéma</figcaption></figure><figure class="tel"><img src="img/l06_lecon_retenir.jpg" alt="Les encadrés « À retenir », « Pièges » et l'exercice" width="780" height="1688" loading="lazy"><figcaption>Les encadrés « À retenir », « Pièges » et l'exercice</figcaption></figure></div>
+<p>Chaque leçon suit le même ordre :</p>
+<ol class="st">
+<li>le titre, le domaine, la durée de lecture et, s'il y a lieu, la mention <b>Master</b> ;</li>
+<li><b>À la fin de cette leçon, tu sauras</b> : les objectifs ;</li>
+<li>un <b>schéma</b> : touche <b>Agrandir</b> pour l'ouvrir en grand, puis fais-le glisser avec le doigt ;</li>
+<li>l'<b>explication</b> détaillée, avec des exemples, des tableaux (qui défilent de côté sur un petit écran), du code quand il le faut et des encadrés ;</li>
+<li><b>À retenir</b> : l'essentiel en quelques lignes, à relire la veille ;</li>
+<li><b>Les pièges à éviter</b> : les erreurs fréquentes aux concours ;</li>
+<li>un <b>exercice</b> : cherche d'abord, puis touche <b>Voir la solution</b>.</li>
+</ol>
+<table class="t court"><thead><tr><th>Encadré</th><th>Ce qu'il contient</th></tr></thead><tbody><tr><td>Définition</td><td>le sens exact d'un mot ou d'une notion</td></tr><tr><td>Exemple</td><td>un cas concret, souvent chiffré</td></tr><tr><td>Méthode</td><td>les étapes à suivre pour résoudre un type d'exercice</td></tr><tr><td>Astuce</td><td>un moyen de retenir ou d'aller plus vite</td></tr><tr><td>Attention</td><td>une erreur fréquente, une confusion à éviter</td></tr><tr><td>Au concours</td><td>ce que les épreuves demandent sur ce point, et comment</td></tr><tr><td>Bon à savoir</td><td>un complément utile, un fait récent</td></tr></tbody></table>
+<div class="pair"><figure class="tel"><img src="img/l08_zoom.jpg" alt="Un schéma agrandi" width="780" height="1688" loading="lazy"><figcaption>Un schéma agrandi</figcaption></figure><figure class="tel"><img src="img/l07_lecon_fin.jpg" alt="La fin d'une leçon" width="780" height="1688" loading="lazy"><figcaption>La fin d'une leçon</figcaption></figure></div>
+<p>Quand tu as compris, touche <b>J'ai lu et compris cette leçon</b> : le bouton devient « Leçon lue ✓ », ta progression avance et le plan du jour se coche. Les boutons <b>Précédente</b> et <b>Suivante</b> te font avancer dans le cours. Pour t'entraîner sur le sujet de la leçon, ouvre l'épreuve par domaine et choisis son domaine.</p></section>
+<section id="plan"><h2>3.6 Le plan sur 20 jours et le glossaire</h2>
+<div class="pair"><figure class="tel"><img src="img/l09_plan.jpg" alt="Le plan sur 20 jours" width="780" height="1688" loading="lazy"><figcaption>Le plan sur 20 jours</figcaption></figure><figure class="tel"><img src="img/l10_glossaire.jpg" alt="Le glossaire, avec sa recherche" width="780" height="1688" loading="lazy"><figcaption>Le glossaire, avec sa recherche</figcaption></figure></div>
+<p>Le plan répartit les leçons de ton cours, à ton niveau, sur 20 jours au plus : environ 1 h 30 à 2 h par jour. Les premiers jours reprennent la méthode et les bases du tronc commun, puis les maths utiles ; viennent ensuite les parties du cours. Chaque journée liste ses leçons et propose un entraînement : 50 questions sur les domaines du jour, en un toucher.</p>
+<p>Les trois derniers jours préparent le concours : <b>révision générale</b> (relire les encadrés « À retenir », puis l'épreuve QCM de 100 questions), <b>concours blanc</b> (l'épreuve complète en temps limité, téléphone en silencieux, sans tes notes), puis <b>correction de tes erreurs</b> et conseils pour le jour J. Une journée est cochée quand toutes ses leçons sont lues ; la journée en cours est mise en avant.</p>
+<p>Le <b>glossaire</b> explique simplement chaque mot et chaque sigle du cours. Tape quelques lettres dans la zone de recherche : la liste se filtre aussitôt.</p></section>
+<section id="pdf"><h2>3.7 Télécharger un cours en PDF</h2>
+<ol class="st">
+<li>Ouvre la page du cours (ou du tronc commun), de préférence avec une bonne connexion.</li>
+<li>Touche <b>Télécharger le cours en PDF</b> et patiente quelques secondes : chaque PDF pèse plusieurs mégaoctets, et il est déchiffré sur ton appareil.</li>
+<li>Selon l'appareil, il s'ouvre ou il arrive dans tes <b>Téléchargements</b>. Dans l'application Claude, une fenêtre te demande d'accepter l'enregistrement du fichier.</li>
+</ol>
+<p>Le PDF reprend tout le cours de ton niveau : la couverture, le sommaire, toutes les leçons avec leurs schémas, les encadrés et les exercices corrigés, puis le plan de 20 jours et le glossaire. Il se lit sans Internet et s'imprime en A4. Garde-le pour toi : il est réservé à ton usage.</p></section>
+<section id="epreuves"><h2>3.8 Les épreuves</h2>
+<div class="pair"><figure class="tel"><img src="img/l11_epreuves.jpg" alt="La page des épreuves" width="780" height="1688" loading="lazy"><figcaption>La page des épreuves</figcaption></figure><figure class="tel"><img src="img/l12_reglages_epreuve.jpg" alt="Les réglages avant de commencer" width="780" height="1688" loading="lazy"><figcaption>Les réglages avant de commencer</figcaption></figure></div>
+<p>Ouvre l'onglet <b>Épreuves</b>, choisis le cours en haut si tu en as plusieurs, puis l'épreuve. Les questions sont tirées au hasard dans la banque de ton cours et de ton niveau (section <a href="#tirage">3.12</a>).</p>
+<table class="t court"><thead><tr><th>Épreuve</th><th>Questions</th><th>Temps limité</th><th>Contenu</th></tr></thead><tbody><tr><td><b>Épreuve complète</b></td><td>250, 120 ou 100 selon le cours</td><td>180, 86 ou 72 min</td><td>Tous les domaines : environ 60 % de QCM, 16 % de vrai ou faux, 8 % de questions-réponses, 8 % de textes à compléter et 8 % de questions de cas pratiques, placées à la fin.</td></tr><tr><td><b>Épreuve par domaine</b></td><td>50</td><td>40 min</td><td>Le ou les domaines de ton choix, ou un domaine tiré au hasard : environ deux tiers de QCM, un quart de vrai ou faux et quelques textes à compléter.</td></tr><tr><td><b>Culture générale et psychotechnique</b></td><td>50</td><td>35 min</td><td>Commune à tous : 25 questions de culture générale, 15 de tests psychotechniques, 6 d'histoire de l'informatique et 4 de culture informatique.</td></tr><tr><td><b>Épreuve QCM</b></td><td>100</td><td>75 min</td><td>Uniquement des QCM de tous les domaines, dont des QCM à images sur les schémas.</td></tr><tr><td><b>Questions-réponses</b></td><td>50</td><td>50 min</td><td>Tu écris la réponse : 33 questions courtes et 17 textes à compléter.</td></tr><tr><td><b>Revoir mes erreurs</b></td><td>jusqu'à 50</td><td>sans limite</td><td>Les questions dont ta dernière réponse était fausse.</td></tr></tbody></table>
+<p>L'épreuve complète compte <b>250 questions</b> pour les grands cours, <b>120</b> pour l'intelligence artificielle et le graphisme, <b>100</b> pour le RSSI, la gouvernance et l'OSINT. Sur chaque carte d'épreuve, le grand chiffre donne le nombre de questions ; pour « Revoir mes erreurs », c'est le nombre d'erreurs qui t'attendent.</p>
+<div class="bx i"><b>Cours Office (Excel, Word, PowerPoint)</b><br>Deux épreuves, comme dans les tests bureautiques : l'<b>épreuve complète de 80 ou 100 questions</b> (tu choisis ; 58 ou 72 minutes) et l'<b>épreuve par domaine de 30 questions</b> (24 minutes), plus « Revoir mes erreurs ». L'épreuve commune de culture générale s'ouvre depuis le tronc commun.</div>
+<p><b>Les réglages</b> avant de commencer :</p>
+<ul class="sp">
+<li><b>Correction</b> : <i>après chaque question</i> (pour apprendre : la bonne réponse et l'explication s'affichent aussitôt) ou <i>à la fin, comme au concours</i> ;</li>
+<li><b>Temps limité</b> : un compte à rebours ; à zéro, l'épreuve se termine toute seule ;</li>
+<li><b>Priorité aux questions jamais vues</b> : pour ne pas retomber sur les mêmes questions.</li>
+</ul>
+<p>Ces réglages sont gardés pour la fois suivante. Si une épreuve est déjà commencée, la page propose de la <b>reprendre</b> ou de l'<b>abandonner</b> ; en lancer une nouvelle remplace l'ancienne, après confirmation.</p></section>
+<section id="repondre"><h2>3.9 Répondre aux questions</h2>
+<div class="trio"><figure class="tel"><img src="img/l13_question_qcm.jpg" alt="Un QCM" width="780" height="1688" loading="lazy"><figcaption>Un QCM</figcaption></figure><figure class="tel"><img src="img/l14_correction_qcm.jpg" alt="La correction immédiate" width="780" height="1688" loading="lazy"><figcaption>La correction immédiate</figcaption></figure><figure class="tel"><img src="img/l13_question_vf.jpg" alt="Un vrai ou faux" width="780" height="1688" loading="lazy"><figcaption>Un vrai ou faux</figcaption></figure></div>
+<ul class="sp">
+<li><b>QCM</b> : touche la bonne réponse parmi A, B, C et D. Sur ordinateur, les touches A à D ou 1 à 4 marchent aussi.</li>
+<li><b>Vrai ou faux</b> : touche Vrai ou Faux.</li>
+<li><b>Question-réponse</b> : écris ta réponse puis touche <b>Valider ma réponse</b>. Les accents et les majuscules ne comptent pas, et plusieurs formulations sont acceptées. Si ta réponse est dite autrement, compare-la au corrigé et indique honnêtement <b>Oui, j'avais juste</b> ou <b>Non, j'avais faux</b>.</li>
+<li><b>Texte à compléter</b> : écris le ou les mots qui manquent dans chaque trou (la touche Entrée passe au trou suivant).</li>
+<li><b>Cas pratique</b> : une situation réelle est décrite en haut ; plusieurs questions s'y rapportent, chacune compte pour un point.</li>
+</ul>
+<div class="trio"><figure class="tel"><img src="img/l13_question_qr.jpg" alt="Une question-réponse" width="780" height="1688" loading="lazy"><figcaption>Une question-réponse</figcaption></figure><figure class="tel"><img src="img/l14_correction_qr.jpg" alt="Tu compares avec le corrigé" width="780" height="1688" loading="lazy"><figcaption>Tu compares avec le corrigé</figcaption></figure><figure class="tel"><img src="img/l13_question_tc.jpg" alt="Un texte à compléter" width="780" height="1688" loading="lazy"><figcaption>Un texte à compléter</figcaption></figure></div>
+<div class="pair"><figure class="tel"><img src="img/l13_question_cas.jpg" alt="Un cas pratique" width="780" height="1688" loading="lazy"><figcaption>Un cas pratique</figcaption></figure><figure class="tel"><img src="img/l15_epreuve_en_pause.jpg" alt="Une épreuve en pause, à reprendre plus tard" width="780" height="1688" loading="lazy"><figcaption>Une épreuve en pause, à reprendre plus tard</figcaption></figure></div>
+<p><b>Se déplacer</b> : <b>‹</b> revient à la question précédente ; <b>Question suivante ›</b> avance ; <b>Aller à une question</b> montre toutes les questions (les répondues sont colorées). En haut, tu vois le nombre de réponses et le temps.</p>
+<p><b>Pause</b> : l'épreuve est gardée telle quelle, même si tu fermes la page ; tu la reprends depuis l'accueil ou la page des épreuves. <b>Terminer</b> calcule la note : les questions sans réponse comptent comme fausses.</p></section>
+<section id="resultats"><h2>3.10 Les résultats</h2>
+<figure class="tel long"><img src="img/l16b_resultats_long.jpg" alt="La page des résultats : note, réponses à corriger toi-même, résultat par domaine, erreurs" width="810" height="3493" loading="lazy"><figcaption>La page des résultats : note, réponses à corriger toi-même, résultat par domaine, erreurs</figcaption></figure>
+<p>La page des résultats donne :</p>
+<ul class="sp">
+<li>la <b>note sur 20</b> et la mention (section <a href="#note">3.11</a>) ;</li>
+<li>le nombre de bonnes réponses, le taux de réussite et le temps passé ;</li>
+<li><b>À corriger toi-même</b> : les réponses écrites que la plateforme n'a pas pu juger seule ; indique si elles étaient justes, la note se met à jour ;</li>
+<li>le <b>résultat par domaine</b>, pour savoir quoi réviser ;</li>
+<li>chaque <b>question manquée</b> avec ta réponse, la bonne réponse et l'explication. Le bouton <b>Voir aussi les bonnes réponses</b> affiche toutes les questions.</li>
+</ul>
+<p><b>Refaire mes erreurs</b> relance aussitôt une épreuve faite des questions manquées (jusqu'à 80).</p></section>
+<section id="note"><h2>3.11 Comment la note est calculée</h2>
+<ul class="sp">
+<li>Chaque question vaut <b>un point</b>, y compris chaque question d'un cas pratique. Une question sans réponse vaut zéro.</li>
+<li>La note est le nombre de bonnes réponses divisé par le nombre de questions, multiplié par 20, arrondi au dixième. Exemple : 163 bonnes réponses sur 250 donnent 163 ÷ 250 × 20 = 13,04, soit <b>13/20</b>.</li>
+<li>Une réponse écrite reconnue par la plateforme (accents et majuscules ignorés, plusieurs formulations acceptées) compte tout de suite. Sinon, elle attend ton avis : tant que tu n'as pas répondu « J'avais juste », elle compte comme fausse.</li>
+<li>Pour un texte à compléter, tous les trous doivent être justes.</li>
+</ul><table class="t court"><thead><tr><th>Note sur 20</th><th>Mention</th></tr></thead><tbody><tr><td>16 et plus</td><td>Très bien</td></tr><tr><td>14 à moins de 16</td><td>Bien</td></tr><tr><td>12 à moins de 14</td><td>Assez bien</td></tr><tr><td>10 à moins de 12</td><td>Passable</td></tr><tr><td>moins de 10</td><td>À retravailler</td></tr></tbody></table></section>
+<section id="tirage"><h2>3.12 Comment les questions sont choisies</h2>
+<ul class="sp">
+<li>Les questions viennent de la banque de <b>ton cours et de ton niveau</b> : en Licence, uniquement des questions Licence ; en Master, les deux.</li>
+<li><b>Tous les domaines sont représentés.</b> Chaque domaine reçoit une part qui grandit avec le nombre de ses questions, mais moins vite (selon la racine carrée) : un très gros domaine, comme les calculs d'adressage IP, n'écrase pas les autres.</li>
+<li><b>En Master</b>, au moins 40 % des questions de chaque domaine sont de niveau Master, quand la banque en contient assez ; dans l'épreuve complète, les cas pratiques Master passent en premier.</li>
+<li>Avec <b>Priorité aux questions jamais vues</b>, les questions que tu n'as jamais rencontrées passent d'abord, puis les moins vues.</li>
+<li><b>Revoir mes erreurs</b> reprend les questions dont ta dernière réponse était fausse (hors cas pratiques), jusqu'à 50 ; dès que tu en réussis une, elle sort de la liste.</li>
+<li>Les maths utiles ne donnent lieu à aucune question.</li>
+</ul></section>
+<section id="progres"><h2>3.13 Mes progrès et mon compte</h2>
+<figure class="tel long"><img src="img/l17_progres.jpg" alt="Mes progrès, domaine par domaine" width="780" height="3585" loading="lazy"><figcaption>Mes progrès, domaine par domaine</figcaption></figure>
+<p><b>Mes progrès</b> montre, pour chaque cours, la part des leçons lues dans chaque domaine et, dessous, ta réussite aux questions, puis l'historique de tes dernières épreuves (date, épreuve, note, temps).</p>
+<figure class="tel long"><img src="img/l18_compte.jpg" alt="Mon compte" width="780" height="3052" loading="lazy"><figcaption>Mon compte</figcaption></figure>
+<p><b>Mon compte</b> permet de :</p>
+<ul class="sp">
+<li><b>Synchroniser maintenant</b> : envoyer tout de suite ta progression au serveur (elle part aussi toute seule) ;</li>
+<li><b>Envoyer ma progression sans Internet</b> : copie le code affiché (il commence par PCP1.) et envoie-le à ton administrateur par message ; il l'importe dans son tableau de bord ;</li>
+<li>choisir l'<b>affichage</b> : automatique (comme ton téléphone), clair ou sombre ;</li>
+<li>ouvrir ce <b>guide d'utilisation</b> ;</li>
+<li><b>Se déconnecter</b> : ta progression reste enregistrée sur l'appareil.</li>
+</ul></section>
+<section id="donnees"><h2>3.14 Ce qui est enregistré, et où</h2>
+<ul class="sp">
+<li><b>Sur ton appareil</b>, dans le navigateur : les leçons lues (avec la date), pour chaque question déjà vue le nombre de bonnes et de mauvaises réponses et le résultat de la dernière, l'historique de tes 120 dernières épreuves, l'épreuve en cours et tes réglages.</li>
+<li><b>Au serveur</b>, si l'administrateur l'a installé : les mêmes données, compressées, plus un résumé par cours (leçons lues, réussite par domaine, jour atteint dans le plan, dernières notes) que voit l'administrateur. L'envoi part quelques secondes après chaque changement ; sans connexion, il attend et repart tout seul.</li>
+<li><b>Sur un nouvel appareil</b>, à la connexion, la progression du serveur est fusionnée avec celle de l'appareil : rien n'est perdu.</li>
+<li>Le <b>taux de réussite</b> compte toutes tes réponses, même quand tu refais une question. Le <b>jour du plan</b> est le premier jour qui contient une leçon pas encore lue.</li>
+</ul>
+<div class="bx a"><b>Attention</b><br>Effacer les données du navigateur, ou travailler en navigation privée, efface la progression gardée sur l'appareil. Avec le serveur, elle revient à la connexion suivante ; sans serveur, elle est perdue.</div></section>
+<section id="telephone"><h2>3.15 Utiliser la plateforme sur un téléphone</h2>
+<ul class="sp">
+<li><b>Une icône sur l'écran d'accueil</b> : sur Android avec Chrome, menu ⋮ puis « Ajouter à l'écran d'accueil » ; sur iPhone avec Safari, bouton Partager puis « Sur l'écran d'accueil ».</li>
+<li><b>Les schémas</b> : touche Agrandir, puis fais glisser l'image. <b>Les grands tableaux</b> défilent de côté avec le doigt ; tourner le téléphone aide aussi.</li>
+<li><b>Le thème sombre</b> repose les yeux le soir : Mon compte, puis Affichage.</li>
+<li><b>Les données mobiles</b> : chaque cours se charge une fois par connexion (quelques centaines de kilo-octets) ; un PDF pèse plusieurs mégaoctets : télécharge-le sur une bonne connexion.</li>
+<li><b>Les coupures de réseau</b> : une fois connecté, tu peux continuer tant que la page reste ouverte ; ta progression partira au retour du réseau.</li>
+<li><b>Les épreuves longues</b> : utilise Pause si tu dois t'arrêter ; l'épreuve t'attend, même si tu fermes la page.</li>
+</ul></section>
+<section id="methode"><h2>3.16 La méthode conseillée</h2>
+<ol class="st">
+<li><b>Commence par le tronc commun</b> : l'introduction à l'informatique et la méthode (les deux premiers jours du plan).</li>
+<li><b>Suis le plan de 20 jours</b> de ton cours : chaque jour, lis les leçons, refais l'exercice sans regarder la solution, relis « À retenir ».</li>
+<li><b>Fais l'entraînement du jour</b> avec la correction après chaque question, pour apprendre de tes erreurs.</li>
+<li><b>Chaque fin de semaine</b> : une épreuve QCM de 100 questions (ou une épreuve complète pour les cours Office), puis « Revoir mes erreurs ».</li>
+<li><b>Les derniers jours</b> : une épreuve complète en temps limité, correction à la fin, dans les conditions du concours ; puis l'épreuve de culture générale et psychotechnique.</li>
+<li><b>La veille</b> : relis seulement les encadrés « À retenir » et « Pièges ». Dors bien.</li>
+</ol></section>
+<section id="faq-a"><h2>3.17 Questions fréquentes de l'apprenant</h2>
+<dl class="faq">
+<dt>Je ne vois pas un cours que je voulais suivre.</dt><dd>Seul l'administrateur attribue les cours : demande-lui de l'ajouter à ton programme. Il apparaîtra à ta prochaine connexion avec Internet.</dd>
+<dt>Un cours affiche « ne fait pas partie de ton programme ».</dt><dd>Il t'a été retiré, ou pas encore attribué : vois avec ton administrateur, puis reconnecte-toi.</dd>
+<dt>J'ai oublié mon mot de passe.</dt><dd>Demande-en un nouveau à l'administrateur. Tu ne peux pas le changer toi-même.</dd>
+<dt>« Ce compte est désactivé ».</dt><dd>L'administrateur a suspendu ton accès : contacte-le.</dd>
+<dt>Ma progression n'apparaît pas sur mon autre téléphone.</dt><dd>Sur le premier appareil, ouvre Mon compte et touche Synchroniser maintenant, avec Internet. Puis reconnecte-toi sur l'autre appareil. Sans serveur, la progression reste sur l'appareil où tu as travaillé.</dd>
+<dt>Le PDF ne se télécharge pas.</dt><dd>Autorise les téléchargements du navigateur, regarde dans le dossier Téléchargements et patiente sur une connexion lente. Sur un vieux téléphone, télécharge-le depuis un ordinateur, puis copie-le.</dd>
+<dt>Ma réponse écrite était juste mais elle est comptée fausse.</dt><dd>Pendant la correction, touche « Oui, j'avais juste » ; sur la page des résultats, « J'avais juste » dans À corriger toi-même. La note se met à jour.</dd>
+<dt>L'épreuve s'est arrêtée toute seule.</dt><dd>Le temps limité était écoulé : l'épreuve se termine et les questions sans réponse comptent comme fausses. Décoche « Temps limité » pour t'entraîner sans chronomètre.</dd>
+<dt>Puis-je travailler sans Internet ?</dt><dd>Oui, tant que la page reste ouverte après ta connexion, ou avec le PDF de ton cours. Ta progression part au serveur dès que la connexion revient.</dd>
+</dl></section>
+<h1 class="part" id="p5"><span>Partie 4</span>Annexes</h1>
+<section id="recap"><h2>4.1 Les épreuves de chaque cours</h2><table class="t small"><thead><tr><th>Cours</th><th>Complète</th><th>Par domaine</th><th>QCM</th><th>Questions-réponses</th><th>Domaines</th></tr></thead><tbody><tr><td>Développeur</td><td>250 (180 min)</td><td>50 (40 min)</td><td>100 (75 min)</td><td>50 (50 min)</td><td>13</td></tr><tr><td>Base de données</td><td>250 (180 min)</td><td>50 (40 min)</td><td>100 (75 min)</td><td>50 (50 min)</td><td>12</td></tr><tr><td>Admin. systèmes</td><td>250 (180 min)</td><td>50 (40 min)</td><td>100 (75 min)</td><td>50 (50 min)</td><td>11</td></tr><tr><td>Admin. réseaux</td><td>250 (180 min)</td><td>50 (40 min)</td><td>100 (75 min)</td><td>50 (50 min)</td><td>11</td></tr><tr><td>Cybersécurité</td><td>250 (180 min)</td><td>50 (40 min)</td><td>100 (75 min)</td><td>50 (50 min)</td><td>10</td></tr><tr><td>RSSI</td><td>100 (72 min)</td><td>50 (40 min)</td><td>100 (75 min)</td><td>50 (50 min)</td><td>8</td></tr><tr><td>Gouvernance</td><td>100 (72 min)</td><td>50 (40 min)</td><td>100 (75 min)</td><td>50 (50 min)</td><td>8</td></tr><tr><td>OSINT</td><td>100 (72 min)</td><td>50 (40 min)</td><td>100 (75 min)</td><td>50 (50 min)</td><td>9</td></tr><tr><td>IA</td><td>120 (86 min)</td><td>50 (40 min)</td><td>100 (75 min)</td><td>50 (50 min)</td><td>10</td></tr><tr><td>Graphisme et UI</td><td>120 (86 min)</td><td>50 (40 min)</td><td>100 (75 min)</td><td>50 (50 min)</td><td>9</td></tr><tr><td>Maintenance</td><td>250 (180 min)</td><td>50 (40 min)</td><td>100 (75 min)</td><td>50 (50 min)</td><td>9</td></tr><tr><td>Génétique informatique</td><td>250 (180 min)</td><td>50 (40 min)</td><td>100 (75 min)</td><td>50 (50 min)</td><td>9</td></tr><tr><td>Python et Django</td><td>250 (180 min)</td><td>50 (40 min)</td><td>100 (75 min)</td><td>50 (50 min)</td><td>15</td></tr><tr><td>Data analyste</td><td>250 (180 min)</td><td>50 (40 min)</td><td>100 (75 min)</td><td>50 (50 min)</td><td>12</td></tr><tr><td>Excel</td><td>80 ou 100 (58 ou 72 min)</td><td>30 (24 min)</td><td>–</td><td>–</td><td>7</td></tr><tr><td>Word</td><td>80 ou 100 (58 ou 72 min)</td><td>30 (24 min)</td><td>–</td><td>–</td><td>7</td></tr><tr><td>PowerPoint</td><td>80 ou 100 (58 ou 72 min)</td><td>30 (24 min)</td><td>–</td><td>–</td><td>7</td></tr><tr><td>Power BI</td><td>80 ou 100 (58 ou 72 min)</td><td>30 (24 min)</td><td>–</td><td>–</td><td>7</td></tr></tbody></table><p class="note">Pour tous les cours : « Revoir mes erreurs » (jusqu'à 50 questions, sans limite de temps) et l'épreuve commune de culture générale et psychotechnique (50 questions, 35 minutes).</p></section>
+<section id="clavier"><h2>4.2 Raccourcis clavier</h2><table class="t court"><thead><tr><th>Où</th><th>Touche</th><th>Effet</th></tr></thead><tbody><tr><td>QCM</td><td>A, B, C, D ou 1, 2, 3, 4</td><td>Choisir la réponse</td></tr><tr><td>Épreuve</td><td>→ et ←</td><td>Question suivante ou précédente</td></tr><tr><td>Question-réponse</td><td>Entrée</td><td>Valider la réponse</td></tr><tr><td>Texte à compléter</td><td>Entrée</td><td>Passer au trou suivant, puis valider</td></tr><tr><td>Schéma</td><td>Entrée ou Espace</td><td>Agrandir le schéma</td></tr></tbody></table></section>
+<section id="codes"><h2>4.3 Les codes et les fichiers</h2><table class="t court"><thead><tr><th>Nom</th><th>Ce que c'est</th><th>À quoi il sert</th></tr></thead><tbody><tr><td>PCI1.…</td><td>Code d'accès</td><td>De l'administrateur à l'apprenant : première connexion sans Internet.</td></tr><tr><td>PCP1.…</td><td>Code de progression</td><td>De l'apprenant à l'administrateur : progression sans serveur.</td></tr></tbody></table></section>
+<section id="lexique"><h2>4.4 Les mots de la plateforme</h2><dl class="faq"><dt>Tronc commun</dt><dd>Les leçons communes à tous les apprenants : introduction à l'informatique, méthode, culture générale, psychotechnique.</dd><dt>Niveau</dt><dd>Licence (basique et essentiel) ou Master (tout le Licence, plus les notions avancées), choisi par l'administrateur pour chaque cours.</dd><dt>Partie</dt><dd>Une étape du cours : maths utiles, puis 1. le basique, 2. les notions essentielles, 3. les notions avancées.</dd><dt>Domaine</dt><dd>Un grand thème du cours (par exemple « Routage » ou « Cryptographie ») ; les épreuves équilibrent les domaines et les résultats sont donnés par domaine.</dd><dt>Cas pratique</dt><dd>Une situation réelle suivie de plusieurs questions, comme à l'écrit des concours.</dd><dt>Synchronisation</dt><dd>L'envoi de la progression au serveur, et sa récupération sur un autre appareil.</dd><dt>Code d'accès</dt><dd>Un code qui permet à un apprenant de se connecter la première fois sans Internet.</dd><dt>Code de progression</dt><dd>Un code que l'apprenant envoie à l'administrateur pour lui transmettre sa progression sans serveur.</dd><dt>Serveur Google Sheets</dt><dd>Une feuille Google Sheets et son script Apps Script qui gardent les comptes et la progression.</dd></dl></section>
+</main></body></html>
